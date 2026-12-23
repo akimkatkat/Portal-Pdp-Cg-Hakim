@@ -517,16 +517,16 @@
       to { opacity: 1; transform: none; }
     }
 
-    /* Animasi Modal & Kunci PIN */
+    /* Animasi Modal & Log Masuk Admin */
     #app-modal:not(.hidden),
     #cmd-palette-modal:not(.hidden),
-    #pin-lock-screen:not(.hidden),
+    #admin-login-modal:not(.hidden),
     #fullscreen-preview-modal:not(.hidden) {
       animation: backdropFadeIn 0.18s ease-out;
     }
     #app-modal:not(.hidden) > div,
     #cmd-palette-modal:not(.hidden) > div,
-    #pin-lock-screen:not(.hidden) > div {
+    #admin-login-modal:not(.hidden) > div {
       animation: modalSpringIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
     @keyframes backdropFadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -716,49 +716,32 @@
   <div id="toast-container" class="fixed bottom-20 lg:bottom-5 right-3 sm:right-5 z-[9995] flex flex-col gap-2 max-w-[90vw] sm:max-w-xs w-full pointer-events-none no-print"></div>
 
   <!-- =========================================================
-       PART 2: SKRIN KUNCI PIN, CARIAN PANTAS & MODAL
+       PART 2: MODAL LOG MASUK ADMIN, CARIAN PANTAS & MODAL
        ========================================================= -->
-  <div id="pin-lock-screen" class="hidden fixed inset-0 z-[9999] bg-slate-950/95 backdrop-blur-2xl flex items-center justify-center p-4">
-    <div id="pin-lock-card" class="w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl p-6 text-center text-white">
+  <div id="admin-login-modal" onclick="if(event.target===this) closeAdminLoginModal()" class="hidden fixed inset-0 z-[9999] bg-slate-950/85 backdrop-blur-xl flex items-center justify-center p-4 no-print">
+    <div id="admin-login-card" class="w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl p-6 text-center text-white">
       <div class="flex justify-center mb-3">
         <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-lg overflow-hidden ring-2 ring-white/20 p-1">
-          <img id="pin-lock-logo-img" src="305316937_393062206327300_7726483944971813560_n.jpg" alt="Logo SK Kampung Raja" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); document.getElementById('pin-lock-icon').classList.remove('hidden');" />
-          <i id="pin-lock-icon" class="hidden fa-solid fa-lock text-2xl text-blue-700"></i>
+          <img id="admin-login-logo-img" src="305316937_393062206327300_7726483944971813560_n.jpg" alt="Logo SK Kampung Raja" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); document.getElementById('admin-login-icon').classList.remove('hidden');" />
+          <i id="admin-login-icon" class="hidden fa-solid fa-user-shield text-2xl text-blue-700"></i>
         </div>
       </div>
-      <h2 class="text-lg font-extrabold font-display">Portal Dikunci</h2>
-      <p id="pin-lock-school" class="text-xs text-slate-400 mt-0.5">SK Kampung Raja (CBA1008)</p>
-      <p id="pin-lock-hint" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-1.5 mt-3"></p>
-      <div id="pin-dots" class="flex items-center justify-center gap-3 my-5"></div>
-      <div id="pin-lock-error" class="text-xs font-semibold text-rose-400 min-h-[18px] mb-3"></div>
-      <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
-        <button type="button" onclick="pinPress('1')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">1</button>
-        <button type="button" onclick="pinPress('2')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">2</button>
-        <button type="button" onclick="pinPress('3')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">3</button>
-        <button type="button" onclick="pinPress('4')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">4</button>
-        <button type="button" onclick="pinPress('5')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">5</button>
-        <button type="button" onclick="pinPress('6')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">6</button>
-        <button type="button" onclick="pinPress('7')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">7</button>
-        <button type="button" onclick="pinPress('8')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">8</button>
-        <button type="button" onclick="pinPress('9')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">9</button>
-        <button type="button" onclick="pinClear()" class="h-14 rounded-2xl bg-slate-800/60 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-300 transition">PADAM</button>
-        <button type="button" onclick="pinPress('0')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">0</button>
-        <button type="button" onclick="pinBackspace()" class="h-14 rounded-2xl bg-slate-800/60 hover:bg-slate-700 active:scale-95 text-base font-bold text-slate-300 transition" aria-label="Padam satu"><i class="fa-solid fa-delete-left"></i></button>
-      </div>
-      <button type="button" onclick="pinCheckSubmit()" class="w-full max-w-[260px] mx-auto mt-3 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-xs font-extrabold transition">
-        <i class="fa-solid fa-unlock mr-1.5"></i> Buka Kunci
-      </button>
-      <div class="mt-4">
-        <button type="button" onclick="togglePinRecovery(true)" class="text-[11.5px] text-sky-400 hover:underline font-semibold">Lupa PIN?</button>
-      </div>
-      <div id="pin-recovery-panel" class="hidden mt-4 pt-4 border-t border-slate-700/80 text-left space-y-2.5">
-        <p class="text-[11px] text-slate-300">Sahkan <b>Nama Guru</b> berdaftar untuk menyahaktifkan kunci PIN.</p>
-        <input type="text" id="pin-recovery-name" placeholder="Taip nama penuh guru..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-xs text-white outline-none focus:border-sky-400" />
+      <h2 class="text-lg font-extrabold font-display">Akses Tetapan Admin</h2>
+      <p id="admin-login-school" class="text-xs text-slate-400 mt-0.5">SK Kampung Raja (CBA1008)</p>
+      <p class="text-[11.5px] text-slate-300 mt-3 leading-relaxed">Masukkan e-mel admin yang dibenarkan untuk membuka bahagian Tetapan.</p>
+      <form onsubmit="submitAdminLogin(event)" class="mt-4 space-y-3 text-left">
+        <div>
+          <label for="admin-email-input" class="text-[11px] font-bold text-slate-300 block mb-1">E-mel Admin</label>
+          <input type="email" id="admin-email-input" autocomplete="email" required placeholder="Masukkan e-mel admin..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs text-white outline-none focus:border-sky-400" />
+        </div>
+        <div id="admin-login-error" class="text-xs font-semibold text-rose-400 min-h-[18px]"></div>
         <div class="flex gap-2">
-          <button type="button" onclick="togglePinRecovery(false)" class="flex-1 py-2 rounded-xl bg-slate-800 text-xs font-bold">Batal</button>
-          <button type="button" onclick="verifyPinRecovery()" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Nyahaktifkan</button>
+          <button type="button" onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-xs font-bold transition">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-xs font-extrabold transition">
+            <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Masuk
+          </button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 
@@ -883,8 +866,8 @@
           <span id="sidebar-eq" class="eq-bars"><span></span><span></span><span></span></span>
           <span id="sidebar-sound-label">Bunyi: ON</span>
         </button>
-        <button type="button" id="sidebar-lock-btn" onclick="lockAppNow()" class="hidden px-3 py-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:bg-amber-500/30 text-xs font-bold transition" title="Kunci Skrin">
-          <i class="fa-solid fa-lock"></i>
+        <button type="button" id="sidebar-admin-logout-btn" onclick="logoutAdmin()" class="hidden px-3 py-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:bg-amber-500/30 text-xs font-bold transition" title="Log Keluar Admin">
+          <i class="fa-solid fa-right-from-bracket"></i>
         </button>
       </div>
       <button type="button" id="sidebar-sync-pill" onclick="openSyncSection()" class="w-full px-2.5 py-2 rounded-xl bg-slate-500/10 hover:bg-slate-500/20 border border-slate-500/25 text-[11px] font-semibold flex items-center gap-2 text-left transition" title="Klik untuk urus penyegerakan GitHub">
@@ -913,7 +896,7 @@
     <div class="flex items-center gap-1.5 shrink-0">
       <button type="button" onclick="openCmdPalette()" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
       <button type="button" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Bunyi"><i id="mobile-sound-icon" class="fa-solid fa-volume-high"></i></button>
-      <button type="button" id="mobile-lock-btn" onclick="lockAppNow()" class="hidden w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs" aria-label="Kunci"><i class="fa-solid fa-lock"></i></button>
+      <button type="button" id="mobile-admin-logout-btn" onclick="logoutAdmin()" class="hidden w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs" aria-label="Log Keluar Admin"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
   </header>
 
@@ -1221,9 +1204,7 @@
               <button type="button" onclick="event.stopPropagation(); switchTab('pentaksiran');" class="btn-accent px-5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-play"></i> Buka Preview Pentaksiran
               </button>
-              <a id="home-link-pentaksiran" href="https://script.google.com/macros/s/AKfycbyC02cLR-tTw7EGmdMdLuwP-ZBd4JfjwW9rA-DR3my_fa9RWVuC3REZuqY_EGJu6STj/exec" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="px-3.5 py-2.5 rounded-xl app-card-2 text-xs font-bold hover:border-emerald-400 inline-flex items-center gap-1.5">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Tab Baharu
-              </a>
+              (Padam / biarkan kosong)
               <button type="button" onclick="event.stopPropagation(); switchTab('analisis');" class="px-3.5 py-2.5 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/30 hover:bg-violet-500/25 text-xs font-bold inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-chart-pie"></i> Lihat Folder Analisis
               </button>
@@ -1437,7 +1418,7 @@
               </div>
               <p class="text-[10.5px] text-muted leading-snug">
                 <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>
-                Token GitHub <b>tidak</b> disertakan dalam fail JSON, dan nombor PIN akan di-<i>hash</i> (SHA-256) supaya selamat dalam repositori awam.
+                Token GitHub <b>tidak</b> disertakan dalam fail JSON supaya selamat dalam repositori awam.
               </p>
             </div>
 
@@ -1557,7 +1538,7 @@
             <label class="flex items-center justify-between gap-3 p-3 rounded-2xl app-card-2 cursor-pointer">
               <div>
                 <div class="text-xs font-extrabold">Kesan Bunyi Antara Muka (Tone.js)</div>
-                <div class="text-[11px] text-muted">Bunyi halus semasa menukar tab, kunci PIN dan notifikasi.</div>
+                <div class="text-[11px] text-muted">Bunyi halus semasa menukar tab, log masuk admin dan notifikasi.</div>
               </div>
               <input type="checkbox" id="toggle-sound-check" onchange="setSoundEnabled(this.checked)" class="w-5 h-5 accent-blue-500 rounded cursor-pointer shrink-0" />
             </label>
@@ -1685,29 +1666,25 @@
           </div>
         </div>
 
-        <!-- Keselamatan Kunci PIN & Set Semula -->
+        <!-- Akses Admin & Set Semula -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="app-card rounded-3xl p-5 space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
-                <i class="fa-solid fa-shield-halved text-amber-400"></i> Kunci PIN Portal
-              </h3>
-              <span id="pin-status-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/20 text-muted">TIDAK AKTIF</span>
+          <div class="app-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+                  <i class="fa-solid fa-shield-halved text-amber-400"></i> Akses Admin Tetapan
+                </h3>
+                <span id="admin-status-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/20 text-muted">TERHAD</span>
+              </div>
+              <p class="text-[11.5px] text-muted leading-relaxed">Kunci PIN tidak lagi digunakan. Bahagian Tetapan hanya boleh dibuka menggunakan e-mel admin yang dibenarkan.</p>
+              <div class="app-card-2 rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs">
+                <i class="fa-solid fa-envelope-circle-check text-emerald-400 shrink-0"></i>
+                <span id="admin-session-email" class="font-mono font-bold truncate">Belum log masuk</span>
+              </div>
             </div>
-            <p class="text-[11.5px] text-muted">Tetapkan PIN 4 hingga 6 digit untuk mengunci paparan portal. Semasa diterbitkan ke <b>portal-data.json</b>, PIN disimpan sebagai <i>hash</i> SHA-256 (bukan digit asal). Pemulihan menggunakan <b>Nama Penuh Guru</b>.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input type="password" inputmode="numeric" maxlength="6" id="inp-pin-new" placeholder="PIN baharu (4–6 digit)" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono" />
-              <input type="text" id="inp-pin-hint" placeholder="Petunjuk PIN (pilihan)" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="activatePinLock()" class="btn-accent px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
-                <i class="fa-solid fa-lock"></i> Simpan &amp; Aktifkan PIN
-              </button>
-              <button type="button" onclick="lockAppNow()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold">
-                Kunci Sekarang
-              </button>
-              <button type="button" onclick="disablePinLock()" class="px-3.5 py-2 rounded-xl app-card-2 text-rose-400 text-xs font-bold">
-                Matikan PIN
+            <div>
+              <button type="button" onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-right-from-bracket"></i> Log Keluar Admin
               </button>
             </div>
           </div>
@@ -1717,7 +1694,7 @@
               <h3 class="text-sm sm:text-base font-extrabold text-rose-400 flex items-center gap-2">
                 <i class="fa-solid fa-rotate-left"></i> Set Semula Portal
               </h3>
-              <p class="text-[11.5px] text-muted leading-relaxed">Padam semua tetapan tempatan, pautan ubah suai, tema pilihan, PIN dan gambar yang dimuat naik di pelayar ini (token GitHub tidak dipadam kecuali melalui butang <b>Padam Token</b>), lalu kembali kepada tetapan asal SK Kampung Raja (CBA1008).</p>
+              <p class="text-[11.5px] text-muted leading-relaxed">Padam semua tetapan tempatan, pautan ubah suai, tema pilihan dan gambar yang dimuat naik di pelayar ini (token GitHub tidak dipadam kecuali melalui butang <b>Padam Token</b>), lalu kembali kepada tetapan asal SK Kampung Raja (CBA1008).</p>
             </div>
             <div>
               <button type="button" onclick="confirmResetAll()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/35 text-xs font-extrabold inline-flex items-center gap-1.5 transition">
@@ -1769,7 +1746,8 @@
       const LEGACY_STORAGE_KEY = 'pdp_cg_hakim_cba1008_v60';
       const SYNC_META_KEY = 'pdp_cg_hakim_sync_meta_v61';
       const GH_CONFIG_KEY = 'pdp_cg_hakim_gh_config_v61';
-      const PIN_SALT = 'cba1008_pdp_hakim_v61:';
+      const ADMIN_EMAILS = ['hakimmullahqd95@gmail.com', 'hakimmullahqd95@yahoo.com'];
+      const ADMIN_SESSION_KEY = 'pdp_cg_hakim_admin_email_v61';
 
       const DEFAULT_GURU_PHOTO = 'IMG_9097.jpg';
       const DEFAULT_SCHOOL_LOGO = '305316937_393062206327300_7726483944971813560_n.jpg';
@@ -1890,10 +1868,6 @@
         soundEnabled: true,
         liteMode: false,
         defaultDriveView: 'grid',
-        pinEnabled: false,
-        pinHash: '',
-        pinLength: 0,
-        pinHint: '',
         images: {
           guruPhoto: '',
           schoolLogo: '',
@@ -1943,8 +1917,8 @@
       let currentTab = 'utama';
       let viewModes = {};
       let loadedFrames = {};
-      let pinBuffer = '';
-      let sessionUnlocked = false;
+      let adminEmail = '';
+      let pendingSyncOpen = false;
       let toneSynth = null;
       let cmdIndexList = [];
       let isPublishing = false;
@@ -2038,88 +2012,7 @@
         return (bytes / 1024).toFixed(1) + ' KB';
       }
 
-      /* -------------------- ENJIN SHA-256 (WEB CRYPTO + FALLBACK) -------------------- */
-      function sha256FallbackHex(input) {
-        const bytes = new TextEncoder().encode(input);
-        const primes = [];
-        for (let n = 2; primes.length < 64; n++) {
-          let prime = true;
-          for (let d = 2; d * d <= n; d++) {
-            if (n % d === 0) { prime = false; break; }
-          }
-          if (prime) primes.push(n);
-        }
-        const H = new Uint32Array(8);
-        const K = new Uint32Array(64);
-        for (let i = 0; i < 8; i++) {
-          H[i] = Math.floor((Math.sqrt(primes[i]) % 1) * 4294967296) >>> 0;
-        }
-        for (let i = 0; i < 64; i++) {
-          K[i] = Math.floor((Math.cbrt(primes[i]) % 1) * 4294967296) >>> 0;
-        }
-
-        const bitLen = bytes.length * 8;
-        const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
-        const buf = new Uint8Array(paddedLen);
-        buf.set(bytes);
-        buf[bytes.length] = 0x80;
-        const dv = new DataView(buf.buffer);
-        const highBits = Math.floor(bitLen / 4294967296);
-        const lowBits = bitLen >>> 0;
-        dv.setUint32(paddedLen - 8, highBits, false);
-        dv.setUint32(paddedLen - 4, lowBits, false);
-
-        const rotr = function (v, n) { return (v >>> n) | (v << (32 - n)); };
-        const w = new Uint32Array(64);
-
-        for (let off = 0; off < paddedLen; off += 64) {
-          for (let i = 0; i < 16; i++) {
-            w[i] = dv.getUint32(off + i * 4, false);
-          }
-          for (let i = 16; i < 64; i++) {
-            const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
-            const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
-            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
-          }
-          let a = H[0], b = H[1], c = H[2], d = H[3];
-          let e = H[4], f = H[5], g = H[6], h = H[7];
-          for (let i = 0; i < 64; i++) {
-            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-            const ch = (e & f) ^ ((~e) & g);
-            const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
-            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-            const maj = (a & b) ^ (a & c) ^ (b & c);
-            const temp2 = (S0 + maj) >>> 0;
-            h = g; g = f; f = e; e = (d + temp1) >>> 0;
-            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
-          }
-          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
-          H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
-          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
-          H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
-        }
-
-        let hex = '';
-        for (let i = 0; i < 8; i++) {
-          hex += H[i].toString(16).padStart(8, '0');
-        }
-        return hex;
-      }
-
-      async function hashPin(pin) {
-        const text = PIN_SALT + String(pin || '');
-        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-          try {
-            const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-            return Array.from(new Uint8Array(digest)).map(function (b) {
-              return b.toString(16).padStart(2, '0');
-            }).join('');
-          } catch (e) {
-            return sha256FallbackHex(text);
-          }
-        }
-        return sha256FallbackHex(text);
-      }
+      (Padam / biarkan kosong)
 
       /* -------------------- PENORMALAN DATA & SIMPANAN LOKAL -------------------- */
       function normalizeState(raw) {
@@ -2133,10 +2026,6 @@
           soundEnabled: typeof src.soundEnabled === 'boolean' ? src.soundEnabled : DEFAULT_STATE.soundEnabled,
           liteMode: typeof src.liteMode === 'boolean' ? src.liteMode : DEFAULT_STATE.liteMode,
           defaultDriveView: src.defaultDriveView === 'list' ? 'list' : 'grid',
-          pinEnabled: !!src.pinEnabled,
-          pinHash: typeof src.pinHash === 'string' && /^[a-f0-9]{64}$/i.test(src.pinHash) ? src.pinHash.toLowerCase() : '',
-          pinLength: Number.isInteger(src.pinLength) && src.pinLength >= 4 && src.pinLength <= 6 ? src.pinLength : 0,
-          pinHint: typeof src.pinHint === 'string' ? src.pinHint.slice(0, 120) : '',
           images: { ...DEFAULT_STATE.images },
           profile: { ...DEFAULT_STATE.profile },
           links: { ...DEFAULT_STATE.links }
@@ -2165,23 +2054,7 @@
           });
         }
 
-        if (!merged.pinHash) {
-          merged.pinEnabled = false;
-          merged.pinLength = 0;
-        } else if (!merged.pinLength) {
-          merged.pinLength = 4;
-        }
-
         return merged;
-      }
-
-      async function migrateLegacyPinIfNeeded(rawObj, targetState) {
-        if (rawObj && typeof rawObj.pinCode === 'string' && /^\d{4,6}$/.test(rawObj.pinCode) && !targetState.pinHash) {
-          targetState.pinHash = await hashPin(rawObj.pinCode);
-          targetState.pinLength = rawObj.pinCode.length;
-          targetState.pinEnabled = !!rawObj.pinEnabled;
-          saveStateLocal();
-        }
       }
 
       function buildPublicPayload() {
@@ -2193,10 +2066,6 @@
           soundEnabled: !!state.soundEnabled,
           liteMode: !!state.liteMode,
           defaultDriveView: state.defaultDriveView === 'list' ? 'list' : 'grid',
-          pinEnabled: !!(state.pinEnabled && state.pinHash),
-          pinHash: state.pinEnabled ? state.pinHash : '',
-          pinLength: state.pinEnabled ? (state.pinLength || 4) : 0,
-          pinHint: state.pinEnabled ? (state.pinHint || '') : '',
           images: {
             guruPhoto: state.images.guruPhoto || '',
             schoolLogo: state.images.schoolLogo || '',
@@ -2385,8 +2254,7 @@
         saveGhConfigLocal();
       }
 
-      window.openSyncSection = function () {
-        window.switchTab('tetapan');
+      function scrollToSyncCard() {
         setTimeout(function () {
           const card = document.getElementById('sync-settings-card');
           if (!card) return;
@@ -2396,6 +2264,16 @@
             card.classList.remove('ring-2', 'ring-sky-400/70');
           }, 1600);
         }, 120);
+      }
+
+      window.openSyncSection = function () {
+        if (!isAdminAuthenticated()) {
+          pendingSyncOpen = true;
+          window.openAdminLoginModal();
+          return;
+        }
+        window.switchTab('tetapan');
+        scrollToSyncCard();
       };
 
       window.toggleTokenVisibility = function () {
@@ -2494,10 +2372,6 @@
             Object.keys(prevLoaded).forEach(function (tabId) {
               if (tabId === currentTab) renderModulePanel(tabId, true);
             });
-
-            if (state.pinEnabled && state.pinHash && !sessionUnlocked) {
-              window.lockAppNow();
-            }
 
             setSyncStatus('ok', 'SEGERAK GLOBAL', 'Data berjaya dimuat daripada ' + dataPath + '. Semua peranti berkongsi paparan ini.');
             if (force) {
@@ -2959,7 +2833,7 @@
         setImgSource('sidebar-logo-img', logoSrc, 'sidebar-logo-fallback');
         setImgSource('mobile-school-logo', logoSrc, 'mobile-logo-fallback');
         setImgSource('dash-hero-logo', logoSrc, null);
-        setImgSource('pin-lock-logo-img', logoSrc, 'pin-lock-icon');
+        setImgSource('admin-login-logo-img', logoSrc, 'admin-login-icon');
         setImgSource('set-preview-logo', logoSrc, 'set-preview-logo-fb');
 
         const bgEl = document.getElementById('dash-banner-bg-img');
@@ -2996,7 +2870,7 @@
         setText('profil-school-kod', p.kod);
         setText('profil-school-lokasi', p.lokasi);
         setText('profil-school-moto', p.moto);
-        setText('pin-lock-school', p.sekolah.replace(/^SEKOLAH KEBANGSAAN /i, 'SK ') + ' (' + p.kod + ')');
+        setText('admin-login-school', p.sekolah.replace(/^SEKOLAH KEBANGSAAN /i, 'SK ') + ' (' + p.kod + ')');
 
         const setHref = function (id, url) {
           const el = document.getElementById(id);
@@ -3010,7 +2884,7 @@
         setHref('home-link-jadual', state.links.jadual);
         setHref('home-link-kelas', state.links.kelas);
         setHref('home-link-hasil', state.links.hasil);
-        setHref('home-link-pentaksiran', state.links.pentaksiran);
+        (Padam / biarkan kosong)
         setHref('home-link-analisis', state.links.analisis);
 
         const setVal = function (id, val) {
@@ -3070,16 +2944,18 @@
                 '<button type="button" onclick="openFullscreenPreview(\'' + tabId + '\')" class="px-3 py-2 rounded-xl app-card-2 hover:border-sky-400 text-[11.5px] font-bold inline-flex items-center gap-1.5" title="Skrin Penuh">' +
                   '<i class="fa-solid fa-expand"></i><span class="hidden sm:inline">Penuh</span>' +
                 '</button>' +
-                '<a href="' + escapeHtml(safeRaw) + '" target="_blank" rel="noopener" class="btn-accent px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5">' +
-                  '<i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Tab Baharu' +
-                '</a>' +
+                (meta.kind === 'webapp'
+                  ? ''
+                  : '<a href="' + escapeHtml(safeRaw) + '" target="_blank" rel="noopener" class="btn-accent px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5">' +
+                      '<i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Tab Baharu' +
+                    '</a>') +
               '</div>' +
             '</div>' +
 
             (meta.kind === 'webapp'
               ? '<div class="px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] sm:text-xs flex items-start gap-2.5">' +
                   '<i class="fa-solid fa-circle-info text-emerald-400 mt-0.5 shrink-0"></i>' +
-                  '<span>Sekiranya aplikasi Pentaksiran meminta log masuk atau kelihatan kosong dalam bingkai pelayar telefon, tekan <b>Buka Tab Baharu</b> untuk pengalaman penuh Google Apps Script.</span>' +
+                  '<span>Sekiranya aplikasi Pentaksiran meminta log masuk atau kelihatan kosong dalam bingkai pelayar telefon, tekan butang <b>Segar</b> atau <b>Penuh</b> untuk paparan lebih luas.</span>' +
                 '</div>'
               : '<div class="px-3.5 py-2 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-[11px] flex items-center justify-between gap-2 flex-wrap">' +
                   '<span><i class="fa-brands fa-google-drive text-amber-400 mr-1.5"></i>Pratonton folder Google Drive secara langsung (' + (mode === 'list' ? 'Mod Senarai' : 'Mod Grid') + ').</span>' +
@@ -3171,7 +3047,10 @@
         const ifrEl = document.getElementById('fs-preview-iframe');
         const modalEl = document.getElementById('fullscreen-preview-modal');
         if (titleEl) titleEl.textContent = meta.title;
-        if (extEl) extEl.href = safeUrl(rawUrl);
+        if (extEl) {
+          extEl.href = safeUrl(rawUrl);
+          extEl.classList.toggle('hidden', meta.kind === 'webapp');
+        }
         if (ifrEl) ifrEl.src = embedUrl || 'about:blank';
         if (modalEl) modalEl.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -3191,6 +3070,12 @@
       window.switchTab = function (tabId) {
         const target = document.getElementById('tab-' + tabId);
         if (!target) return;
+        if (tabId === 'tetapan' && !isAdminAuthenticated()) {
+          window.toggleMobileSidebar(false);
+          pendingSyncOpen = false;
+          window.openAdminLoginModal();
+          return;
+        }
         currentTab = tabId;
 
         document.querySelectorAll('.tab-section').forEach(function (sec) {
@@ -3217,7 +3102,7 @@
 
         if (tabId === 'tetapan') {
           renderLinksEditor();
-          updatePinStatusUI();
+          updateAdminUI();
           populateGhForm();
         }
 
@@ -3402,11 +3287,10 @@
         const file = event.target.files && event.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = async function (e) {
+        reader.onload = function (e) {
           try {
             const parsed = JSON.parse(e.target.result);
             const normalized = normalizeState(parsed);
-            await migrateLegacyPinIfNeeded(parsed, normalized);
             state = normalized;
             recordLocalChange(false);
             loadedFrames = {};
@@ -3427,7 +3311,7 @@
       window.confirmResetAll = function () {
         openModal(
           'Set Semula Portal (Lokal)',
-          '<p class="text-xs text-muted leading-relaxed mb-4">Adakah anda pasti mahu memadam semua penyesuaian tempatan, pautan ubah suai, PIN dan gambar yang dimuat naik di pelayar ini? Konfigurasi/token GitHub tidak akan dipadam.</p>' +
+          '<p class="text-xs text-muted leading-relaxed mb-4">Adakah anda pasti mahu memadam semua penyesuaian tempatan, pautan ubah suai dan gambar yang dimuat naik di pelayar ini? Konfigurasi/token GitHub tidak akan dipadam.</p>' +
           '<div class="flex justify-end gap-2">' +
             '<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl app-card-2 text-xs font-bold">Batal</button>' +
             '<button type="button" onclick="executeResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Ya, Set Semula</button>' +
@@ -3443,7 +3327,6 @@
         syncMeta = deepClone(DEFAULT_SYNC_META);
         loadedFrames = {};
         viewModes = {};
-        sessionUnlocked = false;
         applyAllSettings();
         renderLinksEditor();
         setSyncStatus('local', 'MOD LOKAL', 'Tetapan tempatan telah diset semula. Muat semula halaman jika ingin menarik semula portal-data.json.');
@@ -3473,7 +3356,7 @@
         const items = [
           { title: 'Laman Utama', sub: 'Paparan 8 elemen rasmi PdP', icon: 'fa-house', action: function () { switchTab('utama'); } },
           { title: 'Penyegerakan Global GitHub (portal-data.json)', sub: 'Auto-terbit & muat turun data untuk semua peranti', icon: 'fa-cloud-arrow-up', action: function () { window.openSyncSection(); } },
-          { title: 'Tetapan & Tema', sub: '10 tema warna, corak banner, PIN & pautan', icon: 'fa-sliders', action: function () { switchTab('tetapan'); } }
+          { title: 'Tetapan & Tema', sub: '10 tema warna, corak banner, akses admin & pautan', icon: 'fa-sliders', action: function () { switchTab('tetapan'); } }
         ];
         MODULE_META.forEach(function (m) {
           items.push({
@@ -3545,171 +3428,91 @@
         }
       };
 
-      /* -------------------- SISTEM KUNCI PIN (HASH SHA-256) -------------------- */
-      function isPinActive() {
-        return !!(state.pinEnabled && state.pinHash);
+      /* -------------------- SISTEM LOG MASUK ADMIN (E-MEL) -------------------- */
+      function loadAdminSession() {
+        try {
+          const saved = (sessionStorage.getItem(ADMIN_SESSION_KEY) || '').trim().toLowerCase();
+          return ADMIN_EMAILS.includes(saved) ? saved : '';
+        } catch (e) {
+          return '';
+        }
       }
 
-      function updatePinStatusUI() {
-        const badge = document.getElementById('pin-status-badge');
-        const sbLock = document.getElementById('sidebar-lock-btn');
-        const mbLock = document.getElementById('mobile-lock-btn');
-        const active = isPinActive();
-        const len = state.pinLength || 4;
-        if (badge) {
-          badge.textContent = active ? 'AKTIF (' + len + ' DIGIT · SHA-256)' : 'TIDAK AKTIF';
-          badge.className = active
+      function isAdminAuthenticated() {
+        return !!adminEmail && ADMIN_EMAILS.includes(adminEmail.toLowerCase());
+      }
+
+      function updateAdminUI() {
+        const active = isAdminAuthenticated();
+        const emailEl = document.getElementById('admin-session-email');
+        const badgeEl = document.getElementById('admin-status-badge');
+        const sbLogout = document.getElementById('sidebar-admin-logout-btn');
+        const mbLogout = document.getElementById('mobile-admin-logout-btn');
+        if (emailEl) emailEl.textContent = active ? adminEmail : 'Belum log masuk';
+        if (badgeEl) {
+          badgeEl.textContent = active ? 'ADMIN AKTIF' : 'TERHAD';
+          badgeEl.className = active
             ? 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
             : 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/20 text-muted';
         }
-        if (sbLock) sbLock.classList.toggle('hidden', !active);
-        if (mbLock) mbLock.classList.toggle('hidden', !active);
+        if (sbLogout) sbLogout.classList.toggle('hidden', !active);
+        if (mbLogout) mbLogout.classList.toggle('hidden', !active);
       }
 
-      function renderPinDots() {
-        const wrap = document.getElementById('pin-dots');
-        if (!wrap) return;
-        const len = Math.max(4, state.pinLength || 4);
-        let html = '';
-        for (let i = 0; i < len; i++) {
-          const filled = i < pinBuffer.length;
-          html += '<span class="w-3.5 h-3.5 rounded-full transition-all ' + (filled ? 'bg-sky-400 scale-110 shadow-[0_0_10px_#38bdf8]' : 'bg-slate-700 border border-slate-500/60') + '"></span>';
-        }
-        wrap.innerHTML = html;
-      }
-
-      window.activatePinLock = async function () {
-        const pinInp = document.getElementById('inp-pin-new');
-        const hintInp = document.getElementById('inp-pin-hint');
-        const pin = pinInp ? pinInp.value.trim() : '';
-        const hint = hintInp ? hintInp.value.trim() : '';
-        if (!/^\d{4,6}$/.test(pin)) {
-          playSound('err');
-          showToast('Sila masukkan 4 hingga 6 digit nombor sahaja.', 'error');
-          return;
-        }
-        state.pinHash = await hashPin(pin);
-        state.pinLength = pin.length;
-        state.pinEnabled = true;
-        state.pinHint = hint;
-        sessionUnlocked = true;
-        recordLocalChange(false);
-        if (pinInp) pinInp.value = '';
-        updatePinStatusUI();
-        playSound('ok');
-        showToast('Kunci PIN (SHA-256) berjaya diaktifkan.', 'success');
-      };
-
-      window.disablePinLock = function () {
-        state.pinEnabled = false;
-        state.pinHash = '';
-        state.pinLength = 0;
-        state.pinHint = '';
-        sessionUnlocked = true;
-        recordLocalChange(false);
-        updatePinStatusUI();
-        playSound('info');
-        showToast('Kunci PIN telah dinyahaktifkan.', 'info');
-      };
-
-      window.lockAppNow = function () {
-        if (!isPinActive()) {
-          showToast('Tetapkan PIN dahulu di tab Tetapan.', 'warn');
-          return;
-        }
-        pinBuffer = '';
-        const errEl = document.getElementById('pin-lock-error');
-        const hintEl = document.getElementById('pin-lock-hint');
-        const recEl = document.getElementById('pin-recovery-panel');
-        const screenEl = document.getElementById('pin-lock-screen');
+      window.openAdminLoginModal = function () {
+        const modal = document.getElementById('admin-login-modal');
+        const input = document.getElementById('admin-email-input');
+        const errEl = document.getElementById('admin-login-error');
         if (errEl) errEl.textContent = '';
-        if (hintEl) {
-          if (state.pinHint) {
-            hintEl.textContent = 'Petunjuk: ' + state.pinHint;
-            hintEl.classList.remove('hidden');
-          } else {
-            hintEl.classList.add('hidden');
-          }
-        }
-        if (recEl) recEl.classList.add('hidden');
-        renderPinDots();
-        if (screenEl) screenEl.classList.remove('hidden');
+        if (input) input.value = '';
+        if (modal) modal.classList.remove('hidden');
+        setTimeout(function () { if (input) input.focus(); }, 60);
         playSound('key');
       };
 
-      window.pinPress = function (digit) {
-        const expectedLen = Math.max(4, state.pinLength || 4);
-        if (pinBuffer.length >= expectedLen) return;
-        pinBuffer += digit;
-        renderPinDots();
-        playSound('key');
-        if (pinBuffer.length === expectedLen) {
-          setTimeout(window.pinCheckSubmit, 120);
-        }
+      window.closeAdminLoginModal = function () {
+        const modal = document.getElementById('admin-login-modal');
+        if (modal) modal.classList.add('hidden');
+        pendingSyncOpen = false;
       };
 
-      window.pinBackspace = function () {
-        pinBuffer = pinBuffer.slice(0, -1);
-        renderPinDots();
-      };
+      window.submitAdminLogin = function (event) {
+        if (event) event.preventDefault();
+        const input = document.getElementById('admin-email-input');
+        const errEl = document.getElementById('admin-login-error');
+        const card = document.getElementById('admin-login-card');
+        const email = input ? input.value.trim().toLowerCase() : '';
 
-      window.pinClear = function () {
-        pinBuffer = '';
-        const errEl = document.getElementById('pin-lock-error');
-        if (errEl) errEl.textContent = '';
-        renderPinDots();
-      };
-
-      window.pinCheckSubmit = async function () {
-        const candidateHash = await hashPin(pinBuffer);
-        const screenEl = document.getElementById('pin-lock-screen');
-        const errEl = document.getElementById('pin-lock-error');
-        const card = document.getElementById('pin-lock-card');
-        if (state.pinHash && candidateHash === state.pinHash) {
-          sessionUnlocked = true;
-          if (screenEl) screenEl.classList.add('hidden');
-          pinBuffer = '';
+        if (ADMIN_EMAILS.includes(email)) {
+          adminEmail = email;
+          try { sessionStorage.setItem(ADMIN_SESSION_KEY, email); } catch (e) { /* abaikan */ }
+          const goToSync = pendingSyncOpen;
+          window.closeAdminLoginModal();
+          updateAdminUI();
           playSound('ok');
-          showToast('Portal berjaya dibuka.', 'success');
+          showToast('Log masuk admin berjaya.', 'success');
+          window.switchTab('tetapan');
+          if (goToSync) scrollToSyncCard();
         } else {
-          if (errEl) errEl.textContent = 'PIN tidak tepat. Sila cuba lagi.';
+          if (errEl) errEl.textContent = 'E-mel ini tidak dibenarkan mengakses bahagian Tetapan.';
           if (card) {
             card.classList.remove('pin-shake');
             void card.offsetWidth;
             card.classList.add('pin-shake');
           }
-          pinBuffer = '';
-          renderPinDots();
           playSound('err');
         }
       };
 
-      window.togglePinRecovery = function (show) {
-        const recEl = document.getElementById('pin-recovery-panel');
-        if (recEl) recEl.classList.toggle('hidden', !show);
-      };
-
-      window.verifyPinRecovery = function () {
-        const inpEl = document.getElementById('pin-recovery-name');
-        const typed = inpEl ? inpEl.value.trim().toLowerCase() : '';
-        const real = (state.profile.nama || '').trim().toLowerCase();
-        if (typed && typed === real) {
-          state.pinEnabled = false;
-          state.pinHash = '';
-          state.pinLength = 0;
-          state.pinHint = '';
-          sessionUnlocked = true;
-          recordLocalChange(false);
-          updatePinStatusUI();
-          const screenEl = document.getElementById('pin-lock-screen');
-          if (screenEl) screenEl.classList.add('hidden');
-          if (inpEl) inpEl.value = '';
-          playSound('ok');
-          showToast('Pengesahan berjaya. Kunci PIN dimatikan.', 'success');
-        } else {
-          playSound('err');
-          showToast('Nama penuh guru tidak sepadan.', 'error');
+      window.logoutAdmin = function () {
+        adminEmail = '';
+        try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) { /* abaikan */ }
+        updateAdminUI();
+        if (currentTab === 'tetapan') {
+          window.switchTab('utama');
         }
+        playSound('info');
+        showToast('Log keluar admin berjaya.', 'info');
       };
 
       /* -------------------- JAM LANGSUNG & UCAPAN -------------------- */
@@ -3748,6 +3551,7 @@
           e.preventDefault();
           openCmdPalette();
         } else if (e.key === 'Escape') {
+          closeAdminLoginModal();
           closeCmdPalette();
           closeModal();
           closeFullscreenPreview();
@@ -3763,7 +3567,7 @@
         applyDefaultViewButtons();
         updateSoundUI();
         applyImagesAndIdentity();
-        updatePinStatusUI();
+        updateAdminUI();
       }
 
       async function initApp() {
@@ -3771,8 +3575,7 @@
         state = localLoaded.normalized;
         syncMeta = loadSyncMeta();
         ghConfig = loadGhConfig();
-
-        await migrateLegacyPinIfNeeded(localLoaded.rawObj, state);
+        adminEmail = loadAdminSession();
 
         applyAllSettings();
         populateGhForm();
@@ -3780,10 +3583,6 @@
         updateClock();
         setInterval(updateClock, 1000);
         bindTiltCards();
-
-        if (isPinActive() && !sessionUnlocked) {
-          window.lockAppNow();
-        }
 
         if (syncMeta.localDirty) {
           setSyncStatus('local', 'BELUM DITERBIT', 'Ada perubahan lokal yang belum diterbitkan ke GitHub.');
