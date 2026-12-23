@@ -7,7 +7,7 @@
   <meta name="description" content="Laman Web Rasmi PdP Individu Mohd Hakimmullah bin Abdul Kadir (Cg. Hakim) - Pendidikan Moral & Pendidikan Seni Visual, SK Kampung Raja (CBA1008), Cameron Highlands." />
 
   <!-- =========================================================
-       PART 1: PUSTAKA LUARAN & GAYA TEMA v60 (DIOPTIMUMKAN TELEFON)
+       PART 1: PUSTAKA LUARAN & GAYA TEMA v61 (SYNC GITHUB)
        ========================================================= -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -441,6 +441,23 @@
     }
     .mb-nav-btn:active { transform: scale(0.94); }
 
+    /* Status Penyegerakan Global (GitHub / portal-data.json) */
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .sync-dot-ok { background-color: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+    .sync-dot-local { background-color: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.55); }
+    .sync-dot-busy { background-color: #38bdf8; animation: syncPulse 0.9s infinite ease-in-out; }
+    .sync-dot-err { background-color: #fb7185; box-shadow: 0 0 8px rgba(251, 113, 133, 0.65); }
+    @keyframes syncPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
     /* 8 Corak / Pattern Banner */
     .banner-pat-none { background-image: none; }
     .banner-pat-book { background-image: none; }
@@ -750,7 +767,7 @@
     <div class="app-card rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-500/20">
         <i class="fa-solid fa-magnifying-glass text-sky-400"></i>
-        <input type="text" id="cmd-palette-input" oninput="renderCmdPaletteResults()" placeholder="Cari DSKP, RPT, RPH, Jadual, Pentaksiran..." class="flex-1 bg-transparent text-sm outline-none" />
+        <input type="text" id="cmd-palette-input" oninput="renderCmdPaletteResults()" placeholder="Cari DSKP, RPT, RPH, Jadual, Pentaksiran, GitHub Sync..." class="flex-1 bg-transparent text-sm outline-none" />
         <button type="button" onclick="closeCmdPalette()" class="text-xs px-2 py-1 rounded-lg app-card-2 text-muted font-bold">ESC</button>
       </div>
       <div id="cmd-palette-results" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
@@ -795,7 +812,7 @@
   <!-- =========================================================
        PART 3: SIDEBAR DESKTOP & HEADER MUDAH ALIH
        ========================================================= -->
-  <aside id="app-sidebar" class="app-sidebar fixed top-0 bottom-0 left-0 z-50 w-72 lg:w-64 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-250 no-print">
+  <aside id="app-sidebar" class="app-sidebar fixed top-0 bottom-0 left-0 z-50 w-72 lg:w-64 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 no-print">
     <!-- Identiti Sekolah -->
     <div class="p-4 flex items-center gap-3 border-b border-slate-500/15">
       <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-lg p-0.5 ring-2 ring-white/15">
@@ -870,10 +887,11 @@
           <i class="fa-solid fa-lock"></i>
         </button>
       </div>
-      <div class="px-2.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-semibold flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
-        <span class="truncate">PdP Rasmi · Kod CBA1008</span>
-      </div>
+      <button type="button" id="sidebar-sync-pill" onclick="openSyncSection()" class="w-full px-2.5 py-2 rounded-xl bg-slate-500/10 hover:bg-slate-500/20 border border-slate-500/25 text-[11px] font-semibold flex items-center gap-2 text-left transition" title="Klik untuk urus penyegerakan GitHub">
+        <span id="sidebar-sync-dot" class="sync-dot sync-dot-local"></span>
+        <span id="sidebar-sync-text" class="truncate flex-1">Mod Lokal · Klik Sync</span>
+        <i class="fa-brands fa-github opacity-70 text-xs shrink-0"></i>
+      </button>
     </div>
   </aside>
 
@@ -905,7 +923,7 @@
   <main id="main-wrapper" class="lg:ml-64 relative z-10 min-h-screen px-3.5 sm:px-6 lg:px-7 xl:px-8 pt-4 sm:pt-5 pb-24 lg:pb-12">
     <div id="main-container" class="w-full max-w-[1440px] mx-auto space-y-5">
 
-      <!-- Bar Tab Pantas (6 Tab Utama Diminta + Utama) -->
+      <!-- Bar Tab Pantas -->
       <div class="app-card rounded-2xl p-1.5 no-print">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button type="button" data-pill="utama" onclick="switchTab('utama')" class="pill-tab active px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5 shrink-0">
@@ -935,7 +953,7 @@
       <!-- ==================== LAMAN UTAMA (SUSUNAN 8 ELEMEN RASMI) ==================== -->
       <section id="tab-utama" class="tab-section active space-y-6">
 
-        <!-- Header Ucapan & Jam Langsung -->
+        <!-- Header Ucapan, Jam Langsung & Status Penyegerakan -->
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <div id="dash-time-greet" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-1">
@@ -949,6 +967,10 @@
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="dash-sync-badge" onclick="openSyncSection()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11.5px] font-bold app-card hover:border-sky-400 transition">
+              <span id="dash-sync-dot" class="sync-dot sync-dot-local"></span>
+              <span id="dash-sync-label">Mod Lokal</span>
+            </button>
             <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11.5px] font-semibold app-card text-muted">
               <i class="fa-regular fa-clock text-sky-400"></i>
               <span id="dash-clock-text" class="font-mono">--:--:--</span>
@@ -1208,7 +1230,7 @@
             </div>
           </div>
 
-          <!-- KAD TAMBAHAN: ANALISIS & PROFIL LENGKAP -->
+          <!-- KAD TAMBAHAN: ANALISIS PBD -->
           <div onclick="switchTab('analisis')" data-tilt-card class="v60-tilt-card app-card pdp-module-card rounded-3xl p-5 flex flex-col justify-between gap-4">
             <i class="fa-solid fa-chart-pie pdp-module-watermark text-violet-400"></i>
             <div class="relative z-10">
@@ -1233,25 +1255,30 @@
 
         </div>
 
-        <!-- Bar Pautan Pantas Tambahan -->
+        <!-- Bar Tip Penyegerakan & Google Drive -->
         <div class="app-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/25 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-circle-info"></i>
+              <i class="fa-solid fa-cloud-arrow-up"></i>
             </div>
             <div class="min-w-0">
-              <div class="text-xs font-extrabold">Tip Paparan Google Drive di Telefon</div>
-              <div class="text-[11px] text-muted leading-snug">Pastikan folder Drive ditetapkan kepada <b>"Sesiapa yang mempunyai pautan boleh lihat"</b> supaya pratonton terus dalam laman sentiasa lancar.</div>
+              <div class="text-xs font-extrabold">Tip Simpanan Global &amp; Google Drive</div>
+              <div class="text-[11px] text-muted leading-snug">Untuk menyimpan gambar &amp; suntingan supaya kelihatan di semua peranti, aktifkan <b>Penyegerakan Global GitHub</b> di tab Tetapan atau muat naik <b>portal-data.json</b> ke folder GitHub.</div>
             </div>
           </div>
-          <button type="button" onclick="switchTab('profil')" class="px-4 py-2 rounded-xl app-card-2 hover:border-sky-400 text-xs font-bold shrink-0 inline-flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-id-card-clip text-sky-400"></i> Profil Lengkap
-          </button>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="openSyncSection()" class="btn-accent px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
+              <i class="fa-brands fa-github"></i> Urus Sync
+            </button>
+            <button type="button" onclick="switchTab('profil')" class="px-4 py-2 rounded-xl app-card-2 hover:border-sky-400 text-xs font-bold inline-flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-id-card-clip text-sky-400"></i> Profil
+            </button>
+          </div>
         </div>
 
       </section>
-<!-- === TAMAT BAHAGIAN 1 / SAMBUNG BAHAGIAN 2 DI BAWAH BARIS INI === -->
-<!-- ==================== TAB PRAVIE DOKUMEN (DSKP → ANALISIS) ==================== -->
+<!-- === TAMAT BAHAGIAN 1/3 / SAMBUNG BAHAGIAN 2/3 DI BAWAH BARIS INI === -->
+      <!-- ==================== TAB PRATONTON DOKUMEN (DSKP → ANALISIS) ==================== -->
       <!-- 2. DSKP -->
       <section id="tab-dskp" class="tab-section space-y-4">
         <div id="panel-dskp"></div>
@@ -1342,22 +1369,151 @@
         <div id="panel-profil"></div>
       </section>
 
-      <!-- ==================== TETAPAN & TEMA v60 ==================== -->
+      <!-- ==================== TETAPAN, TEMA & PENYEGERAKAN GITHUB v61 ==================== -->
       <section id="tab-tetapan" class="tab-section space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-0.5">Penyesuaian Sistem v60</div>
-            <h2 class="text-xl sm:text-2xl font-extrabold font-display">Tetapan, Tema &amp; Keselamatan</h2>
-            <p class="text-xs text-muted mt-0.5">Semua perubahan disimpan secara automatik di dalam pelayar peranti ini (localStorage).</p>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-0.5">Penyesuaian Sistem v61</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold font-display">Tetapan, Tema &amp; Penyegerakan Global</h2>
+            <p class="text-xs text-muted mt-0.5">Simpanan lokal berlaku serta-merta di peranti ini. Gunakan <b>portal-data.json</b> di GitHub supaya semua peranti lain memaparkan suntingan &amp; gambar yang sama.</p>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="downloadPortalDataJSON()" class="btn-accent px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-file-arrow-down"></i> Muat Turun portal-data.json
+            </button>
             <button type="button" onclick="exportSettingsJSON()" class="px-3.5 py-2 rounded-xl app-card text-xs font-bold hover:border-sky-400 inline-flex items-center gap-1.5">
-              <i class="fa-solid fa-download text-emerald-400"></i> Eksport JSON
+              <i class="fa-solid fa-download text-emerald-400"></i> Sandaran JSON
             </button>
             <label class="px-3.5 py-2 rounded-xl app-card text-xs font-bold hover:border-sky-400 inline-flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-upload text-sky-400"></i> Import JSON
               <input type="file" accept=".json,application/json" class="hidden" onchange="importSettingsJSON(event)" />
             </label>
+          </div>
+        </div>
+
+        <!-- PANEL PENYEGERAKAN GLOBAL GITHUB (portal-data.json) -->
+        <div id="sync-settings-card" class="app-card rounded-3xl p-5 sm:p-6 space-y-4 border-sky-500/30">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-400 border border-sky-500/30 flex items-center justify-center text-xl shrink-0">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-sm sm:text-base font-extrabold">Penyegerakan Global GitHub (portal-data.json)</h3>
+                  <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    <span id="sync-card-dot" class="sync-dot sync-dot-local"></span>
+                    <span id="sync-status-label">MOD LOKAL</span>
+                  </span>
+                </div>
+                <p id="sync-status-desc" class="text-[11.5px] text-muted mt-1 leading-relaxed">
+                  Laman akan memuat turun <code class="font-mono text-sky-400">./portal-data.json</code> secara automatik setiap kali dibuka di mana-mana peranti.
+                </p>
+                <div id="sync-last-updated" class="text-[10.5px] text-muted font-mono mt-1"></div>
+              </div>
+            </div>
+            <button type="button" onclick="reloadRemotePortalData(true)" class="px-3.5 py-2 rounded-xl app-card-2 hover:border-sky-400 text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0">
+              <i class="fa-solid fa-rotate"></i> Tarik Data Terkini
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 pt-2 border-t border-slate-500/15">
+            <!-- Pilihan A: Manual Tanpa Token -->
+            <div class="app-card-2 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 text-[10px] font-extrabold">PILIHAN A</span>
+                <h4 class="text-xs sm:text-sm font-extrabold">Muat Naik Manual (Tanpa Token)</h4>
+              </div>
+              <ol class="text-[11.5px] text-muted space-y-1.5 list-decimal list-inside leading-relaxed">
+                <li>Edit tema, profil, pautan atau gambar di halaman Tetapan ini.</li>
+                <li>Klik butang <b>Muat Turun portal-data.json</b> di bawah.</li>
+                <li>Muat naik fail tersebut ke folder GitHub yang sama dengan <code class="font-mono">index.html</code> (ganti fail lama jika ada).</li>
+                <li>Tunggu sebentar sehingga GitHub Pages siap mengemas kini; semua peranti akan memaparkan perubahan yang sama.</li>
+              </ol>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="downloadPortalDataJSON()" class="btn-accent px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-file-export"></i> Muat Turun portal-data.json
+                </button>
+              </div>
+              <p class="text-[10.5px] text-muted leading-snug">
+                <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>
+                Token GitHub <b>tidak</b> disertakan dalam fail JSON, dan nombor PIN akan di-<i>hash</i> (SHA-256) supaya selamat dalam repositori awam.
+              </p>
+            </div>
+
+            <!-- Pilihan B: Auto-Terbit Melalui GitHub API -->
+            <div class="app-card-2 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-500/25 text-[10px] font-extrabold">PILIHAN B</span>
+                  <h4 class="text-xs sm:text-sm font-extrabold">Auto-Terbit Terus ke GitHub (Admin)</h4>
+                </div>
+                <span class="text-[10px] font-bold text-amber-400"><i class="fa-solid fa-lock mr-1"></i> Token hanya di peranti ini</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted block mb-1">Username / Owner GitHub</label>
+                  <input type="text" id="inp-gh-owner" autocomplete="off" placeholder="contoh: cikguhakim" class="app-input w-full px-3 py-2 rounded-xl text-xs font-mono" />
+                </div>
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted block mb-1">Nama Repository</label>
+                  <input type="text" id="inp-gh-repo" autocomplete="off" placeholder="contoh: portal-pdp" class="app-input w-full px-3 py-2 rounded-xl text-xs font-mono" />
+                </div>
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted block mb-1">Branch</label>
+                  <input type="text" id="inp-gh-branch" autocomplete="off" value="main" placeholder="main" class="app-input w-full px-3 py-2 rounded-xl text-xs font-mono" />
+                </div>
+                <div>
+                  <label class="text-[10.5px] font-bold text-muted block mb-1">Laluan Fail Data</label>
+                  <input type="text" id="inp-gh-path" autocomplete="off" value="portal-data.json" placeholder="portal-data.json" class="app-input w-full px-3 py-2 rounded-xl text-xs font-mono" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-[10.5px] font-bold text-muted block mb-1">GitHub Fine-grained Personal Access Token</label>
+                  <div class="flex gap-1.5">
+                    <input type="password" id="inp-gh-token" autocomplete="new-password" placeholder="github_pat_..." class="app-input flex-1 px-3 py-2 rounded-xl text-xs font-mono min-w-0" />
+                    <button type="button" onclick="toggleTokenVisibility()" id="btn-toggle-gh-token" class="px-3 py-2 rounded-xl app-card hover:border-sky-400 text-xs shrink-0" title="Tunjuk/Sembunyi Token">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20 cursor-pointer">
+                <div class="min-w-0">
+                  <div class="text-[11.5px] font-extrabold">Auto-Terbit Setiap Kali Simpan</div>
+                  <div class="text-[10.5px] text-muted">Setiap perubahan tema, profil, pautan atau gambar akan terus dihantar ke GitHub.</div>
+                </div>
+                <input type="checkbox" id="toggle-gh-autosync" onchange="setGhAutoPublish(this.checked)" class="w-5 h-5 accent-blue-500 rounded cursor-pointer shrink-0" />
+              </label>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="saveGitHubConfig()" class="px-3.5 py-2 rounded-xl app-card hover:border-sky-400 text-xs font-extrabold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-floppy-disk text-sky-400"></i> Simpan Sambungan
+                </button>
+                <button type="button" onclick="testGitHubConnection()" class="px-3.5 py-2 rounded-xl app-card hover:border-emerald-400 text-xs font-bold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-plug-circle-check text-emerald-400"></i> Uji Sambungan
+                </button>
+                <button type="button" id="btn-gh-publish" onclick="publishToGitHub(true)" class="btn-accent px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Terbit ke GitHub
+                </button>
+                <button type="button" onclick="clearGitHubConfig()" class="px-3 py-2 rounded-xl app-card text-rose-400 hover:border-rose-400 text-xs font-bold inline-flex items-center gap-1" title="Padam konfigurasi dan token daripada peranti ini">
+                  <i class="fa-solid fa-trash-can"></i> Padam Token
+                </button>
+              </div>
+
+              <div id="gh-sync-log" class="hidden text-[11px] font-mono rounded-xl px-3 py-2 border border-slate-500/20 bg-slate-950/50 text-slate-200 leading-relaxed break-words"></div>
+
+              <details class="text-[11px] text-muted pt-1">
+                <summary class="cursor-pointer font-bold text-sky-400 hover:underline">Cara buat Token GitHub yang selamat</summary>
+                <div class="mt-2 space-y-1 pl-2 border-l-2 border-sky-500/35 leading-relaxed">
+                  <div>1. Buka akaun GitHub → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b>.</div>
+                  <div>2. Pada <b>Repository access</b>, pilih <b>Only select repositories</b> dan tandakan repo portal ini sahaja.</div>
+                  <div>3. Di bahagian <b>Permissions</b> (Repository permissions), tetapkan <b>Contents</b> kepada <b>Read and write</b>.</div>
+                  <div>4. Salin token tersebut dan tampal di ruangan atas hanya pada telefon/komputer admin anda.</div>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
 
@@ -1433,18 +1589,19 @@
           <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
             <i class="fa-solid fa-camera text-emerald-400"></i> Gambar Profil Guru &amp; Logo Sekolah
           </h3>
-          <p class="text-[11.5px] text-muted">Jika fail imej asal tiada dalam folder hosting yang sama, muat naik foto terus di sini (disimpan padat dalam pelayar).</p>
+          <p class="text-[11.5px] text-muted">Gambar akan dimampatkan secara automatik supaya pantas dimuat naik ke GitHub (format PNG transparan logo sekolah dikekalkan). Selepas mengganti gambar, terbitkan ke <b>portal-data.json</b> supaya muncul di semua peranti.</p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="app-card-2 rounded-2xl p-4 flex items-center gap-4">
               <div class="w-16 h-16 rounded-2xl overflow-hidden bg-slate-800 shrink-0 flex items-center justify-center border border-slate-500/30">
-                <img id="set-preview-guru" src="IMG_9097.jpg" alt="Foto Guru" class="w-full h-full object-cover object-top" />
+                <img id="set-preview-guru" src="IMG_9097.jpg" alt="Foto Guru" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); document.getElementById('set-preview-guru-fb').classList.remove('hidden');" />
+                <span id="set-preview-guru-fb" class="hidden text-xs font-extrabold text-slate-300">CH</span>
               </div>
               <div class="min-w-0 flex-1 space-y-2">
                 <div class="text-xs font-extrabold">Foto Profil Guru</div>
                 <div class="flex flex-wrap gap-1.5">
                   <label class="btn-accent px-3 py-1.5 rounded-lg text-[11px] font-extrabold cursor-pointer">
                     <i class="fa-solid fa-upload mr-1"></i> Ganti
-                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'guruPhoto', 480)" />
+                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'guruPhoto', 520)" />
                   </label>
                   <button type="button" onclick="clearCustomImage('guruPhoto')" class="px-3 py-1.5 rounded-lg app-card text-[11px] font-bold text-rose-400">Lalai</button>
                 </div>
@@ -1453,14 +1610,15 @@
 
             <div class="app-card-2 rounded-2xl p-4 flex items-center gap-4">
               <div class="w-16 h-16 rounded-2xl overflow-hidden bg-white p-1 shrink-0 flex items-center justify-center border border-slate-500/30">
-                <img id="set-preview-logo" src="305316937_393062206327300_7726483944971813560_n.jpg" alt="Logo Sekolah" class="w-full h-full object-contain" />
+                <img id="set-preview-logo" src="305316937_393062206327300_7726483944971813560_n.jpg" alt="Logo Sekolah" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); document.getElementById('set-preview-logo-fb').classList.remove('hidden');" />
+                <span id="set-preview-logo-fb" class="hidden text-[10px] font-extrabold text-blue-900">SKKR</span>
               </div>
               <div class="min-w-0 flex-1 space-y-2">
                 <div class="text-xs font-extrabold">Logo Sekolah</div>
                 <div class="flex flex-wrap gap-1.5">
                   <label class="btn-accent px-3 py-1.5 rounded-lg text-[11px] font-extrabold cursor-pointer">
                     <i class="fa-solid fa-upload mr-1"></i> Ganti
-                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'schoolLogo', 320)" />
+                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'schoolLogo', 360)" />
                   </label>
                   <button type="button" onclick="clearCustomImage('schoolLogo')" class="px-3 py-1.5 rounded-lg app-card text-[11px] font-bold text-rose-400">Lalai</button>
                 </div>
@@ -1536,7 +1694,7 @@
               </h3>
               <span id="pin-status-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/20 text-muted">TIDAK AKTIF</span>
             </div>
-            <p class="text-[11.5px] text-muted">Tetapkan PIN 4 hingga 6 digit untuk mengunci paparan portal. Pemulihan menggunakan <b>Nama Penuh Guru</b>.</p>
+            <p class="text-[11.5px] text-muted">Tetapkan PIN 4 hingga 6 digit untuk mengunci paparan portal. Semasa diterbitkan ke <b>portal-data.json</b>, PIN disimpan sebagai <i>hash</i> SHA-256 (bukan digit asal). Pemulihan menggunakan <b>Nama Penuh Guru</b>.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input type="password" inputmode="numeric" maxlength="6" id="inp-pin-new" placeholder="PIN baharu (4–6 digit)" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono" />
               <input type="text" id="inp-pin-hint" placeholder="Petunjuk PIN (pilihan)" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
@@ -1559,7 +1717,7 @@
               <h3 class="text-sm sm:text-base font-extrabold text-rose-400 flex items-center gap-2">
                 <i class="fa-solid fa-rotate-left"></i> Set Semula Portal
               </h3>
-              <p class="text-[11.5px] text-muted leading-relaxed">Padam semua tetapan tersuai, pautan ubah suai, tema pilihan, PIN, dan gambar yang dimuat naik, lalu kembali kepada tetapan asal portal SK Kampung Raja (CBA1008).</p>
+              <p class="text-[11.5px] text-muted leading-relaxed">Padam semua tetapan tempatan, pautan ubah suai, tema pilihan, PIN dan gambar yang dimuat naik di pelayar ini (token GitHub tidak dipadam kecuali melalui butang <b>Padam Token</b>), lalu kembali kepada tetapan asal SK Kampung Raja (CBA1008).</p>
             </div>
             <div>
               <button type="button" onclick="confirmResetAll()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/35 text-xs font-extrabold inline-flex items-center gap-1.5 transition">
@@ -1598,15 +1756,21 @@
       </button>
     </div>
   </nav>
-
+<!-- === TAMAT BAHAGIAN 2/3 / SAMBUNG BAHAGIAN 3/3 DI BAWAH BARIS INI === -->
   <!-- =========================================================
-       PART 5: ENJIN JAVASCRIPT LENGKAP v60
+       PART 5: ENJIN JAVASCRIPT LENGKAP v61 (SYNC GITHUB)
        ========================================================= -->
   <script>
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'pdp_cg_hakim_cba1008_v60';
+      const SCHEMA_VERSION = 61;
+      const STORAGE_KEY = 'pdp_cg_hakim_cba1008_v61';
+      const LEGACY_STORAGE_KEY = 'pdp_cg_hakim_cba1008_v60';
+      const SYNC_META_KEY = 'pdp_cg_hakim_sync_meta_v61';
+      const GH_CONFIG_KEY = 'pdp_cg_hakim_gh_config_v61';
+      const PIN_SALT = 'cba1008_pdp_hakim_v61:';
+
       const DEFAULT_GURU_PHOTO = 'IMG_9097.jpg';
       const DEFAULT_SCHOOL_LOGO = '305316937_393062206327300_7726483944971813560_n.jpg';
 
@@ -1719,13 +1883,16 @@
       ];
 
       const DEFAULT_STATE = {
+        schemaVersion: SCHEMA_VERSION,
+        updatedAt: '',
         theme: 'aurora',
         bannerPattern: 'academic',
         soundEnabled: true,
         liteMode: false,
         defaultDriveView: 'grid',
         pinEnabled: false,
-        pinCode: '',
+        pinHash: '',
+        pinLength: 0,
         pinHint: '',
         images: {
           guruPhoto: '',
@@ -1754,43 +1921,40 @@
         }
       };
 
-      function deepClone(obj) {
-        return JSON.parse(JSON.stringify(obj));
-      }
+      const DEFAULT_GH_CONFIG = {
+        owner: '',
+        repo: '',
+        branch: 'main',
+        path: 'portal-data.json',
+        token: '',
+        autoPublish: false
+      };
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return deepClone(DEFAULT_STATE);
-          const parsed = JSON.parse(raw);
-          return {
-            ...deepClone(DEFAULT_STATE),
-            ...parsed,
-            images: { ...DEFAULT_STATE.images, ...(parsed.images || {}) },
-            profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
-            links: { ...DEFAULT_STATE.links, ...(parsed.links || {}) }
-          };
-        } catch (e) {
-          return deepClone(DEFAULT_STATE);
-        }
-      }
+      const DEFAULT_SYNC_META = {
+        localDirty: false,
+        lastPublishedAt: '',
+        lastRemoteLoadedAt: '',
+        lastCommitSha: ''
+      };
 
-      let state = loadState();
+      let state = deepClone(DEFAULT_STATE);
+      let ghConfig = deepClone(DEFAULT_GH_CONFIG);
+      let syncMeta = deepClone(DEFAULT_SYNC_META);
       let currentTab = 'utama';
-      let viewModes = {}; // per-tab override ('grid' | 'list')
+      let viewModes = {};
       let loadedFrames = {};
       let pinBuffer = '';
+      let sessionUnlocked = false;
       let toneSynth = null;
       let cmdIndexList = [];
+      let isPublishing = false;
+      let pendingAutoPublish = false;
+      let autoPublishTimer = null;
+      let currentSyncStatus = { kind: 'local', badge: 'MOD LOKAL', desc: 'Menggunakan simpanan lokal pelayar.' };
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          return true;
-        } catch (e) {
-          showToast('Storan pelayar penuh. Sila kurangkan saiz gambar yang dimuat naik.', 'error');
-          return false;
-        }
+      /* -------------------- UTILITI UMUM -------------------- */
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
       }
 
       function escapeHtml(str) {
@@ -1807,6 +1971,738 @@
         if (/^https?:\/\//i.test(trimmed)) return trimmed;
         return '#';
       }
+
+      function safeImageSrc(src, fallback) {
+        const val = String(src || '').trim();
+        if (!val) return fallback || '';
+        if (/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(val)) return val;
+        if (/^https?:\/\//i.test(val)) return val;
+        if (/^[A-Za-z0-9._\-/]+$/.test(val) && !val.includes('..')) return val;
+        return fallback || '';
+      }
+
+      function sanitizeGhPath(path) {
+        const cleaned = String(path || 'portal-data.json')
+          .trim()
+          .replace(/\\/g, '/')
+          .replace(/^\/+|\/+$/g, '')
+          .replace(/\/+/g, '/');
+        if (!cleaned || cleaned.split('/').some(function (seg) { return seg === '..' || seg === '.'; })) {
+          return 'portal-data.json';
+        }
+        return cleaned;
+      }
+
+      function encodeGhPath(path) {
+        return sanitizeGhPath(path).split('/').map(encodeURIComponent).join('/');
+      }
+
+      function parseIsoMs(iso) {
+        if (!iso) return 0;
+        const ms = Date.parse(iso);
+        return Number.isFinite(ms) ? ms : 0;
+      }
+
+      function formatDateTimeMy(iso) {
+        const ms = parseIsoMs(iso);
+        if (!ms) return '';
+        try {
+          return new Intl.DateTimeFormat('ms-MY', {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+          }).format(new Date(ms));
+        } catch (e) {
+          return new Date(ms).toLocaleString();
+        }
+      }
+
+      function formatCommitTimestamp() {
+        const d = new Date();
+        const pad = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+          ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        const chunkSize = 0x4000;
+        const parts = [];
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          const slice = bytes.subarray(i, i + chunkSize);
+          parts.push(String.fromCharCode.apply(null, slice));
+        }
+        return btoa(parts.join(''));
+      }
+
+      function formatBytesKB(bytes) {
+        return (bytes / 1024).toFixed(1) + ' KB';
+      }
+
+      /* -------------------- ENJIN SHA-256 (WEB CRYPTO + FALLBACK) -------------------- */
+      function sha256FallbackHex(input) {
+        const bytes = new TextEncoder().encode(input);
+        const primes = [];
+        for (let n = 2; primes.length < 64; n++) {
+          let prime = true;
+          for (let d = 2; d * d <= n; d++) {
+            if (n % d === 0) { prime = false; break; }
+          }
+          if (prime) primes.push(n);
+        }
+        const H = new Uint32Array(8);
+        const K = new Uint32Array(64);
+        for (let i = 0; i < 8; i++) {
+          H[i] = Math.floor((Math.sqrt(primes[i]) % 1) * 4294967296) >>> 0;
+        }
+        for (let i = 0; i < 64; i++) {
+          K[i] = Math.floor((Math.cbrt(primes[i]) % 1) * 4294967296) >>> 0;
+        }
+
+        const bitLen = bytes.length * 8;
+        const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+        const buf = new Uint8Array(paddedLen);
+        buf.set(bytes);
+        buf[bytes.length] = 0x80;
+        const dv = new DataView(buf.buffer);
+        const highBits = Math.floor(bitLen / 4294967296);
+        const lowBits = bitLen >>> 0;
+        dv.setUint32(paddedLen - 8, highBits, false);
+        dv.setUint32(paddedLen - 4, lowBits, false);
+
+        const rotr = function (v, n) { return (v >>> n) | (v << (32 - n)); };
+        const w = new Uint32Array(64);
+
+        for (let off = 0; off < paddedLen; off += 64) {
+          for (let i = 0; i < 16; i++) {
+            w[i] = dv.getUint32(off + i * 4, false);
+          }
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+            const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+            w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+          }
+          let a = H[0], b = H[1], c = H[2], d = H[3];
+          let e = H[4], f = H[5], g = H[6], h = H[7];
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ ((~e) & g);
+            const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + temp1) >>> 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+          H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+          H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+
+        let hex = '';
+        for (let i = 0; i < 8; i++) {
+          hex += H[i].toString(16).padStart(8, '0');
+        }
+        return hex;
+      }
+
+      async function hashPin(pin) {
+        const text = PIN_SALT + String(pin || '');
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+          try {
+            const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+            return Array.from(new Uint8Array(digest)).map(function (b) {
+              return b.toString(16).padStart(2, '0');
+            }).join('');
+          } catch (e) {
+            return sha256FallbackHex(text);
+          }
+        }
+        return sha256FallbackHex(text);
+      }
+
+      /* -------------------- PENORMALAN DATA & SIMPANAN LOKAL -------------------- */
+      function normalizeState(raw) {
+        const src = raw && typeof raw === 'object' ? raw : {};
+        const merged = {
+          ...deepClone(DEFAULT_STATE),
+          schemaVersion: SCHEMA_VERSION,
+          updatedAt: typeof src.updatedAt === 'string' ? src.updatedAt : '',
+          theme: THEME_LIST.some(function (t) { return t.id === src.theme; }) ? src.theme : DEFAULT_STATE.theme,
+          bannerPattern: PATTERN_LIST.some(function (p) { return p.id === src.bannerPattern; }) ? src.bannerPattern : DEFAULT_STATE.bannerPattern,
+          soundEnabled: typeof src.soundEnabled === 'boolean' ? src.soundEnabled : DEFAULT_STATE.soundEnabled,
+          liteMode: typeof src.liteMode === 'boolean' ? src.liteMode : DEFAULT_STATE.liteMode,
+          defaultDriveView: src.defaultDriveView === 'list' ? 'list' : 'grid',
+          pinEnabled: !!src.pinEnabled,
+          pinHash: typeof src.pinHash === 'string' && /^[a-f0-9]{64}$/i.test(src.pinHash) ? src.pinHash.toLowerCase() : '',
+          pinLength: Number.isInteger(src.pinLength) && src.pinLength >= 4 && src.pinLength <= 6 ? src.pinLength : 0,
+          pinHint: typeof src.pinHint === 'string' ? src.pinHint.slice(0, 120) : '',
+          images: { ...DEFAULT_STATE.images },
+          profile: { ...DEFAULT_STATE.profile },
+          links: { ...DEFAULT_STATE.links }
+        };
+
+        if (src.images && typeof src.images === 'object') {
+          merged.images.guruPhoto = safeImageSrc(src.images.guruPhoto, '');
+          merged.images.schoolLogo = safeImageSrc(src.images.schoolLogo, '');
+          merged.images.bannerBg = safeImageSrc(src.images.bannerBg, '');
+        }
+
+        if (src.profile && typeof src.profile === 'object') {
+          Object.keys(DEFAULT_STATE.profile).forEach(function (k) {
+            if (typeof src.profile[k] === 'string' && src.profile[k].trim()) {
+              merged.profile[k] = src.profile[k].trim();
+            }
+          });
+        }
+
+        if (src.links && typeof src.links === 'object') {
+          Object.keys(DEFAULT_STATE.links).forEach(function (k) {
+            const val = typeof src.links[k] === 'string' ? src.links[k].trim() : '';
+            if (val && /^https?:\/\//i.test(val)) {
+              merged.links[k] = val;
+            }
+          });
+        }
+
+        if (!merged.pinHash) {
+          merged.pinEnabled = false;
+          merged.pinLength = 0;
+        } else if (!merged.pinLength) {
+          merged.pinLength = 4;
+        }
+
+        return merged;
+      }
+
+      async function migrateLegacyPinIfNeeded(rawObj, targetState) {
+        if (rawObj && typeof rawObj.pinCode === 'string' && /^\d{4,6}$/.test(rawObj.pinCode) && !targetState.pinHash) {
+          targetState.pinHash = await hashPin(rawObj.pinCode);
+          targetState.pinLength = rawObj.pinCode.length;
+          targetState.pinEnabled = !!rawObj.pinEnabled;
+          saveStateLocal();
+        }
+      }
+
+      function buildPublicPayload() {
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          updatedAt: state.updatedAt || new Date().toISOString(),
+          theme: state.theme,
+          bannerPattern: state.bannerPattern,
+          soundEnabled: !!state.soundEnabled,
+          liteMode: !!state.liteMode,
+          defaultDriveView: state.defaultDriveView === 'list' ? 'list' : 'grid',
+          pinEnabled: !!(state.pinEnabled && state.pinHash),
+          pinHash: state.pinEnabled ? state.pinHash : '',
+          pinLength: state.pinEnabled ? (state.pinLength || 4) : 0,
+          pinHint: state.pinEnabled ? (state.pinHint || '') : '',
+          images: {
+            guruPhoto: state.images.guruPhoto || '',
+            schoolLogo: state.images.schoolLogo || '',
+            bannerBg: state.images.bannerBg || ''
+          },
+          profile: { ...state.profile },
+          links: { ...state.links }
+        };
+      }
+
+      function loadStateFromLocal() {
+        let rawObj = null;
+        try {
+          const v61 = localStorage.getItem(STORAGE_KEY);
+          if (v61) {
+            rawObj = JSON.parse(v61);
+          } else {
+            const v60 = localStorage.getItem(LEGACY_STORAGE_KEY);
+            if (v60) rawObj = JSON.parse(v60);
+          }
+        } catch (e) {
+          rawObj = null;
+        }
+        return { rawObj: rawObj, normalized: normalizeState(rawObj) };
+      }
+
+      function loadSyncMeta() {
+        try {
+          const raw = localStorage.getItem(SYNC_META_KEY);
+          if (!raw) return deepClone(DEFAULT_SYNC_META);
+          return { ...deepClone(DEFAULT_SYNC_META), ...JSON.parse(raw) };
+        } catch (e) {
+          return deepClone(DEFAULT_SYNC_META);
+        }
+      }
+
+      function saveSyncMeta() {
+        try {
+          localStorage.setItem(SYNC_META_KEY, JSON.stringify(syncMeta));
+        } catch (e) { /* abaikan */ }
+      }
+
+      function loadGhConfig() {
+        try {
+          const raw = localStorage.getItem(GH_CONFIG_KEY);
+          if (!raw) return deepClone(DEFAULT_GH_CONFIG);
+          const parsed = JSON.parse(raw);
+          return {
+            owner: String(parsed.owner || '').trim(),
+            repo: String(parsed.repo || '').trim(),
+            branch: String(parsed.branch || 'main').trim() || 'main',
+            path: sanitizeGhPath(parsed.path),
+            token: String(parsed.token || '').trim(),
+            autoPublish: !!parsed.autoPublish
+          };
+        } catch (e) {
+          return deepClone(DEFAULT_GH_CONFIG);
+        }
+      }
+
+      function saveGhConfigLocal() {
+        try {
+          localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(ghConfig));
+          return true;
+        } catch (e) {
+          showToast('Tidak dapat menyimpan konfigurasi GitHub di pelayar.', 'error');
+          return false;
+        }
+      }
+
+      function saveStateLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(buildPublicPayload()));
+          return true;
+        } catch (e) {
+          showToast('Storan pelayar penuh. Cuba gunakan gambar yang lebih kecil.', 'error');
+          return false;
+        }
+      }
+
+      function canPublishToGitHub() {
+        return !!(ghConfig.owner && ghConfig.repo && ghConfig.branch && ghConfig.path && ghConfig.token);
+      }
+
+      function recordLocalChange(skipAutoPublish) {
+        state.updatedAt = new Date().toISOString();
+        syncMeta.localDirty = true;
+        saveSyncMeta();
+        const saved = saveStateLocal();
+        if (!saved) return false;
+
+        if (canPublishToGitHub()) {
+          if (ghConfig.autoPublish && !skipAutoPublish) {
+            setSyncStatus('busy', 'MENUNGGU TERBIT', 'Perubahan dikesan. Bersedia menghantar ke GitHub...');
+            scheduleAutoPublish();
+          } else {
+            setSyncStatus('local', 'BELUM DITERBIT', 'Ada perubahan baharu di peranti ini. Tekan Terbit ke GitHub atau muat turun portal-data.json.');
+          }
+        } else {
+          setSyncStatus('local', 'BELUM DISEGERAK', 'Perubahan disimpan di peranti ini sahaja. Muat turun portal-data.json atau sambung GitHub API di Tetapan.');
+        }
+        return true;
+      }
+
+      /* -------------------- UI STATUS PENYEGERAKAN -------------------- */
+      function setSyncStatus(kind, badge, desc) {
+        currentSyncStatus = { kind: kind, badge: badge, desc: desc };
+        const dotClassMap = {
+          ok: 'sync-dot sync-dot-ok',
+          local: 'sync-dot sync-dot-local',
+          busy: 'sync-dot sync-dot-busy',
+          err: 'sync-dot sync-dot-err'
+        };
+        const badgeClassMap = {
+          ok: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30',
+          local: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/30',
+          busy: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-500/15 text-sky-400 border border-sky-500/30',
+          err: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/15 text-rose-400 border border-rose-500/30'
+        };
+        const dotCls = dotClassMap[kind] || dotClassMap.local;
+
+        const sbDot = document.getElementById('sidebar-sync-dot');
+        const sbTxt = document.getElementById('sidebar-sync-text');
+        const dDot = document.getElementById('dash-sync-dot');
+        const dLbl = document.getElementById('dash-sync-label');
+        const cDot = document.getElementById('sync-card-dot');
+        const cBadge = document.getElementById('sync-status-badge');
+        const cLbl = document.getElementById('sync-status-label');
+        const cDesc = document.getElementById('sync-status-desc');
+        const cTime = document.getElementById('sync-last-updated');
+
+        if (sbDot) sbDot.className = dotCls;
+        if (sbTxt) sbTxt.textContent = badge;
+        if (dDot) dDot.className = dotCls;
+        if (dLbl) dLbl.textContent = badge;
+        if (cDot) cDot.className = dotCls;
+        if (cBadge) cBadge.className = badgeClassMap[kind] || badgeClassMap.local;
+        if (cLbl) cLbl.textContent = badge;
+        if (cDesc && desc) cDesc.textContent = desc;
+
+        if (cTime) {
+          const parts = [];
+          if (state.updatedAt) parts.push('Data terkini: ' + formatDateTimeMy(state.updatedAt));
+          if (syncMeta.lastPublishedAt) parts.push('Terbit GitHub: ' + formatDateTimeMy(syncMeta.lastPublishedAt));
+          if (syncMeta.lastCommitSha) parts.push('Commit: ' + syncMeta.lastCommitSha.slice(0, 7));
+          cTime.textContent = parts.join('  ·  ');
+        }
+      }
+
+      function writeGhLog(msg, tone) {
+        const logEl = document.getElementById('gh-sync-log');
+        if (!logEl) return;
+        const toneColor = tone === 'err' ? 'text-rose-300 border-rose-500/35'
+          : (tone === 'ok' ? 'text-emerald-300 border-emerald-500/35'
+            : (tone === 'warn' ? 'text-amber-300 border-amber-500/35' : 'text-sky-200 border-sky-500/30'));
+        logEl.className = 'text-[11px] font-mono rounded-xl px-3 py-2 border bg-slate-950/60 leading-relaxed break-words ' + toneColor;
+        logEl.textContent = '[' + new Date().toLocaleTimeString('ms-MY') + '] ' + msg;
+      }
+
+      function populateGhForm() {
+        const setVal = function (id, val) {
+          const el = document.getElementById(id);
+          if (el) el.value = val;
+        };
+        setVal('inp-gh-owner', ghConfig.owner);
+        setVal('inp-gh-repo', ghConfig.repo);
+        setVal('inp-gh-branch', ghConfig.branch || 'main');
+        setVal('inp-gh-path', ghConfig.path || 'portal-data.json');
+        setVal('inp-gh-token', ghConfig.token);
+        const autoChk = document.getElementById('toggle-gh-autosync');
+        if (autoChk) autoChk.checked = !!ghConfig.autoPublish;
+      }
+
+      function readGhFormIntoConfig() {
+        const getVal = function (id) {
+          const el = document.getElementById(id);
+          return el ? el.value.trim() : '';
+        };
+        ghConfig.owner = getVal('inp-gh-owner');
+        ghConfig.repo = getVal('inp-gh-repo');
+        ghConfig.branch = getVal('inp-gh-branch') || 'main';
+        ghConfig.path = sanitizeGhPath(getVal('inp-gh-path') || 'portal-data.json');
+        ghConfig.token = getVal('inp-gh-token');
+        const autoChk = document.getElementById('toggle-gh-autosync');
+        ghConfig.autoPublish = autoChk ? !!autoChk.checked : false;
+        saveGhConfigLocal();
+      }
+
+      window.openSyncSection = function () {
+        window.switchTab('tetapan');
+        setTimeout(function () {
+          const card = document.getElementById('sync-settings-card');
+          if (!card) return;
+          card.scrollIntoView({ behavior: state.liteMode ? 'auto' : 'smooth', block: 'start' });
+          card.classList.add('ring-2', 'ring-sky-400/70');
+          setTimeout(function () {
+            card.classList.remove('ring-2', 'ring-sky-400/70');
+          }, 1600);
+        }, 120);
+      };
+
+      window.toggleTokenVisibility = function () {
+        const inp = document.getElementById('inp-gh-token');
+        const btn = document.getElementById('btn-toggle-gh-token');
+        if (!inp || !btn) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.innerHTML = show ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+      };
+
+      window.setGhAutoPublish = function (enabled) {
+        readGhFormIntoConfig();
+        ghConfig.autoPublish = !!enabled;
+        saveGhConfigLocal();
+        if (enabled && !canPublishToGitHub()) {
+          showToast('Sila lengkapkan maklumat GitHub & Token dahulu untuk auto-terbit.', 'warn');
+        } else if (enabled) {
+          showToast('Auto-terbit ke GitHub diaktifkan.', 'success');
+        } else {
+          showToast('Auto-terbit dimatikan. Anda masih boleh tekan Terbit secara manual.', 'info');
+        }
+      };
+
+      window.saveGitHubConfig = function () {
+        readGhFormIntoConfig();
+        if (!ghConfig.owner || !ghConfig.repo) {
+          playSound('err');
+          showToast('Sila isi Username/Owner dan Nama Repository GitHub.', 'error');
+          return;
+        }
+        populateGhForm();
+        playSound('ok');
+        writeGhLog('Konfigurasi GitHub disimpan secara tempatan pada peranti ini (' + ghConfig.owner + '/' + ghConfig.repo + ' · branch ' + ghConfig.branch + ').', 'ok');
+        showToast('Konfigurasi sambungan GitHub berjaya disimpan.', 'success');
+      };
+
+      window.clearGitHubConfig = function () {
+        localStorage.removeItem(GH_CONFIG_KEY);
+        ghConfig = deepClone(DEFAULT_GH_CONFIG);
+        populateGhForm();
+        writeGhLog('Konfigurasi dan token GitHub telah dipadam daripada peranti ini.', 'warn');
+        if (!syncMeta.localDirty && syncMeta.lastRemoteLoadedAt) {
+          setSyncStatus('ok', 'SEGERAK (READ)', 'Token dipadam. Laman masih membaca data global daripada portal-data.json.');
+        } else {
+          setSyncStatus('local', 'MOD LOKAL', 'Token GitHub telah dipadam daripada peranti ini.');
+        }
+        playSound('info');
+        showToast('Token GitHub dipadam daripada pelayar ini.', 'info');
+      };
+
+      /* -------------------- AUTO-MUAT ./portal-data.json -------------------- */
+      async function loadRemotePortalData(force) {
+        if (window.location.protocol === 'file:') {
+          setSyncStatus('local', 'MOD LOKAL', 'Fail dibuka secara terus (file://). Muat naik ke GitHub Pages untuk auto-muat portal-data.json di semua peranti.');
+          if (force) {
+            showToast('Auto-tarik hanya berjalan bila dibuka melalui pautan web (http/https).', 'warn');
+          }
+          return false;
+        }
+
+        const dataPath = sanitizeGhPath(ghConfig.path || 'portal-data.json');
+        const url = './' + dataPath + '?t=' + Date.now();
+        if (force) setSyncStatus('busy', 'MEMUAT DATA...', 'Mengambil fail terkini daripada pelayan GitHub Pages...');
+
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (res.status === 404) {
+            setSyncStatus('local', 'BELUM DITERBIT', 'Fail ' + dataPath + ' belum wujud dalam repositori ini. Muat turun & muat naik ke GitHub atau guna Pilihan B.');
+            if (force) {
+              showToast('Fail ' + dataPath + ' belum ditemui di repositori.', 'warn');
+              writeGhLog('404: ' + dataPath + ' belum wujud di sebelah index.html.', 'warn');
+            }
+            return false;
+          }
+          if (!res.ok) {
+            throw new Error('HTTP ' + res.status);
+          }
+          const remoteRaw = await res.json();
+          const remoteState = normalizeState(remoteRaw);
+          const remoteTs = parseIsoMs(remoteState.updatedAt);
+          const localTs = parseIsoMs(state.updatedAt);
+
+          const shouldApply = force || !syncMeta.localDirty || remoteTs > localTs;
+          if (shouldApply) {
+            state = remoteState;
+            syncMeta.localDirty = false;
+            syncMeta.lastRemoteLoadedAt = new Date().toISOString();
+            saveSyncMeta();
+            saveStateLocal();
+
+            const prevLoaded = { ...loadedFrames };
+            loadedFrames = {};
+            applyAllSettings();
+            if (currentTab === 'tetapan') renderLinksEditor();
+            Object.keys(prevLoaded).forEach(function (tabId) {
+              if (tabId === currentTab) renderModulePanel(tabId, true);
+            });
+
+            if (state.pinEnabled && state.pinHash && !sessionUnlocked) {
+              window.lockAppNow();
+            }
+
+            setSyncStatus('ok', 'SEGERAK GLOBAL', 'Data berjaya dimuat daripada ' + dataPath + '. Semua peranti berkongsi paparan ini.');
+            if (force) {
+              playSound('ok');
+              showToast('Data terkini berjaya ditarik daripada ' + dataPath + '.', 'success');
+              writeGhLog('Berjaya memuat data global daripada ./' + dataPath, 'ok');
+            }
+            return true;
+          } else {
+            setSyncStatus('local', 'BELUM DITERBIT', 'Peranti ini ada perubahan baharu yang lebih terkini daripada ' + dataPath + '.');
+            return false;
+          }
+        } catch (err) {
+          if (syncMeta.localDirty) {
+            setSyncStatus('local', 'BELUM DITERBIT', 'Gagal menyemak pelayan; perubahan lokal kekal disimpan di peranti ini.');
+          } else {
+            setSyncStatus('err', 'RALAT CAPAIAN', 'Tidak dapat membaca ' + dataPath + ' (' + (err.message || 'rangkaian') + ').');
+          }
+          if (force) {
+            playSound('err');
+            showToast('Gagal memuat ' + dataPath + ': ' + (err.message || 'Ralat rangkaian'), 'error');
+            writeGhLog('Ralat memuat ./' + dataPath + ': ' + (err.message || err), 'err');
+          }
+          return false;
+        }
+      }
+
+      window.reloadRemotePortalData = function (force) {
+        return loadRemotePortalData(!!force);
+      };
+
+      /* -------------------- PENERBITAN KE GITHUB REST API -------------------- */
+      function buildGhHeaders() {
+        return {
+          'Authorization': 'Bearer ' + ghConfig.token,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        };
+      }
+
+      function describeGhError(status, bodyMsg) {
+        if (status === 401) return 'Token GitHub tidak sah atau telah tamat tempoh (401).';
+        if (status === 403) return 'Akses ditolak (403). Pastikan Fine-grained Token diberi izin Contents: Read and write pada repo ini.';
+        if (status === 404) return 'Repositori atau branch tidak dijumpai (404). Semak ejaan Owner, Repo dan Branch.';
+        if (status === 409) return 'Konflik versi fail (409). Cuba tekan Terbit sekali lagi.';
+        if (status === 422) return 'Permintaan tidak sah (422): ' + (bodyMsg || 'semak branch atau saiz fail.');
+        return 'Ralat GitHub (' + status + '): ' + (bodyMsg || 'Gagal berkomunikasi dengan API.');
+      }
+
+      window.testGitHubConnection = async function () {
+        readGhFormIntoConfig();
+        if (!canPublishToGitHub()) {
+          playSound('err');
+          showToast('Lengkapkan Owner, Repo, Branch, Laluan dan Token dahulu.', 'error');
+          return;
+        }
+        writeGhLog('Menguji sambungan ke ' + ghConfig.owner + '/' + ghConfig.repo + '...', 'info');
+        try {
+          const repoRes = await fetch('https://api.github.com/repos/' + encodeURIComponent(ghConfig.owner) + '/' + encodeURIComponent(ghConfig.repo), {
+            headers: buildGhHeaders()
+          });
+          if (!repoRes.ok) {
+            const errJson = await repoRes.json().catch(function () { return {}; });
+            throw new Error(describeGhError(repoRes.status, errJson.message));
+          }
+          const repoInfo = await repoRes.json();
+          const fileUrl = 'https://api.github.com/repos/' + encodeURIComponent(ghConfig.owner) + '/' + encodeURIComponent(ghConfig.repo) +
+            '/contents/' + encodeGhPath(ghConfig.path) + '?ref=' + encodeURIComponent(ghConfig.branch);
+          const fileRes = await fetch(fileUrl, { headers: buildGhHeaders() });
+          const fileNote = fileRes.status === 200 ? 'Fail ' + ghConfig.path + ' sudah wujud (sedia dikemas kini).'
+            : (fileRes.status === 404 ? 'Fail ' + ghConfig.path + ' akan dicipta baharu semasa Terbit.'
+              : 'Status fail: HTTP ' + fileRes.status);
+          const pushAccess = repoInfo.permissions && repoInfo.permissions.push ? 'Izin tulis: YA' : 'Semak izin Fine-grained Contents: Read & write';
+          writeGhLog('Sambungan OK · ' + repoInfo.full_name + ' (' + (repoInfo.private ? 'Private' : 'Public') + ') · ' + pushAccess + ' · ' + fileNote, 'ok');
+          playSound('ok');
+          showToast('Sambungan GitHub berjaya disahkan.', 'success');
+        } catch (err) {
+          writeGhLog(err.message || String(err), 'err');
+          playSound('err');
+          showToast(err.message || 'Sambungan GitHub gagal.', 'error');
+        }
+      };
+
+      function scheduleAutoPublish() {
+        if (autoPublishTimer) clearTimeout(autoPublishTimer);
+        autoPublishTimer = setTimeout(function () {
+          autoPublishTimer = null;
+          window.publishToGitHub(false);
+        }, 1200);
+      }
+
+      window.publishToGitHub = async function (isManual) {
+        if (isManual) readGhFormIntoConfig();
+        if (!canPublishToGitHub()) {
+          if (isManual) {
+            playSound('err');
+            showToast('Sila isi Owner, Repo, Branch dan Token GitHub dahulu.', 'error');
+          }
+          return false;
+        }
+        if (isPublishing) {
+          pendingAutoPublish = true;
+          return false;
+        }
+
+        isPublishing = true;
+        const btn = document.getElementById('btn-gh-publish');
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.add('opacity-70');
+        }
+        setSyncStatus('busy', 'MENERBITKAN...', 'Menghantar perubahan ke GitHub (' + ghConfig.path + ')...');
+
+        try {
+          if (!state.updatedAt) {
+            state.updatedAt = new Date().toISOString();
+            saveStateLocal();
+          }
+          const snapshotTimestamp = state.updatedAt;
+          const payloadJson = JSON.stringify(buildPublicPayload(), null, 2);
+          const payloadBytes = new TextEncoder().encode(payloadJson).length;
+          if (payloadBytes > 5 * 1024 * 1024) {
+            throw new Error('Saiz fail melebihi 5 MB (' + formatBytesKB(payloadBytes) + '). Sila gunakan gambar yang lebih kecil.');
+          }
+
+          const baseEndpoint = 'https://api.github.com/repos/' +
+            encodeURIComponent(ghConfig.owner) + '/' +
+            encodeURIComponent(ghConfig.repo) + '/contents/' + encodeGhPath(ghConfig.path);
+
+          // 1. Dapatkan SHA fail sedia ada (jika sudah wujud)
+          let existingSha = null;
+          const getRes = await fetch(baseEndpoint + '?ref=' + encodeURIComponent(ghConfig.branch), {
+            headers: buildGhHeaders()
+          });
+          if (getRes.status === 200) {
+            const existingInfo = await getRes.json();
+            existingSha = existingInfo.sha || null;
+          } else if (getRes.status !== 404) {
+            const errJson = await getRes.json().catch(function () { return {}; });
+            throw new Error(describeGhError(getRes.status, errJson.message));
+          }
+
+          // 2. Commit & PUT kandungan baharu
+          const putBody = {
+            message: 'Kemas kini ' + ghConfig.path + ' (' + formatCommitTimestamp() + ')',
+            content: utf8ToBase64(payloadJson),
+            branch: ghConfig.branch
+          };
+          if (existingSha) putBody.sha = existingSha;
+
+          const putRes = await fetch(baseEndpoint, {
+            method: 'PUT',
+            headers: {
+              ...buildGhHeaders(),
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(putBody)
+          });
+
+          if (!putRes.ok) {
+            const errJson = await putRes.json().catch(function () { return {}; });
+            throw new Error(describeGhError(putRes.status, errJson.message));
+          }
+
+          const result = await putRes.json();
+          const commitSha = result && result.commit && result.commit.sha ? result.commit.sha : '';
+          syncMeta.lastPublishedAt = new Date().toISOString();
+          syncMeta.lastCommitSha = commitSha;
+          // Hanya kosongkan dirty jika tiada suntingan baharu berlaku semasa upload
+          if (state.updatedAt === snapshotTimestamp) {
+            syncMeta.localDirty = false;
+          }
+          saveSyncMeta();
+
+          setSyncStatus(
+            syncMeta.localDirty ? 'busy' : 'ok',
+            syncMeta.localDirty ? 'MENERBIT LAGI...' : 'DITERBITKAN',
+            'Berjaya diterbitkan ke ' + ghConfig.owner + '/' + ghConfig.repo + ' (' + formatBytesKB(payloadBytes) + '). GitHub Pages biasanya mengambil masa ~30–90 saat untuk kemas kini global.'
+          );
+          writeGhLog('Berjaya diterbit · ' + ghConfig.path + ' (' + formatBytesKB(payloadBytes) + ')' + (commitSha ? ' · commit ' + commitSha.slice(0, 7) : ''), 'ok');
+          if (isManual) {
+            playSound('ok');
+            showToast('Berjaya diterbitkan ke GitHub (' + formatBytesKB(payloadBytes) + '). Tunggu ~1 minit untuk peranti lain.', 'success');
+          } else {
+            showToast('Auto-terbit GitHub berjaya.', 'success');
+          }
+          return true;
+        } catch (err) {
+          setSyncStatus('err', 'GAGAL TERBIT', err.message || 'Gagal menghantar fail ke GitHub.');
+          writeGhLog(err.message || String(err), 'err');
+          playSound('err');
+          showToast(err.message || 'Gagal menerbitkan ke GitHub.', 'error');
+          return false;
+        } finally {
+          isPublishing = false;
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove('opacity-70');
+          }
+          if (pendingAutoPublish) {
+            pendingAutoPublish = false;
+            scheduleAutoPublish();
+          }
+        }
+      };
 
       /* -------------------- ENJIN BUNYI (Tone.js) -------------------- */
       function initAudio() {
@@ -1846,7 +2742,7 @@
           } else {
             synth.triggerAttackRelease('D5', '0.05', now);
           }
-        } catch (e) { /* diam jika konteks disekat */ }
+        } catch (e) { /* abaikan jika disekat pelayar */ }
       }
 
       function updateSoundUI() {
@@ -1862,7 +2758,7 @@
 
       window.toggleSound = function () {
         state.soundEnabled = !state.soundEnabled;
-        saveState();
+        recordLocalChange(false);
         updateSoundUI();
         if (state.soundEnabled) playSound('ok');
         showToast(state.soundEnabled ? 'Kesan bunyi diaktifkan.' : 'Kesan bunyi dimatikan.', 'info');
@@ -1870,7 +2766,7 @@
 
       window.setSoundEnabled = function (enabled) {
         state.soundEnabled = !!enabled;
-        saveState();
+        recordLocalChange(false);
         updateSoundUI();
         if (state.soundEnabled) playSound('ok');
       };
@@ -1911,26 +2807,22 @@
           return url;
         }
 
-        // Folder Google Drive
         const folderMatch = url.match(/\/folders\/([a-zA-Z0-9_-]+)/);
         if (folderMatch) {
           const mode = viewMode === 'list' ? 'list' : 'grid';
           return 'https://drive.google.com/embeddedfolderview?id=' + encodeURIComponent(folderMatch[1]) + '#' + mode;
         }
 
-        // Fail Google Drive (/file/d/ID/)
         const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
         if (fileMatch) {
           return 'https://drive.google.com/file/d/' + encodeURIComponent(fileMatch[1]) + '/preview';
         }
 
-        // Google Docs / Sheets / Slides
         const docsMatch = url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]+)/);
         if (docsMatch) {
           return 'https://docs.google.com/' + docsMatch[1] + '/d/' + encodeURIComponent(docsMatch[2]) + '/preview';
         }
 
-        // URL dengan ?id=...
         if (/drive\.google\.com/i.test(url)) {
           const idMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
           if (idMatch) {
@@ -1972,7 +2864,7 @@
 
       window.selectTheme = function (themeId) {
         applyTheme(themeId);
-        saveState();
+        recordLocalChange(false);
         playSound('ok');
         const info = THEME_LIST.find(function (t) { return t.id === themeId; });
         showToast('Tema ditukar kepada ' + (info ? info.name : themeId) + '.', 'success');
@@ -2006,7 +2898,7 @@
 
       window.selectBannerPattern = function (patId) {
         state.bannerPattern = patId;
-        saveState();
+        recordLocalChange(false);
         applyBannerPattern();
         playSound('key');
       };
@@ -2019,7 +2911,7 @@
 
       window.setLiteMode = function (enabled) {
         state.liteMode = !!enabled;
-        saveState();
+        recordLocalChange(false);
         applyLiteMode();
         showToast(state.liteMode ? 'Mod ringan diaktifkan.' : 'Animasi penuh diaktifkan.', 'info');
       };
@@ -2035,7 +2927,7 @@
 
       window.setDefaultDriveView = function (mode) {
         state.defaultDriveView = mode === 'list' ? 'list' : 'grid';
-        saveState();
+        recordLocalChange(false);
         applyDefaultViewButtons();
         viewModes = {};
         if (currentTab !== 'utama' && currentTab !== 'tetapan') {
@@ -2057,29 +2949,26 @@
 
       function applyImagesAndIdentity() {
         const p = state.profile;
-        const guruSrc = state.images.guruPhoto || DEFAULT_GURU_PHOTO;
-        const logoSrc = state.images.schoolLogo || DEFAULT_SCHOOL_LOGO;
+        const guruSrc = safeImageSrc(state.images.guruPhoto, DEFAULT_GURU_PHOTO);
+        const logoSrc = safeImageSrc(state.images.schoolLogo, DEFAULT_SCHOOL_LOGO);
 
-        // Gambar guru
         setImgSource('hero-guru-photo', guruSrc, 'hero-guru-fallback');
         setImgSource('profil-guru-photo', guruSrc, 'profil-guru-fallback');
-        const setGuru = document.getElementById('set-preview-guru');
-        if (setGuru) setGuru.src = guruSrc;
+        setImgSource('set-preview-guru', guruSrc, 'set-preview-guru-fb');
 
-        // Logo sekolah
         setImgSource('sidebar-logo-img', logoSrc, 'sidebar-logo-fallback');
         setImgSource('mobile-school-logo', logoSrc, 'mobile-logo-fallback');
         setImgSource('dash-hero-logo', logoSrc, null);
         setImgSource('pin-lock-logo-img', logoSrc, 'pin-lock-icon');
-        const setLogo = document.getElementById('set-preview-logo');
-        if (setLogo) setLogo.src = logoSrc;
+        setImgSource('set-preview-logo', logoSrc, 'set-preview-logo-fb');
 
-        // Latar banner
         const bgEl = document.getElementById('dash-banner-bg-img');
         const ovEl = document.getElementById('dash-banner-overlay');
         if (bgEl && ovEl) {
-          if (state.images.bannerBg) {
-            bgEl.style.backgroundImage = 'url("' + state.images.bannerBg.replace(/"/g, '\\"') + '")';
+          const safeBg = safeImageSrc(state.images.bannerBg, '');
+          if (safeBg) {
+            const sanitizedBg = safeBg.replace(/["'\\()\r\n]/g, '');
+            bgEl.style.backgroundImage = 'url("' + sanitizedBg + '")';
             bgEl.classList.remove('hidden');
             ovEl.classList.remove('hidden');
           } else {
@@ -2089,7 +2978,6 @@
           }
         }
 
-        // Teks identiti
         const setText = function (id, txt) {
           const el = document.getElementById(id);
           if (el) el.textContent = txt;
@@ -2110,7 +2998,6 @@
         setText('profil-school-moto', p.moto);
         setText('pin-lock-school', p.sekolah.replace(/^SEKOLAH KEBANGSAAN /i, 'SK ') + ' (' + p.kod + ')');
 
-        // Pautan kad Laman Utama
         const setHref = function (id, url) {
           const el = document.getElementById(id);
           if (el) el.href = safeUrl(url);
@@ -2126,7 +3013,6 @@
         setHref('home-link-pentaksiran', state.links.pentaksiran);
         setHref('home-link-analisis', state.links.analisis);
 
-        // Isi borang tetapan
         const setVal = function (id, val) {
           const el = document.getElementById(id);
           if (el) el.value = val || '';
@@ -2140,7 +3026,7 @@
         setVal('inp-school-moto', p.moto);
       }
 
-      /* -------------------- PANEL PRAVIE DRIVE & WEB APP -------------------- */
+      /* -------------------- PANEL PRATONTON DRIVE & WEB APP -------------------- */
       function renderModulePanel(tabId, forceReload) {
         const meta = MODULE_META.find(function (m) { return m.id === tabId; });
         if (!meta) return;
@@ -2214,7 +3100,6 @@
           const ifr = document.getElementById('iframe-' + tabId);
           if (ifr && embedUrl) ifr.src = embedUrl;
         }
-        // Fallback sembunyikan loader selepas 6 saat sekiranya iframe tidak mencetuskan onload
         setTimeout(function () { window.hideFrameLoader(tabId); }, 6000);
       }
 
@@ -2281,10 +3166,14 @@
         const rawUrl = state.links[tabId] || '';
         const mode = viewModes[tabId] || state.defaultDriveView || 'grid';
         const embedUrl = buildEmbedUrl(rawUrl, mode, meta.kind);
-        document.getElementById('fs-preview-title').textContent = meta.title;
-        document.getElementById('fs-preview-ext-link').href = safeUrl(rawUrl);
-        document.getElementById('fs-preview-iframe').src = embedUrl || 'about:blank';
-        document.getElementById('fullscreen-preview-modal').classList.remove('hidden');
+        const titleEl = document.getElementById('fs-preview-title');
+        const extEl = document.getElementById('fs-preview-ext-link');
+        const ifrEl = document.getElementById('fs-preview-iframe');
+        const modalEl = document.getElementById('fullscreen-preview-modal');
+        if (titleEl) titleEl.textContent = meta.title;
+        if (extEl) extEl.href = safeUrl(rawUrl);
+        if (ifrEl) ifrEl.src = embedUrl || 'about:blank';
+        if (modalEl) modalEl.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
         playSound('tab');
       };
@@ -2293,7 +3182,8 @@
         const modal = document.getElementById('fullscreen-preview-modal');
         if (!modal) return;
         modal.classList.add('hidden');
-        document.getElementById('fs-preview-iframe').src = 'about:blank';
+        const ifrEl = document.getElementById('fs-preview-iframe');
+        if (ifrEl) ifrEl.src = 'about:blank';
         document.body.style.overflow = '';
       };
 
@@ -2320,7 +3210,6 @@
           btn.classList.toggle('active', btn.getAttribute('data-mb') === tabId);
         });
 
-        // Lazy render iframe Drive / Apps Script apabila tab dibuka
         const isModuleTab = MODULE_META.some(function (m) { return m.id === tabId; });
         if (isModuleTab && !loadedFrames[tabId]) {
           renderModulePanel(tabId, false);
@@ -2329,6 +3218,7 @@
         if (tabId === 'tetapan') {
           renderLinksEditor();
           updatePinStatusUI();
+          populateGhForm();
         }
 
         window.toggleMobileSidebar(false);
@@ -2378,7 +3268,7 @@
         state.profile.kod = getVal('inp-school-kod') || DEFAULT_STATE.profile.kod;
         state.profile.lokasi = getVal('inp-school-lokasi') || DEFAULT_STATE.profile.lokasi;
         state.profile.moto = getVal('inp-school-moto') || DEFAULT_STATE.profile.moto;
-        saveState();
+        recordLocalChange(false);
         applyImagesAndIdentity();
         playSound('ok');
         showToast('Maklumat guru & sekolah berjaya disimpan.', 'success');
@@ -2396,16 +3286,17 @@
             updated++;
           }
         });
-        saveState();
+        recordLocalChange(false);
         applyImagesAndIdentity();
         playSound('ok');
         showToast(updated + ' pautan dikemas kini.', 'success');
       };
 
-      /* -------------------- MUAT NAIK & MAMPAT IMEJ -------------------- */
+      /* -------------------- MUAT NAIK & MAMPAT IMEJ (PNG/JPEG PINTAR) -------------------- */
       window.handleImageUpload = function (event, key, maxDim) {
         const file = event.target.files && event.target.files[0];
         if (!file) return;
+        const keepTransparency = key === 'schoolLogo' && /png|webp|svg/i.test(file.type || '');
         const reader = new FileReader();
         reader.onload = function (e) {
           const img = new Image();
@@ -2413,7 +3304,7 @@
             const canvas = document.createElement('canvas');
             let w = img.width;
             let h = img.height;
-            const limit = maxDim || 600;
+            const limit = maxDim || (key === 'schoolLogo' ? 360 : 520);
             if (w > h && w > limit) {
               h = Math.round((h * limit) / w);
               w = limit;
@@ -2424,17 +3315,42 @@
             canvas.width = w;
             canvas.height = h;
             const ctx = canvas.getContext('2d');
+            if (!keepTransparency) {
+              ctx.fillStyle = '#0f172a';
+              ctx.fillRect(0, 0, w, h);
+            }
             ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+
+            let dataUrl = '';
+            if (keepTransparency) {
+              dataUrl = canvas.toDataURL('image/png');
+              if (dataUrl.length > 260000) {
+                const webpUrl = canvas.toDataURL('image/webp', 0.86);
+                if (webpUrl.startsWith('data:image/webp') && webpUrl.length < dataUrl.length) {
+                  dataUrl = webpUrl;
+                }
+              }
+            } else {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+              if (dataUrl.length > 350000) {
+                dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+              }
+            }
+
             state.images[key] = dataUrl;
-            if (saveState()) {
+            if (recordLocalChange(false)) {
               applyImagesAndIdentity();
               playSound('ok');
-              showToast('Gambar berjaya dikemas kini.', 'success');
+              const kb = formatBytesKB(Math.round((dataUrl.length * 3) / 4));
+              if (canPublishToGitHub() && ghConfig.autoPublish) {
+                showToast('Gambar dimuat naik (' + kb + '). Auto-terbit ke GitHub sedang berjalan...', 'success');
+              } else {
+                showToast('Gambar disimpan lokal (' + kb + '). Terbitkan ke GitHub / portal-data.json untuk semua peranti.', 'success');
+              }
             }
           };
           img.onerror = function () {
-            showToast('Fail gambar tidak sah.', 'error');
+            showToast('Fail gambar tidak sah atau rosak.', 'error');
           };
           img.src = e.target.result;
         };
@@ -2444,47 +3360,61 @@
 
       window.clearCustomImage = function (key) {
         state.images[key] = '';
-        saveState();
+        recordLocalChange(false);
         applyImagesAndIdentity();
         playSound('key');
-        showToast('Gambar dikembalikan kepada asal.', 'info');
+        showToast('Gambar dikembalikan kepada fail asal.', 'info');
       };
 
-      /* -------------------- EKSPORT / IMPORT JSON & RESET -------------------- */
-      window.exportSettingsJSON = function () {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      /* -------------------- MUAT TURUN portal-data.json, EKSPORT/IMPORT & RESET -------------------- */
+      function triggerJsonDownload(filename, payloadObj) {
+        const blob = new Blob([JSON.stringify(payloadObj, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'portal-pdp-cg-hakim-backup.json';
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
+      }
+
+      window.downloadPortalDataJSON = function () {
+        if (!state.updatedAt) {
+          state.updatedAt = new Date().toISOString();
+          saveStateLocal();
+        }
+        const payload = buildPublicPayload();
+        const filename = sanitizeGhPath(ghConfig.path || 'portal-data.json').split('/').pop() || 'portal-data.json';
+        triggerJsonDownload(filename, payload);
         playSound('ok');
-        showToast('Fail sandaran JSON berjaya dimuat turun.', 'success');
+        showToast(filename + ' dimuat turun. Muat naik ke folder GitHub yang sama dengan index.html.', 'success');
+      };
+
+      window.exportSettingsJSON = function () {
+        const payload = buildPublicPayload();
+        triggerJsonDownload('portal-pdp-cg-hakim-backup.json', payload);
+        playSound('ok');
+        showToast('Fail sandaran JSON berjaya dimuat turun (tanpa token GitHub).', 'success');
       };
 
       window.importSettingsJSON = function (event) {
         const file = event.target.files && event.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = function (e) {
+        reader.onload = async function (e) {
           try {
             const parsed = JSON.parse(e.target.result);
-            state = {
-              ...deepClone(DEFAULT_STATE),
-              ...parsed,
-              images: { ...DEFAULT_STATE.images, ...(parsed.images || {}) },
-              profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
-              links: { ...DEFAULT_STATE.links, ...(parsed.links || {}) }
-            };
-            saveState();
+            const normalized = normalizeState(parsed);
+            await migrateLegacyPinIfNeeded(parsed, normalized);
+            state = normalized;
+            recordLocalChange(false);
             loadedFrames = {};
+            viewModes = {};
             applyAllSettings();
             renderLinksEditor();
             playSound('ok');
-            showToast('Sandaran JSON berjaya diimport.', 'success');
+            showToast('Fail JSON berjaya diimport.', 'success');
           } catch (err) {
             playSound('err');
             showToast('Fail JSON tidak sah.', 'error');
@@ -2496,8 +3426,8 @@
 
       window.confirmResetAll = function () {
         openModal(
-          'Set Semula Portal',
-          '<p class="text-xs text-muted leading-relaxed mb-4">Adakah anda pasti mahu memadam semua penyesuaian, pautan ubah suai, PIN dan gambar yang dimuat naik?</p>' +
+          'Set Semula Portal (Lokal)',
+          '<p class="text-xs text-muted leading-relaxed mb-4">Adakah anda pasti mahu memadam semua penyesuaian tempatan, pautan ubah suai, PIN dan gambar yang dimuat naik di pelayar ini? Konfigurasi/token GitHub tidak akan dipadam.</p>' +
           '<div class="flex justify-end gap-2">' +
             '<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl app-card-2 text-xs font-bold">Batal</button>' +
             '<button type="button" onclick="executeResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Ya, Set Semula</button>' +
@@ -2507,32 +3437,42 @@
 
       window.executeResetAll = function () {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(LEGACY_STORAGE_KEY);
+        localStorage.removeItem(SYNC_META_KEY);
         state = deepClone(DEFAULT_STATE);
+        syncMeta = deepClone(DEFAULT_SYNC_META);
         loadedFrames = {};
         viewModes = {};
+        sessionUnlocked = false;
         applyAllSettings();
         renderLinksEditor();
+        setSyncStatus('local', 'MOD LOKAL', 'Tetapan tempatan telah diset semula. Muat semula halaman jika ingin menarik semula portal-data.json.');
         closeModal();
         switchTab('utama');
         playSound('ok');
-        showToast('Portal telah diset semula kepada tetapan asal.', 'success');
+        showToast('Portal tempatan telah diset semula kepada tetapan asal.', 'success');
       };
 
       /* -------------------- MODAL UMUM -------------------- */
       function openModal(title, htmlBody) {
-        document.getElementById('modal-title').textContent = title;
-        document.getElementById('modal-body').innerHTML = htmlBody;
-        document.getElementById('app-modal').classList.remove('hidden');
+        const titleEl = document.getElementById('modal-title');
+        const bodyEl = document.getElementById('modal-body');
+        const modalEl = document.getElementById('app-modal');
+        if (titleEl) titleEl.textContent = title;
+        if (bodyEl) bodyEl.innerHTML = htmlBody;
+        if (modalEl) modalEl.classList.remove('hidden');
       }
 
       window.closeModal = function () {
-        document.getElementById('app-modal').classList.add('hidden');
+        const modalEl = document.getElementById('app-modal');
+        if (modalEl) modalEl.classList.add('hidden');
       };
 
       /* -------------------- CARIAN PANTAS (CTRL+K) -------------------- */
       function buildCmdList() {
         const items = [
           { title: 'Laman Utama', sub: 'Paparan 8 elemen rasmi PdP', icon: 'fa-house', action: function () { switchTab('utama'); } },
+          { title: 'Penyegerakan Global GitHub (portal-data.json)', sub: 'Auto-terbit & muat turun data untuk semua peranti', icon: 'fa-cloud-arrow-up', action: function () { window.openSyncSection(); } },
           { title: 'Tetapan & Tema', sub: '10 tema warna, corak banner, PIN & pautan', icon: 'fa-sliders', action: function () { switchTab('tetapan'); } }
         ];
         MODULE_META.forEach(function (m) {
@@ -2558,6 +3498,7 @@
         buildCmdList();
         const modal = document.getElementById('cmd-palette-modal');
         const input = document.getElementById('cmd-palette-input');
+        if (!modal || !input) return;
         modal.classList.remove('hidden');
         input.value = '';
         renderCmdPaletteResults();
@@ -2565,17 +3506,21 @@
       };
 
       window.closeCmdPalette = function () {
-        document.getElementById('cmd-palette-modal').classList.add('hidden');
+        const modal = document.getElementById('cmd-palette-modal');
+        if (modal) modal.classList.add('hidden');
       };
 
       window.renderCmdPaletteResults = function () {
-        const q = (document.getElementById('cmd-palette-input').value || '').toLowerCase().trim();
+        const inputEl = document.getElementById('cmd-palette-input');
         const container = document.getElementById('cmd-palette-results');
+        if (!inputEl || !container) return;
+        const q = (inputEl.value || '').toLowerCase().trim();
         const filtered = cmdIndexList.filter(function (it) {
           return !q || it.title.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q);
         });
         if (!filtered.length) {
           container.innerHTML = '<div class="p-6 text-center text-xs text-muted">Tiada padanan ditemui.</div>';
+          window._lastFilteredCmd = [];
           return;
         }
         container.innerHTML = filtered.map(function (it, idx) {
@@ -2600,14 +3545,19 @@
         }
       };
 
-      /* -------------------- SISTEM KUNCI PIN -------------------- */
+      /* -------------------- SISTEM KUNCI PIN (HASH SHA-256) -------------------- */
+      function isPinActive() {
+        return !!(state.pinEnabled && state.pinHash);
+      }
+
       function updatePinStatusUI() {
         const badge = document.getElementById('pin-status-badge');
         const sbLock = document.getElementById('sidebar-lock-btn');
         const mbLock = document.getElementById('mobile-lock-btn');
-        const active = !!(state.pinEnabled && state.pinCode);
+        const active = isPinActive();
+        const len = state.pinLength || 4;
         if (badge) {
-          badge.textContent = active ? 'AKTIF (' + state.pinCode.length + ' DIGIT)' : 'TIDAK AKTIF';
+          badge.textContent = active ? 'AKTIF (' + len + ' DIGIT · SHA-256)' : 'TIDAK AKTIF';
           badge.className = active
             ? 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
             : 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/20 text-muted';
@@ -2619,7 +3569,7 @@
       function renderPinDots() {
         const wrap = document.getElementById('pin-dots');
         if (!wrap) return;
-        const len = Math.max(4, (state.pinCode || '').length || 4);
+        const len = Math.max(4, state.pinLength || 4);
         let html = '';
         for (let i = 0; i < len; i++) {
           const filled = i < pinBuffer.length;
@@ -2628,61 +3578,72 @@
         wrap.innerHTML = html;
       }
 
-      window.activatePinLock = function () {
-        const pin = (document.getElementById('inp-pin-new').value || '').trim();
-        const hint = (document.getElementById('inp-pin-hint').value || '').trim();
+      window.activatePinLock = async function () {
+        const pinInp = document.getElementById('inp-pin-new');
+        const hintInp = document.getElementById('inp-pin-hint');
+        const pin = pinInp ? pinInp.value.trim() : '';
+        const hint = hintInp ? hintInp.value.trim() : '';
         if (!/^\d{4,6}$/.test(pin)) {
           playSound('err');
           showToast('Sila masukkan 4 hingga 6 digit nombor sahaja.', 'error');
           return;
         }
+        state.pinHash = await hashPin(pin);
+        state.pinLength = pin.length;
         state.pinEnabled = true;
-        state.pinCode = pin;
         state.pinHint = hint;
-        saveState();
-        document.getElementById('inp-pin-new').value = '';
+        sessionUnlocked = true;
+        recordLocalChange(false);
+        if (pinInp) pinInp.value = '';
         updatePinStatusUI();
         playSound('ok');
-        showToast('Kunci PIN berjaya diaktifkan.', 'success');
+        showToast('Kunci PIN (SHA-256) berjaya diaktifkan.', 'success');
       };
 
       window.disablePinLock = function () {
         state.pinEnabled = false;
-        state.pinCode = '';
+        state.pinHash = '';
+        state.pinLength = 0;
         state.pinHint = '';
-        saveState();
+        sessionUnlocked = true;
+        recordLocalChange(false);
         updatePinStatusUI();
         playSound('info');
         showToast('Kunci PIN telah dinyahaktifkan.', 'info');
       };
 
       window.lockAppNow = function () {
-        if (!state.pinEnabled || !state.pinCode) {
+        if (!isPinActive()) {
           showToast('Tetapkan PIN dahulu di tab Tetapan.', 'warn');
           return;
         }
         pinBuffer = '';
-        document.getElementById('pin-lock-error').textContent = '';
+        const errEl = document.getElementById('pin-lock-error');
         const hintEl = document.getElementById('pin-lock-hint');
-        if (state.pinHint) {
-          hintEl.textContent = 'Petunjuk: ' + state.pinHint;
-          hintEl.classList.remove('hidden');
-        } else {
-          hintEl.classList.add('hidden');
+        const recEl = document.getElementById('pin-recovery-panel');
+        const screenEl = document.getElementById('pin-lock-screen');
+        if (errEl) errEl.textContent = '';
+        if (hintEl) {
+          if (state.pinHint) {
+            hintEl.textContent = 'Petunjuk: ' + state.pinHint;
+            hintEl.classList.remove('hidden');
+          } else {
+            hintEl.classList.add('hidden');
+          }
         }
-        document.getElementById('pin-recovery-panel').classList.add('hidden');
+        if (recEl) recEl.classList.add('hidden');
         renderPinDots();
-        document.getElementById('pin-lock-screen').classList.remove('hidden');
+        if (screenEl) screenEl.classList.remove('hidden');
         playSound('key');
       };
 
       window.pinPress = function (digit) {
-        const maxLen = Math.max(4, (state.pinCode || '').length || 4);
-        if (pinBuffer.length >= maxLen) return;
+        const expectedLen = Math.max(4, state.pinLength || 4);
+        if (pinBuffer.length >= expectedLen) return;
         pinBuffer += digit;
         renderPinDots();
         playSound('key');
-        if (pinBuffer.length === (state.pinCode || '').length) {
+        if (pinBuffer.length === expectedLen) {
           setTimeout(window.pinCheckSubmit, 120);
         }
       };
@@ -2694,22 +3655,29 @@
 
       window.pinClear = function () {
         pinBuffer = '';
-        document.getElementById('pin-lock-error').textContent = '';
+        const errEl = document.getElementById('pin-lock-error');
+        if (errEl) errEl.textContent = '';
         renderPinDots();
       };
 
-      window.pinCheckSubmit = function () {
-        if (pinBuffer === state.pinCode) {
-          document.getElementById('pin-lock-screen').classList.add('hidden');
+      window.pinCheckSubmit = async function () {
+        const candidateHash = await hashPin(pinBuffer);
+        const screenEl = document.getElementById('pin-lock-screen');
+        const errEl = document.getElementById('pin-lock-error');
+        const card = document.getElementById('pin-lock-card');
+        if (state.pinHash && candidateHash === state.pinHash) {
+          sessionUnlocked = true;
+          if (screenEl) screenEl.classList.add('hidden');
           pinBuffer = '';
           playSound('ok');
           showToast('Portal berjaya dibuka.', 'success');
         } else {
-          const card = document.getElementById('pin-lock-card');
-          document.getElementById('pin-lock-error').textContent = 'PIN tidak tepat. Sila cuba lagi.';
-          card.classList.remove('pin-shake');
-          void card.offsetWidth;
-          card.classList.add('pin-shake');
+          if (errEl) errEl.textContent = 'PIN tidak tepat. Sila cuba lagi.';
+          if (card) {
+            card.classList.remove('pin-shake');
+            void card.offsetWidth;
+            card.classList.add('pin-shake');
+          }
           pinBuffer = '';
           renderPinDots();
           playSound('err');
@@ -2717,19 +3685,25 @@
       };
 
       window.togglePinRecovery = function (show) {
-        document.getElementById('pin-recovery-panel').classList.toggle('hidden', !show);
+        const recEl = document.getElementById('pin-recovery-panel');
+        if (recEl) recEl.classList.toggle('hidden', !show);
       };
 
       window.verifyPinRecovery = function () {
-        const typed = (document.getElementById('pin-recovery-name').value || '').trim().toLowerCase();
+        const inpEl = document.getElementById('pin-recovery-name');
+        const typed = inpEl ? inpEl.value.trim().toLowerCase() : '';
         const real = (state.profile.nama || '').trim().toLowerCase();
         if (typed && typed === real) {
           state.pinEnabled = false;
-          state.pinCode = '';
+          state.pinHash = '';
+          state.pinLength = 0;
           state.pinHint = '';
-          saveState();
+          sessionUnlocked = true;
+          recordLocalChange(false);
           updatePinStatusUI();
-          document.getElementById('pin-lock-screen').classList.add('hidden');
+          const screenEl = document.getElementById('pin-lock-screen');
+          if (screenEl) screenEl.classList.add('hidden');
+          if (inpEl) inpEl.value = '';
           playSound('ok');
           showToast('Pengesahan berjaya. Kunci PIN dimatikan.', 'success');
         } else {
@@ -2792,15 +3766,35 @@
         updatePinStatusUI();
       }
 
-      applyAllSettings();
-      renderLinksEditor();
-      updateClock();
-      setInterval(updateClock, 1000);
-      bindTiltCards();
+      async function initApp() {
+        const localLoaded = loadStateFromLocal();
+        state = localLoaded.normalized;
+        syncMeta = loadSyncMeta();
+        ghConfig = loadGhConfig();
 
-      if (state.pinEnabled && state.pinCode) {
-        lockAppNow();
+        await migrateLegacyPinIfNeeded(localLoaded.rawObj, state);
+
+        applyAllSettings();
+        populateGhForm();
+        renderLinksEditor();
+        updateClock();
+        setInterval(updateClock, 1000);
+        bindTiltCards();
+
+        if (isPinActive() && !sessionUnlocked) {
+          window.lockAppNow();
+        }
+
+        if (syncMeta.localDirty) {
+          setSyncStatus('local', 'BELUM DITERBIT', 'Ada perubahan lokal yang belum diterbitkan ke GitHub.');
+        } else if (canPublishToGitHub()) {
+          setSyncStatus('busy', 'MENYEMAK GITHUB', 'Menyemak versi terkini portal-data.json...');
+        }
+
+        await loadRemotePortalData(false);
       }
+
+      initApp();
     })();
   </script>
 </body>
