@@ -1204,7 +1204,6 @@
               <button type="button" onclick="event.stopPropagation(); switchTab('pentaksiran');" class="btn-accent px-5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-play"></i> Buka Preview Pentaksiran
               </button>
-              (Padam / biarkan kosong)
               <button type="button" onclick="event.stopPropagation(); switchTab('analisis');" class="px-3.5 py-2.5 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/30 hover:bg-violet-500/25 text-xs font-bold inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-chart-pie"></i> Lihat Folder Analisis
               </button>
@@ -2011,8 +2010,6 @@
       function formatBytesKB(bytes) {
         return (bytes / 1024).toFixed(1) + ' KB';
       }
-
-      (Padam / biarkan kosong)
 
       /* -------------------- PENORMALAN DATA & SIMPANAN LOKAL -------------------- */
       function normalizeState(raw) {
@@ -2884,7 +2881,6 @@
         setHref('home-link-jadual', state.links.jadual);
         setHref('home-link-kelas', state.links.kelas);
         setHref('home-link-hasil', state.links.hasil);
-        (Padam / biarkan kosong)
         setHref('home-link-analisis', state.links.analisis);
 
         const setVal = function (id, val) {
