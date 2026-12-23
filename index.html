@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Portal Rasmi PdP · Cg. Hakim | SK Kampung Raja (CBA1008)</title>
+  <meta name="description" content="Laman Web Rasmi PdP Individu Mohd Hakimmullah bin Abdul Kadir (Cg. Hakim) - Pendidikan Moral & Pendidikan Seni Visual, SK Kampung Raja (CBA1008), Cameron Highlands." />
+
+  <!-- =========================================================
+       PART 1: PUSTAKA LUARAN & GAYA TEMA v60 (DIOPTIMUMKAN TELEFON)
+       ========================================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+
+  <style>
+    /* Tema 1: Aurora (Lalai) */
+    :root,
+    [data-theme="aurora"] {
+      --bg-app: #061024;
+      --bg-sidebar: #091632;
+      --bg-card: #0e1e40;
+      --bg-card-2: #132752;
+      --bg-input: #0a1733;
+      --border-color: rgba(148, 163, 184, 0.18);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --sidebar-text: #cbd5e1;
+      --sidebar-title: #ffffff;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --hero-bg: linear-gradient(135deg, #0d2247 0%, #1d4ed8 52%, #0f172a 100%);
+      --card-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.48);
+      --card-specular: rgba(255, 255, 255, 0.08);
+      --app-mesh-color: rgba(148, 163, 184, 0.06);
+      --card-alpha: 90%;
+    }
+
+    /* Tema 2: Cerah */
+    [data-theme="cerah"] {
+      --bg-app: #eef2f7;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-2: #f8fafc;
+      --bg-input: #f8fafc;
+      --border-color: #dce4ef;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --sidebar-text: #475569;
+      --sidebar-title: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --hero-bg: linear-gradient(135deg, #1e3a8a 0%, #2563eb 58%, #0f172a 100%);
+      --card-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.09);
+      --card-specular: rgba(255, 255, 255, 0.9);
+      --app-mesh-color: rgba(15, 23, 42, 0.045);
+      --card-alpha: 96%;
+    }
+
+    /* Tema 3: Gelap */
+    [data-theme="gelap"] {
+      --bg-app: #090d14;
+      --bg-sidebar: #0e131e;
+      --bg-card: #141b28;
+      --bg-card-2: #1c2536;
+      --bg-input: #0e141f;
+      --border-color: rgba(255, 255, 255, 0.10);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --sidebar-text: #cbd5e1;
+      --sidebar-title: #ffffff;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-contrast: #082f49;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --hero-bg: linear-gradient(135deg, #111827 0%, #1e293b 55%, #020617 100%);
+      --card-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+      --card-specular: rgba(255, 255, 255, 0.06);
+      --app-mesh-color: rgba(255, 255, 255, 0.04);
+      --card-alpha: 92%;
+    }
+
+    /* Tema 4: Kontras Tinggi */
+    [data-theme="kontras"] {
+      --bg-app: #000000;
+      --bg-sidebar: #050505;
+      --bg-card: #0c0c0c;
+      --bg-card-2: #161616;
+      --bg-input: #000000;
+      --border-color: #facc15;
+      --text-main: #ffffff;
+      --text-muted: #e5e7eb;
+      --sidebar-text: #fef08a;
+      --sidebar-title: #facc15;
+      --accent: #facc15;
+      --accent-hover: #eab308;
+      --accent-contrast: #000000;
+      --accent-soft: rgba(250, 204, 21, 0.18);
+      --hero-bg: linear-gradient(135deg, #0a0a0a 0%, #262626 100%);
+      --card-shadow: none;
+      --card-specular: rgba(250, 204, 21, 0.25);
+      --app-mesh-color: transparent;
+      --card-alpha: 100%;
+    }
+
+    /* Tema 5: Rose Pink */
+    [data-theme="rose"] {
+      --bg-app: #fdf2f6;
+      --bg-sidebar: #5b1031;
+      --bg-card: #ffffff;
+      --bg-card-2: #fff5f8;
+      --bg-input: #fff7fa;
+      --border-color: #f3d0de;
+      --text-main: #3b0a20;
+      --text-muted: #8a4b66;
+      --sidebar-text: #fbcfe8;
+      --sidebar-title: #ffffff;
+      --accent: #be185d;
+      --accent-hover: #9d174d;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(190, 24, 93, 0.14);
+      --hero-bg: linear-gradient(135deg, #6b1138 0%, #be185d 55%, #4c0519 100%);
+      --card-shadow: 0 10px 24px -10px rgba(157, 23, 77, 0.14);
+      --card-specular: rgba(255, 255, 255, 0.9);
+      --app-mesh-color: rgba(157, 23, 77, 0.05);
+      --card-alpha: 96%;
+    }
+
+    /* Tema 6: Cyber Violet */
+    [data-theme="cyber-violet"] {
+      --bg-app: #0c0d1b;
+      --bg-sidebar: #111328;
+      --bg-card: #161830;
+      --bg-card-2: #1f2242;
+      --bg-input: #101225;
+      --border-color: rgba(196, 181, 253, 0.18);
+      --text-main: #f5f3ff;
+      --text-muted: #a5b4fc;
+      --sidebar-text: #c4b5fd;
+      --sidebar-title: #ffffff;
+      --accent: #c4b5fd;
+      --accent-hover: #a78bfa;
+      --accent-contrast: #1e1b4b;
+      --accent-soft: rgba(196, 181, 253, 0.16);
+      --hero-bg: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 52%, #0f766e 100%);
+      --card-shadow: 0 16px 34px -14px rgba(109, 40, 217, 0.32);
+      --card-specular: rgba(196, 181, 253, 0.12);
+      --app-mesh-color: rgba(167, 139, 250, 0.07);
+      --card-alpha: 90%;
+    }
+
+    /* Tema 7: Ember Oren */
+    [data-theme="ember-oren"] {
+      --bg-app: #121212;
+      --bg-sidebar: #181818;
+      --bg-card: #1e1e1e;
+      --bg-card-2: #282828;
+      --bg-input: #151515;
+      --border-color: rgba(255, 255, 255, 0.09);
+      --text-main: #fafafa;
+      --text-muted: #a3a3a3;
+      --sidebar-text: #d4d4d4;
+      --sidebar-title: #ffffff;
+      --accent: #f9571f;
+      --accent-hover: #ea4810;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(249, 87, 31, 0.16);
+      --hero-bg: linear-gradient(135deg, #7c2d12 0%, #f9571f 58%, #1c1917 100%);
+      --card-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.58);
+      --card-specular: rgba(255, 255, 255, 0.06);
+      --app-mesh-color: rgba(249, 87, 31, 0.045);
+      --card-alpha: 92%;
+    }
+
+    /* Tema 8: Obsidian Pro */
+    [data-theme="obsidian-pro"] {
+      --bg-app: #070709;
+      --bg-sidebar: #0d0d11;
+      --bg-card: #131318;
+      --bg-card-2: #1c1c24;
+      --bg-input: #0b0b0f;
+      --border-color: rgba(255, 255, 255, 0.10);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --sidebar-text: #cbd5e1;
+      --sidebar-title: #ffffff;
+      --accent: #ffffff;
+      --accent-hover: #e2e8f0;
+      --accent-contrast: #09090b;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --hero-bg: linear-gradient(135deg, #111827 0%, #2563eb 62%, #09090b 100%);
+      --card-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.65);
+      --card-specular: rgba(255, 255, 255, 0.08);
+      --app-mesh-color: rgba(255, 255, 255, 0.04);
+      --card-alpha: 94%;
+    }
+
+    /* Tema 9: Monetra Limau */
+    [data-theme="monetra-limau"] {
+      --bg-app: #f3f7ef;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-2: #f4f9ee;
+      --bg-input: #f8faf6;
+      --border-color: #dce7d0;
+      --text-main: #111810;
+      --text-muted: #5b6d54;
+      --sidebar-text: #4b5c45;
+      --sidebar-title: #111810;
+      --accent: #84e01b;
+      --accent-hover: #70c70e;
+      --accent-contrast: #102006;
+      --accent-soft: rgba(132, 224, 27, 0.22);
+      --hero-bg: linear-gradient(135deg, #16300a 0%, #3f7d12 58%, #0f172a 100%);
+      --card-shadow: 0 10px 26px -12px rgba(22, 48, 10, 0.12);
+      --card-specular: rgba(255, 255, 255, 0.92);
+      --app-mesh-color: rgba(63, 125, 18, 0.055);
+      --card-alpha: 96%;
+    }
+
+    /* Tema 10: Noteflow Bersih */
+    [data-theme="noteflow-bersih"] {
+      --bg-app: #f5f5f5;
+      --bg-sidebar: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-2: #fafafa;
+      --bg-input: #f7f7f7;
+      --border-color: #e5e5e5;
+      --text-main: #171717;
+      --text-muted: #737373;
+      --sidebar-text: #525252;
+      --sidebar-title: #171717;
+      --accent: #171717;
+      --accent-hover: #333333;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --hero-bg: linear-gradient(135deg, #171717 0%, #404040 52%, #ea580c 100%);
+      --card-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.08);
+      --card-specular: rgba(255, 255, 255, 0.95);
+      --app-mesh-color: rgba(0, 0, 0, 0.038);
+      --card-alpha: 97%;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      margin: 0;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(var(--app-mesh-color) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Bar skrol */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Ambient Orbs v60 */
+    .v60-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+    }
+    .v60-orb-2 {
+      animation-duration: 24s;
+      animation-direction: alternate-reverse;
+      opacity: 0.11;
+    }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(36px, -24px) scale(1.1); }
+    }
+
+    /* Kad & Navigasi */
+    .app-sidebar {
+      background-color: var(--bg-sidebar);
+      background-color: color-mix(in srgb, var(--bg-sidebar) 95%, transparent);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-right: 1px solid var(--border-color);
+      color: var(--sidebar-text);
+    }
+
+    .app-card {
+      background-color: var(--bg-card);
+      background-color: color-mix(in srgb, var(--bg-card) var(--card-alpha), transparent);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow), inset 0 1px 0 var(--card-specular);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    }
+    .app-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 30%, var(--border-color));
+    }
+
+    .app-card-2 {
+      background-color: var(--bg-card-2);
+      border: 1px solid var(--border-color);
+      box-shadow: inset 0 1px 0 var(--card-specular);
+    }
+
+    .app-input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .app-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .text-muted { color: var(--text-muted); }
+
+    .btn-accent {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color: var(--accent-contrast);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.18s ease;
+    }
+    .btn-accent::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+      transform: translateX(-130%);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-accent:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--accent) 75%, transparent);
+    }
+    .btn-accent:hover::after { transform: translateX(130%); }
+    .btn-accent:active { transform: translateY(0) scale(0.97); }
+
+    /* Navigasi Sidebar & Quick Tab Strip */
+    .nav-btn {
+      position: relative;
+      color: var(--sidebar-text);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn:hover {
+      background-color: var(--accent-soft);
+      color: var(--sidebar-title);
+      transform: translateX(2px);
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color: var(--accent-contrast);
+      box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--accent) 68%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      transform: translateX(0);
+    }
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 22%;
+      bottom: 22%;
+      width: 3.5px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .pill-tab {
+      white-space: nowrap;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card-2);
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+    .pill-tab:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+    .pill-tab.active {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+      color: var(--accent-contrast);
+      border-color: transparent;
+      box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent) 80%, transparent);
+    }
+
+    /* Bar Navigasi Bawah Khas Telefon */
+    .mobile-bottom-nav {
+      background-color: color-mix(in srgb, var(--bg-sidebar) 94%, transparent);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border-top: 1px solid var(--border-color);
+      padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+    }
+    .mb-nav-btn {
+      color: var(--text-muted);
+      transition: color 0.18s ease, transform 0.16s ease;
+    }
+    .mb-nav-btn.active {
+      color: var(--accent);
+    }
+    .mb-nav-btn.active .mb-icon-wrap {
+      background-color: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .mb-nav-btn:active { transform: scale(0.94); }
+
+    /* 8 Corak / Pattern Banner */
+    .banner-pat-none { background-image: none; }
+    .banner-pat-book { background-image: none; }
+    .banner-pat-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.6px, transparent 1.6px);
+      background-size: 20px 20px;
+    }
+    .banner-pat-grid {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.10) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .banner-pat-waves {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='24' viewBox='0 0 100 24'%3E%3Cpath d='M0 12 Q25 0 50 12 T100 12' fill='none' stroke='rgba(255,255,255,0.16)' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-size: 100px 24px;
+    }
+    .banner-pat-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.08) 10px,
+        transparent 10px,
+        transparent 24px
+      );
+    }
+    .banner-pat-circles {
+      background-image:
+        radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.16) 0, rgba(255, 255, 255, 0.16) 44px, transparent 45px),
+        radial-gradient(circle at 92% 76%, rgba(255, 255, 255, 0.13) 0, rgba(255, 255, 255, 0.13) 78px, transparent 79px),
+        radial-gradient(circle at 68% 92%, rgba(255, 255, 255, 0.09) 0, rgba(255, 255, 255, 0.09) 55px, transparent 56px);
+    }
+    .banner-pat-academic {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.11)' stroke-width='1.4'%3E%3Cpolygon points='40,12 52,20 40,28 28,20'/%3E%3Ccircle cx='16' cy='58' r='6'/%3E%3Cpath d='M60 52 L70 52 M65 47 L65 57'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+    }
+
+    /* Animasi Tab, Stagger, Spotlight 3D, Toast & Shimmer */
+    .tab-section { display: none; }
+    .tab-section.active {
+      display: block;
+      animation: tabReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-section.active > * {
+      animation: staggerSlideUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tab-section.active > *:nth-child(2) { animation-delay: 0.04s; }
+    .tab-section.active > *:nth-child(3) { animation-delay: 0.08s; }
+    .tab-section.active > *:nth-child(4) { animation-delay: 0.12s; }
+    .tab-section.active > *:nth-child(5) { animation-delay: 0.16s; }
+    @keyframes tabReveal {
+      from { opacity: 0; transform: translateY(8px) scale(0.994); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes staggerSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Animasi Modal & Kunci PIN */
+    #app-modal:not(.hidden),
+    #cmd-palette-modal:not(.hidden),
+    #pin-lock-screen:not(.hidden),
+    #fullscreen-preview-modal:not(.hidden) {
+      animation: backdropFadeIn 0.18s ease-out;
+    }
+    #app-modal:not(.hidden) > div,
+    #cmd-palette-modal:not(.hidden) > div,
+    #pin-lock-screen:not(.hidden) > div {
+      animation: modalSpringIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes backdropFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalSpringIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .lux-hero-frame {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 50px -18px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .lux-stat-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .lux-icon-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .v60-tilt-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+    }
+    .v60-tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @media (hover: hover) {
+      .v60-tilt-card:hover::before { opacity: 1; }
+    }
+    body.mod-ringan .v60-tilt-card::before { display: none !important; }
+
+    /* Kad Modul Homepage */
+    .pdp-module-card {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pdp-module-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 52%, var(--border-color));
+      box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.45);
+    }
+    .pdp-module-card:active { transform: scale(0.985); }
+    .pdp-module-watermark {
+      position: absolute;
+      right: -10px;
+      bottom: -14px;
+      font-size: 76px;
+      opacity: 0.08;
+      transform: rotate(-10deg);
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .pdp-module-card:hover .pdp-module-watermark {
+      transform: rotate(-3deg) scale(1.08);
+      opacity: 0.14;
+    }
+
+    /* Bekas Preview Google Drive / Apps Script */
+    .drive-preview-shell {
+      position: relative;
+      width: 100%;
+      height: 62vh;
+      min-height: 440px;
+      max-height: 780px;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+    }
+    @media (min-width: 1024px) {
+      .drive-preview-shell {
+        height: 72vh;
+        min-height: 540px;
+      }
+    }
+    .drive-preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+
+    /* Portrait Guru */
+    .guru-avatar-frame {
+      background: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.18), rgba(15, 23, 42, 0.92));
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Equalizer Bunyi */
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq-bars span {
+      width: 2.5px;
+      background: currentColor;
+      border-radius: 99px;
+      animation: eqBounce 0.9s infinite ease-in-out;
+    }
+    .eq-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .eq-bars span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+    .eq-paused span { animation: none !important; height: 3px !important; opacity: 0.5; }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    /* Toast Spring */
+    .toast-enter { animation: toastIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .toast-exit { animation: toastOut 0.24s ease-in forwards; }
+    .toast-progress {
+      position: absolute;
+      left: 0; bottom: 0; height: 2.5px; width: 100%;
+      transform-origin: left;
+      animation: toastCountdown 3.2s linear forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(24px) scale(0.95); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes toastOut {
+      to { opacity: 0; transform: translateX(24px) scale(0.94); }
+    }
+    @keyframes toastCountdown {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* Gegar PIN */
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-8px); }
+      80% { transform: translateX(8px); }
+    }
+    .pin-shake { animation: pinShake 0.42s ease-in-out; }
+
+    /* Animasi Float Ringan */
+    .hero-float { animation: heroFloat 6.5s ease-in-out infinite; }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Mod Ringan */
+    body.mod-ringan *, body.mod-ringan *::before, body.mod-ringan *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    body.mod-ringan .v60-orb, body.mod-ringan::before { display: none !important; }
+    body.mod-ringan .v60-tilt-card { transform: none !important; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      body::before { display: none !important; }
+      #main-wrapper { margin-left: 0 !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Latar Ambient Orbs v60 -->
+  <div class="no-print" aria-hidden="true">
+    <div class="v60-orb w-80 h-80 -top-24 -left-20" style="background: var(--accent);"></div>
+    <div class="v60-orb v60-orb-2 w-96 h-96 bottom-[-100px] right-[-80px] bg-cyan-500"></div>
+    <div class="v60-orb w-64 h-64 top-[42%] left-[48%] bg-rose-500" style="opacity:0.08;animation-duration:26s;"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 lg:bottom-5 right-3 sm:right-5 z-[9995] flex flex-col gap-2 max-w-[90vw] sm:max-w-xs w-full pointer-events-none no-print"></div>
+
+  <!-- =========================================================
+       PART 2: SKRIN KUNCI PIN, CARIAN PANTAS & MODAL
+       ========================================================= -->
+  <div id="pin-lock-screen" class="hidden fixed inset-0 z-[9999] bg-slate-950/95 backdrop-blur-2xl flex items-center justify-center p-4">
+    <div id="pin-lock-card" class="w-full max-w-sm rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl p-6 text-center text-white">
+      <div class="flex justify-center mb-3">
+        <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shadow-lg overflow-hidden ring-2 ring-white/20 p-1">
+          <img id="pin-lock-logo-img" src="305316937_393062206327300_7726483944971813560_n.jpg" alt="Logo SK Kampung Raja" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); document.getElementById('pin-lock-icon').classList.remove('hidden');" />
+          <i id="pin-lock-icon" class="hidden fa-solid fa-lock text-2xl text-blue-700"></i>
+        </div>
+      </div>
+      <h2 class="text-lg font-extrabold font-display">Portal Dikunci</h2>
+      <p id="pin-lock-school" class="text-xs text-slate-400 mt-0.5">SK Kampung Raja (CBA1008)</p>
+      <p id="pin-lock-hint" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl px-3 py-1.5 mt-3"></p>
+      <div id="pin-dots" class="flex items-center justify-center gap-3 my-5"></div>
+      <div id="pin-lock-error" class="text-xs font-semibold text-rose-400 min-h-[18px] mb-3"></div>
+      <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+        <button type="button" onclick="pinPress('1')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">1</button>
+        <button type="button" onclick="pinPress('2')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">2</button>
+        <button type="button" onclick="pinPress('3')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">3</button>
+        <button type="button" onclick="pinPress('4')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">4</button>
+        <button type="button" onclick="pinPress('5')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">5</button>
+        <button type="button" onclick="pinPress('6')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">6</button>
+        <button type="button" onclick="pinPress('7')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">7</button>
+        <button type="button" onclick="pinPress('8')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">8</button>
+        <button type="button" onclick="pinPress('9')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">9</button>
+        <button type="button" onclick="pinClear()" class="h-14 rounded-2xl bg-slate-800/60 hover:bg-slate-700 active:scale-95 text-xs font-bold text-slate-300 transition">PADAM</button>
+        <button type="button" onclick="pinPress('0')" class="h-14 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-lg font-extrabold transition">0</button>
+        <button type="button" onclick="pinBackspace()" class="h-14 rounded-2xl bg-slate-800/60 hover:bg-slate-700 active:scale-95 text-base font-bold text-slate-300 transition" aria-label="Padam satu"><i class="fa-solid fa-delete-left"></i></button>
+      </div>
+      <button type="button" onclick="pinCheckSubmit()" class="w-full max-w-[260px] mx-auto mt-3 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-xs font-extrabold transition">
+        <i class="fa-solid fa-unlock mr-1.5"></i> Buka Kunci
+      </button>
+      <div class="mt-4">
+        <button type="button" onclick="togglePinRecovery(true)" class="text-[11.5px] text-sky-400 hover:underline font-semibold">Lupa PIN?</button>
+      </div>
+      <div id="pin-recovery-panel" class="hidden mt-4 pt-4 border-t border-slate-700/80 text-left space-y-2.5">
+        <p class="text-[11px] text-slate-300">Sahkan <b>Nama Guru</b> berdaftar untuk menyahaktifkan kunci PIN.</p>
+        <input type="text" id="pin-recovery-name" placeholder="Taip nama penuh guru..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-xs text-white outline-none focus:border-sky-400" />
+        <div class="flex gap-2">
+          <button type="button" onclick="togglePinRecovery(false)" class="flex-1 py-2 rounded-xl bg-slate-800 text-xs font-bold">Batal</button>
+          <button type="button" onclick="verifyPinRecovery()" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Nyahaktifkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Carian Pantas (Ctrl+K) -->
+  <div id="cmd-palette-modal" onclick="if(event.target===this) closeCmdPalette()" class="hidden fixed inset-0 z-[9990] bg-slate-950/75 backdrop-blur-sm flex items-start justify-center pt-14 sm:pt-24 p-4 no-print">
+    <div class="app-card rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-500/20">
+        <i class="fa-solid fa-magnifying-glass text-sky-400"></i>
+        <input type="text" id="cmd-palette-input" oninput="renderCmdPaletteResults()" placeholder="Cari DSKP, RPT, RPH, Jadual, Pentaksiran..." class="flex-1 bg-transparent text-sm outline-none" />
+        <button type="button" onclick="closeCmdPalette()" class="text-xs px-2 py-1 rounded-lg app-card-2 text-muted font-bold">ESC</button>
+      </div>
+      <div id="cmd-palette-results" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Modal Umum -->
+  <div id="app-modal" onclick="if(event.target===this) closeModal()" class="hidden fixed inset-0 z-[9980] bg-slate-950/80 flex items-center justify-center p-4 no-print">
+    <div class="app-card rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-500/20">
+        <h3 id="modal-title" class="text-base font-extrabold font-display">Makluman</h3>
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-xl app-card-2 flex items-center justify-center text-muted hover:text-rose-400 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Pratonton Skrin Penuh -->
+  <div id="fullscreen-preview-modal" class="hidden fixed inset-0 z-[9985] bg-slate-950 flex flex-col no-print">
+    <div class="px-3 sm:px-5 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2 text-white shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-blue-600/25 text-sky-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-expand"></i></span>
+        <span id="fs-preview-title" class="text-xs sm:text-sm font-extrabold truncate">Pratonton Penuh</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="fs-preview-ext-link" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i><span class="hidden sm:inline">Buka Tab Baharu</span>
+        </a>
+        <button type="button" onclick="closeFullscreenPreview()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-white text-xs font-bold inline-flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-xmark"></i> Tutup
+        </button>
+      </div>
+    </div>
+    <iframe id="fs-preview-iframe" src="about:blank" class="flex-1 w-full bg-white border-0" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+  </div>
+
+  <!-- Lapisan Gelap Sidebar Telefon -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm lg:hidden no-print"></div>
+
+  <!-- =========================================================
+       PART 3: SIDEBAR DESKTOP & HEADER MUDAH ALIH
+       ========================================================= -->
+  <aside id="app-sidebar" class="app-sidebar fixed top-0 bottom-0 left-0 z-50 w-72 lg:w-64 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-250 no-print">
+    <!-- Identiti Sekolah -->
+    <div class="p-4 flex items-center gap-3 border-b border-slate-500/15">
+      <div class="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-lg p-0.5 ring-2 ring-white/15">
+        <img id="sidebar-logo-img" src="305316937_393062206327300_7726483944971813560_n.jpg" alt="Logo SKKR" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); document.getElementById('sidebar-logo-fallback').classList.remove('hidden');" />
+        <span id="sidebar-logo-fallback" class="hidden font-extrabold text-xs font-display text-blue-900">SKKR</span>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-sm font-extrabold font-display truncate" style="color: var(--sidebar-title);">Portal PdP <span id="sidebar-panggilan">Cg. Hakim</span></div>
+        <div id="sidebar-school-sub" class="text-[10.5px] opacity-80 truncate">SK Kampung Raja · CBA1008</div>
+      </div>
+      <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden w-8 h-8 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs shrink-0" aria-label="Tutup Menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Carian Pantas Sidebar -->
+    <div class="px-3 pt-3">
+      <button type="button" onclick="openCmdPalette()" class="w-full px-3 py-2.5 rounded-xl border border-slate-500/20 bg-slate-500/10 hover:bg-slate-500/15 flex items-center justify-between text-xs opacity-90 transition">
+        <span class="flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-[11px]"></i> Carian Pantas</span>
+        <kbd class="text-[10px] px-1.5 py-0.5 rounded bg-slate-500/20 font-mono">Ctrl+K</kbd>
+      </button>
+    </div>
+
+    <!-- Menu Utama -->
+    <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+      <div class="px-2.5 pt-1 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider opacity-55">Laman &amp; Tab Utama</div>
+      <button type="button" data-tab="utama" onclick="switchTab('utama')" class="nav-btn active w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-house w-4 text-center"></i> Laman Utama
+      </button>
+      <button type="button" data-tab="dskp" onclick="switchTab('dskp')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-book-bookmark w-4 text-center"></i> DSKP
+      </button>
+      <button type="button" data-tab="rpt" onclick="switchTab('rpt')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-calendar-check w-4 text-center"></i> RPT
+      </button>
+      <button type="button" data-tab="rph" onclick="switchTab('rph')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-file-pen w-4 text-center"></i> RPH
+      </button>
+      <button type="button" data-tab="jadual" onclick="switchTab('jadual')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-calendar-days w-4 text-center"></i> Jadual Kelas
+      </button>
+      <button type="button" data-tab="kelas" onclick="switchTab('kelas')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-users w-4 text-center"></i> Senarai Kelas &amp; Murid
+      </button>
+      <button type="button" data-tab="hasil" onclick="switchTab('hasil')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-palette w-4 text-center"></i> Hasil Kerja Murid
+      </button>
+      <button type="button" data-tab="pentaksiran" onclick="switchTab('pentaksiran')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-clipboard-check w-4 text-center"></i> Pentaksiran
+      </button>
+      <button type="button" data-tab="analisis" onclick="switchTab('analisis')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-chart-pie w-4 text-center"></i> Analisis PBD
+      </button>
+      <button type="button" data-tab="profil" onclick="switchTab('profil')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-id-card-clip w-4 text-center"></i> Profil Lengkap
+      </button>
+
+      <div class="px-2.5 pt-3 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider opacity-55">Sistem</div>
+      <button type="button" data-tab="tetapan" onclick="switchTab('tetapan')" class="nav-btn w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[13px] font-bold text-left">
+        <i class="fa-solid fa-sliders w-4 text-center"></i> Tetapan &amp; Tema
+      </button>
+    </nav>
+
+    <!-- Footer Sidebar -->
+    <div class="p-3 border-t border-slate-500/15 space-y-2">
+      <div class="flex gap-1.5">
+        <button type="button" id="sidebar-sound-btn" onclick="toggleSound()" class="flex-1 px-2.5 py-2 rounded-xl border border-slate-500/20 bg-slate-500/10 hover:bg-slate-500/20 text-[11px] font-bold flex items-center justify-center gap-2 transition">
+          <span id="sidebar-eq" class="eq-bars"><span></span><span></span><span></span></span>
+          <span id="sidebar-sound-label">Bunyi: ON</span>
+        </button>
+        <button type="button" id="sidebar-lock-btn" onclick="lockAppNow()" class="hidden px-3 py-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:bg-amber-500/30 text-xs font-bold transition" title="Kunci Skrin">
+          <i class="fa-solid fa-lock"></i>
+        </button>
+      </div>
+      <div class="px-2.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-semibold flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span class="truncate">PdP Rasmi · Kod CBA1008</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Header Atas Mudah Alih -->
+  <header class="lg:hidden sticky top-0 z-30 app-sidebar px-3 py-2.5 flex items-center justify-between gap-2 border-b border-slate-500/15 border-r-0 no-print">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button type="button" onclick="toggleMobileSidebar(true)" class="w-10 h-10 rounded-xl bg-slate-500/15 flex items-center justify-center text-sm shrink-0" aria-label="Buka Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center shrink-0 bg-white p-0.5 shadow">
+        <img id="mobile-school-logo" src="305316937_393062206327300_7726483944971813560_n.jpg" alt="Logo SKKR" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); document.getElementById('mobile-logo-fallback').classList.remove('hidden');" />
+        <span id="mobile-logo-fallback" class="hidden text-[10px] font-extrabold text-blue-900">SKKR</span>
+      </div>
+      <div class="min-w-0">
+        <div class="text-xs font-extrabold truncate" style="color: var(--sidebar-title);">Portal PdP · Cg. Hakim</div>
+        <div class="text-[10px] opacity-75 truncate">SK Kampung Raja · CBA1008</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="openCmdPalette()" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button type="button" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Bunyi"><i id="mobile-sound-icon" class="fa-solid fa-volume-high"></i></button>
+      <button type="button" id="mobile-lock-btn" onclick="lockAppNow()" class="hidden w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs" aria-label="Kunci"><i class="fa-solid fa-lock"></i></button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       PART 4: KANDUNGAN UTAMA & BAR TAB PANTAS
+       ========================================================= -->
+  <main id="main-wrapper" class="lg:ml-64 relative z-10 min-h-screen px-3.5 sm:px-6 lg:px-7 xl:px-8 pt-4 sm:pt-5 pb-24 lg:pb-12">
+    <div id="main-container" class="w-full max-w-[1440px] mx-auto space-y-5">
+
+      <!-- Bar Tab Pantas (6 Tab Utama Diminta + Utama) -->
+      <div class="app-card rounded-2xl p-1.5 no-print">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-pill="utama" onclick="switchTab('utama')" class="pill-tab active px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-house"></i> Utama
+          </button>
+          <button type="button" data-pill="dskp" onclick="switchTab('dskp')" class="pill-tab px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-book-bookmark"></i> DSKP
+          </button>
+          <button type="button" data-pill="rph" onclick="switchTab('rph')" class="pill-tab px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-file-pen"></i> RPH
+          </button>
+          <button type="button" data-pill="jadual" onclick="switchTab('jadual')" class="pill-tab px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-calendar-days"></i> JADUAL
+          </button>
+          <button type="button" data-pill="kelas" onclick="switchTab('kelas')" class="pill-tab px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-users"></i> SENARAI KELAS
+          </button>
+          <button type="button" data-pill="pentaksiran" onclick="switchTab('pentaksiran')" class="pill-tab px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-clipboard-check"></i> PENTAKSIRAN
+          </button>
+          <button type="button" data-pill="profil" onclick="switchTab('profil')" class="pill-tab px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-id-card-clip"></i> PROFIL LENGKAP
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== LAMAN UTAMA (SUSUNAN 8 ELEMEN RASMI) ==================== -->
+      <section id="tab-utama" class="tab-section active space-y-6">
+
+        <!-- Header Ucapan & Jam Langsung -->
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div id="dash-time-greet" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span> Portal Rasmi PdP Individu
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-tight leading-tight">Selamat Datang ke Laman PdP Cg. Hakim</h1>
+            <p class="text-xs sm:text-sm text-muted mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span><i class="fa-solid fa-school text-[11px] opacity-70 mr-1"></i><span id="home-school-text">SEKOLAH KEBANGSAAN KAMPUNG RAJA</span></span>
+              <span class="opacity-40">•</span>
+              <span class="font-mono font-bold text-sky-400" id="home-kod-text">CBA1008</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11.5px] font-semibold app-card text-muted">
+              <i class="fa-regular fa-clock text-sky-400"></i>
+              <span id="dash-clock-text" class="font-mono">--:--:--</span>
+            </span>
+            <button type="button" onclick="switchTab('tetapan')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11.5px] font-bold app-card hover:border-sky-400 transition">
+              <i class="fa-solid fa-palette text-pink-400"></i> 10 Tema
+            </button>
+          </div>
+        </div>
+
+        <!-- 1. ELEMEN 1: PROFIL GURU (HERO BANNER) -->
+        <div id="dash-hero-banner" data-tilt-card class="v60-tilt-card lux-hero-frame rounded-3xl p-5 sm:p-7 lg:p-8 text-white relative overflow-hidden" style="background: var(--hero-bg);">
+          <div id="dash-banner-bg-img" class="absolute inset-0 bg-cover bg-center hidden"></div>
+          <div id="dash-banner-overlay" class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/45 hidden"></div>
+          <div id="dash-banner-pattern" class="absolute inset-0 pointer-events-none banner-pat-academic"></div>
+          <div id="dash-banner-icon-deco" class="hidden sm:block absolute right-8 bottom-2 text-white/10 text-[128px] leading-none pointer-events-none hero-float">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+
+          <div class="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-5 lg:gap-7">
+            <!-- Foto Potret Guru -->
+            <div class="relative shrink-0">
+              <div class="guru-avatar-frame w-32 h-32 sm:w-36 sm:h-36 lg:w-44 lg:h-44 rounded-3xl overflow-hidden flex items-center justify-center">
+                <img id="hero-guru-photo" src="IMG_9097.jpg" alt="Mohd Hakimmullah bin Abdul Kadir" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); document.getElementById('hero-guru-fallback').classList.remove('hidden');" />
+                <div id="hero-guru-fallback" class="hidden flex flex-col items-center justify-center text-white/90">
+                  <span class="text-3xl font-extrabold font-display">CH</span>
+                  <span class="text-[10px] uppercase tracking-wider opacity-75">Cg. Hakim</span>
+                </div>
+              </div>
+              <!-- Lencana Logo Sekolah Kecil -->
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1 shadow-xl ring-2 ring-white/50 absolute -bottom-2 -right-2 flex items-center justify-center overflow-hidden">
+                <img id="dash-hero-logo" src="305316937_393062206327300_7726483944971813560_n.jpg" alt="Logo SK Kampung Raja" class="w-full h-full object-contain" onerror="this.classList.add('hidden');" />
+              </div>
+            </div>
+
+            <!-- Maklumat Guru -->
+            <div class="flex-1 text-center md:text-left min-w-0">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] sm:text-[11px] font-bold bg-white/15 border border-white/25 backdrop-blur mb-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                <span>1. PROFIL GURU · ILMU USAHA CEMERLANG</span>
+              </div>
+
+              <h2 id="hero-guru-nama" class="text-xl sm:text-2xl lg:text-3xl font-extrabold font-display tracking-tight leading-snug">MOHD HAKIMMULLAH BIN ABDUL KADIR</h2>
+              <p class="text-xs sm:text-sm font-semibold text-sky-200 mt-1">
+                <i class="fa-solid fa-user-tie mr-1.5 text-amber-300"></i> Dikenali sebagai <b class="text-white" id="hero-guru-panggilan">Cg. Hakim</b>
+              </p>
+
+              <!-- Lencana Subjek & Sekolah -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 max-w-2xl mx-auto md:mx-0">
+                <div class="lux-stat-pill rounded-2xl px-3.5 py-2.5 text-left">
+                  <div class="text-[10px] text-white/70 font-semibold uppercase tracking-wide">Mata Pelajaran Diajar</div>
+                  <div id="hero-guru-subjek" class="text-xs sm:text-[13px] font-extrabold text-amber-200 mt-0.5 leading-snug">PENDIDIKAN MORAL, PENDIDIKAN SENI VISUAL</div>
+                </div>
+                <div class="lux-stat-pill rounded-2xl px-3.5 py-2.5 text-left">
+                  <div class="text-[10px] text-white/70 font-semibold uppercase tracking-wide">Sekolah &amp; Lokasi</div>
+                  <div class="text-xs sm:text-[13px] font-extrabold text-white mt-0.5 leading-snug">SK KAMPUNG RAJA (<span class="text-sky-200 font-mono">CBA1008</span>)</div>
+                  <div class="text-[10.5px] text-white/75">Cameron Highlands, Pahang</div>
+                </div>
+              </div>
+
+              <!-- Butang Tindakan Utama -->
+              <div class="flex flex-wrap justify-center md:justify-start gap-2.5 mt-5">
+                <button type="button" onclick="switchTab('profil')" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 text-xs font-extrabold inline-flex items-center gap-2 shadow-lg transition">
+                  <i class="fa-solid fa-id-card-clip"></i> Preview Profil Lengkap
+                </button>
+                <a id="home-profil-ext" href="https://drive.google.com/drive/folders/1mgJsKVcrE7nDzbGghAPvOkfkqiGaQr5U?usp=sharing" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs font-bold inline-flex items-center gap-2 backdrop-blur transition">
+                  <i class="fa-brands fa-google-drive text-amber-300"></i> Buka Drive Profil
+                </a>
+                <button type="button" onclick="switchTab('pentaksiran')" class="px-4 py-2.5 rounded-2xl bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-100 border border-emerald-400/35 text-xs font-bold inline-flex items-center gap-2 transition">
+                  <i class="fa-solid fa-clipboard-check"></i> Sistem Pentaksiran
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tajuk Seksyen Dokumen PdP (Susunan Rasmi 2 hingga 8) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl lux-icon-badge flex items-center justify-center text-xs"><i class="fa-solid fa-layer-group"></i></span>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold">Dokumen &amp; Sistem PdP</h3>
+              <p class="text-[11px] sm:text-xs text-muted">Pilih mana-mana kad di bawah untuk pratonton terus Google Drive atau buka pautan rasmi</p>
+            </div>
+          </div>
+          <span class="text-[10.5px] font-bold px-2.5 py-1 rounded-full app-card-2 text-sky-400">Susunan 1–8</span>
+        </div>
+
+        <!-- Grid Kad Mengikut Susunan Rasmi: 2.DSKP → 3.RPT → 4.RPH → 5.Jadual Kelas → 6.Senarai Kelas & Murid → 7.Hasil Kerja Murid → 8.Pentaksiran (+ Analisis) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+
+          <!-- 2. DSKP -->
+          <div onclick="switchTab('dskp')" data-tilt-card class="v60-tilt-card app-card pdp-module-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <i class="fa-solid fa-book-bookmark pdp-module-watermark text-blue-400"></i>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-400 border border-blue-500/25 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold app-card-2 text-muted">#02 · DRIVE</span>
+              </div>
+              <h4 class="text-base font-extrabold">DSKP</h4>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Dokumen Standard Kurikulum &amp; Pentaksiran bagi Pendidikan Moral dan Pendidikan Seni Visual.</p>
+            </div>
+            <div class="relative z-10 flex items-center gap-2 pt-2 border-t border-slate-500/15">
+              <button type="button" onclick="event.stopPropagation(); switchTab('dskp');" class="btn-accent flex-1 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+              <a id="home-link-dskp" href="https://drive.google.com/drive/folders/1FXBMmcFOQ89ZHm914wk7GkPhXBzUFpRR?usp=drive_link" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="px-3 py-2 rounded-xl app-card-2 text-[11.5px] font-bold hover:border-sky-400 inline-flex items-center gap-1">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka
+              </a>
+            </div>
+          </div>
+
+          <!-- 3. RPT -->
+          <div onclick="switchTab('rpt')" data-tilt-card class="v60-tilt-card app-card pdp-module-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <i class="fa-solid fa-calendar-check pdp-module-watermark text-indigo-400"></i>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/25 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold app-card-2 text-muted">#03 · DRIVE</span>
+              </div>
+              <h4 class="text-base font-extrabold">RPT</h4>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Rancangan Pengajaran Tahunan yang tersusun mengikut minggu persekolahan semasa.</p>
+            </div>
+            <div class="relative z-10 flex items-center gap-2 pt-2 border-t border-slate-500/15">
+              <button type="button" onclick="event.stopPropagation(); switchTab('rpt');" class="btn-accent flex-1 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+              <a id="home-link-rpt" href="https://drive.google.com/drive/folders/11d32pm6Ud7dxlf38PFcpEprnFcv12LTw?usp=drive_link" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="px-3 py-2 rounded-xl app-card-2 text-[11.5px] font-bold hover:border-sky-400 inline-flex items-center gap-1">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka
+              </a>
+            </div>
+          </div>
+
+          <!-- 4. RPH -->
+          <div onclick="switchTab('rph')" data-tilt-card class="v60-tilt-card app-card pdp-module-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <i class="fa-solid fa-file-pen pdp-module-watermark text-sky-400"></i>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-400 border border-sky-500/25 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-file-pen"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold app-card-2 text-muted">#04 · DRIVE</span>
+              </div>
+              <h4 class="text-base font-extrabold">RPH</h4>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Rancangan Pengajaran Harian dan rekod pelaksanaan PdP mengikut kelas dan tarikh.</p>
+            </div>
+            <div class="relative z-10 flex items-center gap-2 pt-2 border-t border-slate-500/15">
+              <button type="button" onclick="event.stopPropagation(); switchTab('rph');" class="btn-accent flex-1 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+              <a id="home-link-rph" href="https://drive.google.com/drive/folders/18HeJdH2H792i18uGqCjlaUhmkir1-6t9?usp=drive_link" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="px-3 py-2 rounded-xl app-card-2 text-[11.5px] font-bold hover:border-sky-400 inline-flex items-center gap-1">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka
+              </a>
+            </div>
+          </div>
+
+          <!-- 5. JADUAL KELAS -->
+          <div onclick="switchTab('jadual')" data-tilt-card class="v60-tilt-card app-card pdp-module-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <i class="fa-solid fa-calendar-days pdp-module-watermark text-amber-400"></i>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 border border-amber-500/25 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold app-card-2 text-muted">#05 · DRIVE</span>
+              </div>
+              <h4 class="text-base font-extrabold">Jadual Kelas</h4>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Jadual waktu mengajar individu dan susunan slot masa kelas bagi sesi akademik semasa.</p>
+            </div>
+            <div class="relative z-10 flex items-center gap-2 pt-2 border-t border-slate-500/15">
+              <button type="button" onclick="event.stopPropagation(); switchTab('jadual');" class="btn-accent flex-1 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+              <a id="home-link-jadual" href="https://drive.google.com/drive/folders/10Cj5uizpSum_gi0jht1Gy8Fm2NYXuW9t?usp=drive_link" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="px-3 py-2 rounded-xl app-card-2 text-[11.5px] font-bold hover:border-sky-400 inline-flex items-center gap-1">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka
+              </a>
+            </div>
+          </div>
+
+          <!-- 6. SENARAI KELAS & MURID -->
+          <div onclick="switchTab('kelas')" data-tilt-card class="v60-tilt-card app-card pdp-module-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <i class="fa-solid fa-users pdp-module-watermark text-teal-400"></i>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-teal-500/15 text-teal-400 border border-teal-500/25 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold app-card-2 text-muted">#06 · DRIVE</span>
+              </div>
+              <h4 class="text-base font-extrabold">Senarai Kelas &amp; Murid</h4>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Senarai rasmi kelas yang diajar beserta rekod enrolmen dan maklumat asas murid.</p>
+            </div>
+            <div class="relative z-10 flex items-center gap-2 pt-2 border-t border-slate-500/15">
+              <button type="button" onclick="event.stopPropagation(); switchTab('kelas');" class="btn-accent flex-1 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+              <a id="home-link-kelas" href="https://drive.google.com/drive/folders/1wq-uNmAtkT10Hr3yB2HfId1P5EV0LS0b?usp=drive_link" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="px-3 py-2 rounded-xl app-card-2 text-[11.5px] font-bold hover:border-sky-400 inline-flex items-center gap-1">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka
+              </a>
+            </div>
+          </div>
+
+          <!-- 7. HASIL KERJA MURID -->
+          <div onclick="switchTab('hasil')" data-tilt-card class="v60-tilt-card app-card pdp-module-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <i class="fa-solid fa-palette pdp-module-watermark text-pink-400"></i>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-pink-500/15 text-pink-400 border border-pink-500/25 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-palette"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold app-card-2 text-muted">#07 · DRIVE</span>
+              </div>
+              <h4 class="text-base font-extrabold">Hasil Kerja Murid</h4>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Galeri evidens, karya seni visual, projek dan lembaran tugasan terbaik murid.</p>
+            </div>
+            <div class="relative z-10 flex items-center gap-2 pt-2 border-t border-slate-500/15">
+              <button type="button" onclick="event.stopPropagation(); switchTab('hasil');" class="btn-accent flex-1 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+              <a id="home-link-hasil" href="https://drive.google.com/drive/folders/1zpuTLqkmokMfI6EDZKx5XFFvmpqJQ546?usp=drive_link" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="px-3 py-2 rounded-xl app-card-2 text-[11.5px] font-bold hover:border-sky-400 inline-flex items-center gap-1">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka
+              </a>
+            </div>
+          </div>
+
+          <!-- 8. PENTAKSIRAN (KAD UTAMA LEBAR) -->
+          <div onclick="switchTab('pentaksiran')" data-tilt-card class="v60-tilt-card app-card pdp-module-card rounded-3xl p-5 sm:col-span-2 xl:col-span-2 flex flex-col justify-between gap-4 border-emerald-500/30">
+            <i class="fa-solid fa-clipboard-check pdp-module-watermark text-emerald-400"></i>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="flex items-start gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="text-base sm:text-lg font-extrabold">Pentaksiran Bilik Darjah (PBD)</h4>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">#08 · WEB APP</span>
+                  </div>
+                  <p class="text-xs text-muted mt-1 max-w-xl leading-relaxed">Akses terus aplikasi web Pentaksiran Google Apps Script untuk perekodan TP murid, serta pautan pantas ke folder Analisis PBD.</p>
+                </div>
+              </div>
+            </div>
+            <div class="relative z-10 flex flex-wrap items-center gap-2 pt-2 border-t border-slate-500/15">
+              <button type="button" onclick="event.stopPropagation(); switchTab('pentaksiran');" class="btn-accent px-5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-play"></i> Buka Preview Pentaksiran
+              </button>
+              <a id="home-link-pentaksiran" href="https://script.google.com/macros/s/AKfycbyC02cLR-tTw7EGmdMdLuwP-ZBd4JfjwW9rA-DR3my_fa9RWVuC3REZuqY_EGJu6STj/exec" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="px-3.5 py-2.5 rounded-xl app-card-2 text-xs font-bold hover:border-emerald-400 inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Tab Baharu
+              </a>
+              <button type="button" onclick="event.stopPropagation(); switchTab('analisis');" class="px-3.5 py-2.5 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/30 hover:bg-violet-500/25 text-xs font-bold inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-chart-pie"></i> Lihat Folder Analisis
+              </button>
+            </div>
+          </div>
+
+          <!-- KAD TAMBAHAN: ANALISIS & PROFIL LENGKAP -->
+          <div onclick="switchTab('analisis')" data-tilt-card class="v60-tilt-card app-card pdp-module-card rounded-3xl p-5 flex flex-col justify-between gap-4">
+            <i class="fa-solid fa-chart-pie pdp-module-watermark text-violet-400"></i>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-violet-500/15 text-violet-400 border border-violet-500/25 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold app-card-2 text-muted">LAMPIRAN · DRIVE</span>
+              </div>
+              <h4 class="text-base font-extrabold">Analisis PBD</h4>
+              <p class="text-xs text-muted mt-1 leading-relaxed">Laporan analisis penguasaan TP, graf pencapaian, dan evidens data pentaksiran.</p>
+            </div>
+            <div class="relative z-10 flex items-center gap-2 pt-2 border-t border-slate-500/15">
+              <button type="button" onclick="event.stopPropagation(); switchTab('analisis');" class="btn-accent flex-1 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+              <a id="home-link-analisis" href="https://drive.google.com/drive/folders/1wWSr1rtaSxJNHT2RGzckqDL-CI3LkLyv?usp=drive_link" target="_blank" rel="noopener" onclick="event.stopPropagation();" class="px-3 py-2 rounded-xl app-card-2 text-[11.5px] font-bold hover:border-sky-400 inline-flex items-center gap-1">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bar Pautan Pantas Tambahan -->
+        <div class="app-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/25 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold">Tip Paparan Google Drive di Telefon</div>
+              <div class="text-[11px] text-muted leading-snug">Pastikan folder Drive ditetapkan kepada <b>"Sesiapa yang mempunyai pautan boleh lihat"</b> supaya pratonton terus dalam laman sentiasa lancar.</div>
+            </div>
+          </div>
+          <button type="button" onclick="switchTab('profil')" class="px-4 py-2 rounded-xl app-card-2 hover:border-sky-400 text-xs font-bold shrink-0 inline-flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-id-card-clip text-sky-400"></i> Profil Lengkap
+          </button>
+        </div>
+
+      </section>
+<!-- === TAMAT BAHAGIAN 1 / SAMBUNG BAHAGIAN 2 DI BAWAH BARIS INI === -->
+<!-- ==================== TAB PRAVIE DOKUMEN (DSKP → ANALISIS) ==================== -->
+      <!-- 2. DSKP -->
+      <section id="tab-dskp" class="tab-section space-y-4">
+        <div id="panel-dskp"></div>
+      </section>
+
+      <!-- 3. RPT -->
+      <section id="tab-rpt" class="tab-section space-y-4">
+        <div id="panel-rpt"></div>
+      </section>
+
+      <!-- 4. RPH -->
+      <section id="tab-rph" class="tab-section space-y-4">
+        <div id="panel-rph"></div>
+      </section>
+
+      <!-- 5. JADUAL KELAS -->
+      <section id="tab-jadual" class="tab-section space-y-4">
+        <div id="panel-jadual"></div>
+      </section>
+
+      <!-- 6. SENARAI KELAS & MURID -->
+      <section id="tab-kelas" class="tab-section space-y-4">
+        <div id="panel-kelas"></div>
+      </section>
+
+      <!-- 7. HASIL KERJA MURID -->
+      <section id="tab-hasil" class="tab-section space-y-4">
+        <div id="panel-hasil"></div>
+      </section>
+
+      <!-- 8. PENTAKSIRAN (GOOGLE APPS SCRIPT WEB APP) -->
+      <section id="tab-pentaksiran" class="tab-section space-y-4">
+        <div id="panel-pentaksiran"></div>
+      </section>
+
+      <!-- LAMPIRAN: ANALISIS PBD -->
+      <section id="tab-analisis" class="tab-section space-y-4">
+        <div id="panel-analisis"></div>
+      </section>
+
+      <!-- PROFIL LENGKAP GURU -->
+      <section id="tab-profil" class="tab-section space-y-5">
+        <div class="app-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row gap-5 items-center md:items-start">
+            <div class="guru-avatar-frame w-32 h-32 sm:w-36 sm:h-36 rounded-3xl overflow-hidden shrink-0 flex items-center justify-center">
+              <img id="profil-guru-photo" src="IMG_9097.jpg" alt="Profil Guru" class="w-full h-full object-cover object-top" onerror="this.classList.add('hidden'); document.getElementById('profil-guru-fallback').classList.remove('hidden');" />
+              <span id="profil-guru-fallback" class="hidden text-3xl font-extrabold text-white font-display">CH</span>
+            </div>
+            <div class="flex-1 text-center md:text-left min-w-0">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10.5px] font-extrabold app-card-2 text-sky-400 mb-2">
+                <i class="fa-solid fa-badge-check"></i> PROFIL RASMI GURU
+              </div>
+              <h2 id="profil-guru-nama" class="text-xl sm:text-2xl font-extrabold font-display leading-snug">MOHD HAKIMMULLAH BIN ABDUL KADIR</h2>
+              <p class="text-xs sm:text-sm text-muted mt-0.5">Nama Panggilan: <b id="profil-guru-panggilan" class="text-sky-400">Cg. Hakim</b></p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-4 text-left">
+                <div class="app-card-2 rounded-2xl p-3">
+                  <div class="text-[10px] font-bold uppercase text-muted">Sekolah</div>
+                  <div id="profil-school-nama" class="text-xs font-extrabold mt-0.5">SEKOLAH KEBANGSAAN KAMPUNG RAJA</div>
+                </div>
+                <div class="app-card-2 rounded-2xl p-3">
+                  <div class="text-[10px] font-bold uppercase text-muted">Kod Sekolah</div>
+                  <div id="profil-school-kod" class="text-xs font-extrabold font-mono text-sky-400 mt-0.5">CBA1008</div>
+                </div>
+                <div class="app-card-2 rounded-2xl p-3">
+                  <div class="text-[10px] font-bold uppercase text-muted">Lokasi &amp; Moto</div>
+                  <div id="profil-school-lokasi" class="text-xs font-extrabold mt-0.5">Cameron Highlands, Pahang</div>
+                  <div id="profil-school-moto" class="text-[10.5px] text-amber-400 font-semibold">Ilmu Usaha Cemerlang</div>
+                </div>
+                <div class="app-card-2 rounded-2xl p-3 sm:col-span-2 lg:col-span-3">
+                  <div class="text-[10px] font-bold uppercase text-muted">Mata Pelajaran Diajar</div>
+                  <div id="profil-guru-subjek" class="text-xs sm:text-sm font-extrabold text-emerald-400 mt-0.5">PENDIDIKAN MORAL, PENDIDIKAN SENI VISUAL</div>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap justify-center md:justify-start gap-2">
+                <button type="button" onclick="switchTab('tetapan')" class="px-4 py-2 rounded-xl app-card-2 hover:border-sky-400 text-xs font-bold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-pen-to-square text-sky-400"></i> Kemas Kini Maklumat
+                </button>
+                <a id="profil-drive-link" href="https://drive.google.com/drive/folders/1mgJsKVcrE7nDzbGghAPvOkfkqiGaQr5U?usp=sharing" target="_blank" rel="noopener" class="btn-accent px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                  <i class="fa-brands fa-google-drive"></i> Buka Folder Profil Drive
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-profil"></div>
+      </section>
+
+      <!-- ==================== TETAPAN & TEMA v60 ==================== -->
+      <section id="tab-tetapan" class="tab-section space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400 mb-0.5">Penyesuaian Sistem v60</div>
+            <h2 class="text-xl sm:text-2xl font-extrabold font-display">Tetapan, Tema &amp; Keselamatan</h2>
+            <p class="text-xs text-muted mt-0.5">Semua perubahan disimpan secara automatik di dalam pelayar peranti ini (localStorage).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportSettingsJSON()" class="px-3.5 py-2 rounded-xl app-card text-xs font-bold hover:border-sky-400 inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-download text-emerald-400"></i> Eksport JSON
+            </button>
+            <label class="px-3.5 py-2 rounded-xl app-card text-xs font-bold hover:border-sky-400 inline-flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-upload text-sky-400"></i> Import JSON
+              <input type="file" accept=".json,application/json" class="hidden" onchange="importSettingsJSON(event)" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 10 Pilihan Tema -->
+        <div class="app-card rounded-3xl p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-palette text-pink-400"></i> Pilihan 10 Tema Warna
+            </h3>
+            <span id="active-theme-badge" class="px-2.5 py-1 rounded-full text-[10.5px] font-extrabold app-card-2 text-sky-400 uppercase">AURORA</span>
+          </div>
+          <div id="theme-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <!-- 8 Corak Banner & Keutamaan Paparan -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="app-card rounded-3xl p-5 space-y-3.5">
+            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-shapes text-amber-400"></i> 8 Corak Banner Utama
+            </h3>
+            <div id="pattern-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            <div class="pt-3 border-t border-slate-500/15 space-y-2.5">
+              <div class="text-xs font-bold">Latar Gambar Banner Pilihan (Pilihan sendiri)</div>
+              <div class="flex flex-wrap gap-2">
+                <label class="btn-accent px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-image"></i> Muat Naik Latar
+                  <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'bannerBg', 1200)" />
+                </label>
+                <button type="button" onclick="clearCustomImage('bannerBg')" class="px-3.5 py-2 rounded-xl app-card-2 text-xs font-bold text-rose-400 hover:border-rose-400">
+                  <i class="fa-solid fa-trash-can mr-1"></i> Buang Latar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="app-card rounded-3xl p-5 space-y-4">
+            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-sky-400"></i> Prestasi &amp; Interaksi
+            </h3>
+
+            <label class="flex items-center justify-between gap-3 p-3 rounded-2xl app-card-2 cursor-pointer">
+              <div>
+                <div class="text-xs font-extrabold">Kesan Bunyi Antara Muka (Tone.js)</div>
+                <div class="text-[11px] text-muted">Bunyi halus semasa menukar tab, kunci PIN dan notifikasi.</div>
+              </div>
+              <input type="checkbox" id="toggle-sound-check" onchange="setSoundEnabled(this.checked)" class="w-5 h-5 accent-blue-500 rounded cursor-pointer shrink-0" />
+            </label>
+
+            <label class="flex items-center justify-between gap-3 p-3 rounded-2xl app-card-2 cursor-pointer">
+              <div>
+                <div class="text-xs font-extrabold">Mod Ringan (Jimat Bateri Telefon)</div>
+                <div class="text-[11px] text-muted">Matikan animasi latar, orbs, dan kesan tilt 3D.</div>
+              </div>
+              <input type="checkbox" id="toggle-lite-check" onchange="setLiteMode(this.checked)" class="w-5 h-5 accent-blue-500 rounded cursor-pointer shrink-0" />
+            </label>
+
+            <div class="p-3 rounded-2xl app-card-2 space-y-2">
+              <div class="text-xs font-extrabold">Mod Paparan Lalai Folder Google Drive</div>
+              <div class="flex gap-2">
+                <button type="button" id="default-view-grid" onclick="setDefaultDriveView('grid')" class="flex-1 py-2 rounded-xl text-xs font-extrabold border border-slate-500/20">
+                  <i class="fa-solid fa-grip mr-1"></i> Grid
+                </button>
+                <button type="button" id="default-view-list" onclick="setDefaultDriveView('list')" class="flex-1 py-2 rounded-xl text-xs font-extrabold border border-slate-500/20">
+                  <i class="fa-solid fa-list mr-1"></i> Senarai
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Muat Naik Foto Guru & Logo Sekolah -->
+        <div class="app-card rounded-3xl p-5 space-y-4">
+          <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+            <i class="fa-solid fa-camera text-emerald-400"></i> Gambar Profil Guru &amp; Logo Sekolah
+          </h3>
+          <p class="text-[11.5px] text-muted">Jika fail imej asal tiada dalam folder hosting yang sama, muat naik foto terus di sini (disimpan padat dalam pelayar).</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="app-card-2 rounded-2xl p-4 flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl overflow-hidden bg-slate-800 shrink-0 flex items-center justify-center border border-slate-500/30">
+                <img id="set-preview-guru" src="IMG_9097.jpg" alt="Foto Guru" class="w-full h-full object-cover object-top" />
+              </div>
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="text-xs font-extrabold">Foto Profil Guru</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <label class="btn-accent px-3 py-1.5 rounded-lg text-[11px] font-extrabold cursor-pointer">
+                    <i class="fa-solid fa-upload mr-1"></i> Ganti
+                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'guruPhoto', 480)" />
+                  </label>
+                  <button type="button" onclick="clearCustomImage('guruPhoto')" class="px-3 py-1.5 rounded-lg app-card text-[11px] font-bold text-rose-400">Lalai</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-card-2 rounded-2xl p-4 flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl overflow-hidden bg-white p-1 shrink-0 flex items-center justify-center border border-slate-500/30">
+                <img id="set-preview-logo" src="305316937_393062206327300_7726483944971813560_n.jpg" alt="Logo Sekolah" class="w-full h-full object-contain" />
+              </div>
+              <div class="min-w-0 flex-1 space-y-2">
+                <div class="text-xs font-extrabold">Logo Sekolah</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <label class="btn-accent px-3 py-1.5 rounded-lg text-[11px] font-extrabold cursor-pointer">
+                    <i class="fa-solid fa-upload mr-1"></i> Ganti
+                    <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'schoolLogo', 320)" />
+                  </label>
+                  <button type="button" onclick="clearCustomImage('schoolLogo')" class="px-3 py-1.5 rounded-lg app-card text-[11px] font-bold text-rose-400">Lalai</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kemas Kini Maklumat Guru & Sekolah -->
+        <div class="app-card rounded-3xl p-5 space-y-4">
+          <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+            <i class="fa-solid fa-user-pen text-indigo-400"></i> Maklumat Guru &amp; Sekolah
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Nama Penuh Guru</label>
+              <input type="text" id="inp-guru-nama" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Nama Panggilan</label>
+              <input type="text" id="inp-guru-panggilan" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-[11px] font-bold text-muted block mb-1">Mata Pelajaran Diajar</label>
+              <input type="text" id="inp-guru-subjek" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Nama Sekolah</label>
+              <input type="text" id="inp-school-nama" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Kod Sekolah</label>
+              <input type="text" id="inp-school-kod" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Lokasi / Daerah</label>
+              <input type="text" id="inp-school-lokasi" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-muted block mb-1">Moto Sekolah</label>
+              <input type="text" id="inp-school-moto" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="saveProfileForm()" class="btn-accent px-5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-floppy-disk"></i> Simpan Maklumat
+            </button>
+          </div>
+        </div>
+
+        <!-- Kemas Kini Pautan Google Drive & Web App -->
+        <div class="app-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+              <i class="fa-brands fa-google-drive text-amber-400"></i> Pengurusan Pautan Dokumen &amp; Web App
+            </h3>
+            <span class="text-[10.5px] font-semibold text-muted">Menyokong Folder Drive, Fail PDF/Docs &amp; Apps Script</span>
+          </div>
+          <div id="links-editor-list" class="grid grid-cols-1 gap-3"></div>
+          <div class="flex justify-end">
+            <button type="button" onclick="saveLinksForm()" class="btn-accent px-5 py-2.5 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-check"></i> Simpan Semua Pautan
+            </button>
+          </div>
+        </div>
+
+        <!-- Keselamatan Kunci PIN & Set Semula -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="app-card rounded-3xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-amber-400"></i> Kunci PIN Portal
+              </h3>
+              <span id="pin-status-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/20 text-muted">TIDAK AKTIF</span>
+            </div>
+            <p class="text-[11.5px] text-muted">Tetapkan PIN 4 hingga 6 digit untuk mengunci paparan portal. Pemulihan menggunakan <b>Nama Penuh Guru</b>.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input type="password" inputmode="numeric" maxlength="6" id="inp-pin-new" placeholder="PIN baharu (4–6 digit)" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs font-mono" />
+              <input type="text" id="inp-pin-hint" placeholder="Petunjuk PIN (pilihan)" class="app-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="activatePinLock()" class="btn-accent px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-lock"></i> Simpan &amp; Aktifkan PIN
+              </button>
+              <button type="button" onclick="lockAppNow()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold">
+                Kunci Sekarang
+              </button>
+              <button type="button" onclick="disablePinLock()" class="px-3.5 py-2 rounded-xl app-card-2 text-rose-400 text-xs font-bold">
+                Matikan PIN
+              </button>
+            </div>
+          </div>
+
+          <div class="app-card rounded-3xl p-5 flex flex-col justify-between gap-4 border-rose-500/25">
+            <div class="space-y-1.5">
+              <h3 class="text-sm sm:text-base font-extrabold text-rose-400 flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i> Set Semula Portal
+              </h3>
+              <p class="text-[11.5px] text-muted leading-relaxed">Padam semua tetapan tersuai, pautan ubah suai, tema pilihan, PIN, dan gambar yang dimuat naik, lalu kembali kepada tetapan asal portal SK Kampung Raja (CBA1008).</p>
+            </div>
+            <div>
+              <button type="button" onclick="confirmResetAll()" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/35 text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-triangle-exclamation"></i> Set Semula Kepada Asal
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Navigasi Bawah Khas Telefon (Mobile Bottom Nav) -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 mobile-bottom-nav px-1.5 pt-1.5 no-print" aria-label="Navigasi Pantas Telefon">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+      <button type="button" data-mb="utama" onclick="switchTab('utama')" class="mb-nav-btn active flex flex-col items-center gap-0.5 py-1">
+        <span class="mb-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-sm transition-all"><i class="fa-solid fa-house"></i></span>
+        <span class="text-[10px] font-bold">Utama</span>
+      </button>
+      <button type="button" data-mb="dskp" onclick="switchTab('dskp')" class="mb-nav-btn flex flex-col items-center gap-0.5 py-1">
+        <span class="mb-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-sm transition-all"><i class="fa-solid fa-book-bookmark"></i></span>
+        <span class="text-[10px] font-bold">DSKP</span>
+      </button>
+      <button type="button" data-mb="rph" onclick="switchTab('rph')" class="mb-nav-btn flex flex-col items-center gap-0.5 py-1">
+        <span class="mb-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-sm transition-all"><i class="fa-solid fa-file-pen"></i></span>
+        <span class="text-[10px] font-bold">RPH</span>
+      </button>
+      <button type="button" data-mb="pentaksiran" onclick="switchTab('pentaksiran')" class="mb-nav-btn flex flex-col items-center gap-0.5 py-1">
+        <span class="mb-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-sm transition-all"><i class="fa-solid fa-clipboard-check"></i></span>
+        <span class="text-[10px] font-bold">PBD</span>
+      </button>
+      <button type="button" data-mb="menu" onclick="toggleMobileSidebar(true)" class="mb-nav-btn flex flex-col items-center gap-0.5 py-1">
+        <span class="mb-icon-wrap w-9 h-7 rounded-xl flex items-center justify-center text-sm transition-all"><i class="fa-solid fa-bars"></i></span>
+        <span class="text-[10px] font-bold">Menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       PART 5: ENJIN JAVASCRIPT LENGKAP v60
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'pdp_cg_hakim_cba1008_v60';
+      const DEFAULT_GURU_PHOTO = 'IMG_9097.jpg';
+      const DEFAULT_SCHOOL_LOGO = '305316937_393062206327300_7726483944971813560_n.jpg';
+
+      const THEME_LIST = [
+        { id: 'aurora', name: 'Aurora', swatch: 'linear-gradient(135deg,#061024,#3b82f6)' },
+        { id: 'cerah', name: 'Cerah', swatch: 'linear-gradient(135deg,#eef2f7,#2563eb)' },
+        { id: 'gelap', name: 'Gelap', swatch: 'linear-gradient(135deg,#090d14,#38bdf8)' },
+        { id: 'kontras', name: 'Kontras Tinggi', swatch: 'linear-gradient(135deg,#000000,#facc15)' },
+        { id: 'rose', name: 'Rose Pink', swatch: 'linear-gradient(135deg,#5b1031,#be185d)' },
+        { id: 'cyber-violet', name: 'Cyber Violet', swatch: 'linear-gradient(135deg,#1e1b4b,#c4b5fd)' },
+        { id: 'ember-oren', name: 'Ember Oren', swatch: 'linear-gradient(135deg,#121212,#f9571f)' },
+        { id: 'obsidian-pro', name: 'Obsidian Pro', swatch: 'linear-gradient(135deg,#070709,#e2e8f0)' },
+        { id: 'monetra-limau', name: 'Monetra Limau', swatch: 'linear-gradient(135deg,#16300a,#84e01b)' },
+        { id: 'noteflow-bersih', name: 'Noteflow Bersih', swatch: 'linear-gradient(135deg,#f5f5f5,#ea580c)' }
+      ];
+
+      const PATTERN_LIST = [
+        { id: 'academic', name: 'Akademik' },
+        { id: 'dots', name: 'Titik' },
+        { id: 'grid', name: 'Grid' },
+        { id: 'waves', name: 'Ombak' },
+        { id: 'stripes', name: 'Jalur' },
+        { id: 'circles', name: 'Bulatan' },
+        { id: 'book', name: 'Ikon Buku' },
+        { id: 'none', name: 'Tiada' }
+      ];
+
+      const MODULE_META = [
+        {
+          id: 'dskp',
+          badge: '#02 · DRIVE',
+          title: 'DSKP',
+          desc: 'Dokumen Standard Kurikulum & Pentaksiran (Pendidikan Moral & Pendidikan Seni Visual).',
+          icon: 'fa-book-bookmark',
+          color: 'text-blue-400 bg-blue-500/15 border-blue-500/25',
+          kind: 'drive'
+        },
+        {
+          id: 'rpt',
+          badge: '#03 · DRIVE',
+          title: 'RPT',
+          desc: 'Rancangan Pengajaran Tahunan yang tersusun mengikut minggu persekolahan.',
+          icon: 'fa-calendar-check',
+          color: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/25',
+          kind: 'drive'
+        },
+        {
+          id: 'rph',
+          badge: '#04 · DRIVE',
+          title: 'RPH',
+          desc: 'Rancangan Pengajaran Harian dan rekod pelaksanaan PdP.',
+          icon: 'fa-file-pen',
+          color: 'text-sky-400 bg-sky-500/15 border-sky-500/25',
+          kind: 'drive'
+        },
+        {
+          id: 'jadual',
+          badge: '#05 · DRIVE',
+          title: 'Jadual Kelas',
+          desc: 'Jadual waktu mengajar individu dan susunan slot masa kelas.',
+          icon: 'fa-calendar-days',
+          color: 'text-amber-400 bg-amber-500/15 border-amber-500/25',
+          kind: 'drive'
+        },
+        {
+          id: 'kelas',
+          badge: '#06 · DRIVE',
+          title: 'Senarai Kelas & Murid',
+          desc: 'Senarai rasmi kelas yang diajar beserta rekod enrolmen murid.',
+          icon: 'fa-users',
+          color: 'text-teal-400 bg-teal-500/15 border-teal-500/25',
+          kind: 'drive'
+        },
+        {
+          id: 'hasil',
+          badge: '#07 · DRIVE',
+          title: 'Hasil Kerja Murid',
+          desc: 'Galeri evidens, karya seni visual, projek dan tugasan murid.',
+          icon: 'fa-palette',
+          color: 'text-pink-400 bg-pink-500/15 border-pink-500/25',
+          kind: 'drive'
+        },
+        {
+          id: 'pentaksiran',
+          badge: '#08 · WEB APP',
+          title: 'Pentaksiran Bilik Darjah (PBD)',
+          desc: 'Aplikasi web Google Apps Script bagi perekodan Tahap Penguasaan (TP) murid.',
+          icon: 'fa-clipboard-check',
+          color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/25',
+          kind: 'webapp'
+        },
+        {
+          id: 'analisis',
+          badge: 'LAMPIRAN · DRIVE',
+          title: 'Analisis PBD',
+          desc: 'Laporan analisis penguasaan TP, graf pencapaian, dan evidens data pentaksiran.',
+          icon: 'fa-chart-pie',
+          color: 'text-violet-400 bg-violet-500/15 border-violet-500/25',
+          kind: 'drive'
+        },
+        {
+          id: 'profil',
+          badge: '#01 · DRIVE',
+          title: 'Profil Lengkap',
+          desc: 'Koleksi sijil, CV dan dokumen profil rasmi guru.',
+          icon: 'fa-id-card-clip',
+          color: 'text-sky-400 bg-sky-500/15 border-sky-500/25',
+          kind: 'drive'
+        }
+      ];
+
+      const DEFAULT_STATE = {
+        theme: 'aurora',
+        bannerPattern: 'academic',
+        soundEnabled: true,
+        liteMode: false,
+        defaultDriveView: 'grid',
+        pinEnabled: false,
+        pinCode: '',
+        pinHint: '',
+        images: {
+          guruPhoto: '',
+          schoolLogo: '',
+          bannerBg: ''
+        },
+        profile: {
+          nama: 'MOHD HAKIMMULLAH BIN ABDUL KADIR',
+          panggilan: 'Cg. Hakim',
+          subjek: 'PENDIDIKAN MORAL, PENDIDIKAN SENI VISUAL',
+          sekolah: 'SEKOLAH KEBANGSAAN KAMPUNG RAJA',
+          kod: 'CBA1008',
+          lokasi: 'Cameron Highlands, Pahang',
+          moto: 'Ilmu Usaha Cemerlang'
+        },
+        links: {
+          profil: 'https://drive.google.com/drive/folders/1mgJsKVcrE7nDzbGghAPvOkfkqiGaQr5U?usp=sharing',
+          dskp: 'https://drive.google.com/drive/folders/1FXBMmcFOQ89ZHm914wk7GkPhXBzUFpRR?usp=drive_link',
+          rpt: 'https://drive.google.com/drive/folders/11d32pm6Ud7dxlf38PFcpEprnFcv12LTw?usp=drive_link',
+          rph: 'https://drive.google.com/drive/folders/18HeJdH2H792i18uGqCjlaUhmkir1-6t9?usp=drive_link',
+          jadual: 'https://drive.google.com/drive/folders/10Cj5uizpSum_gi0jht1Gy8Fm2NYXuW9t?usp=drive_link',
+          kelas: 'https://drive.google.com/drive/folders/1wq-uNmAtkT10Hr3yB2HfId1P5EV0LS0b?usp=drive_link',
+          hasil: 'https://drive.google.com/drive/folders/1zpuTLqkmokMfI6EDZKx5XFFvmpqJQ546?usp=drive_link',
+          pentaksiran: 'https://script.google.com/macros/s/AKfycbyC02cLR-tTw7EGmdMdLuwP-ZBd4JfjwW9rA-DR3my_fa9RWVuC3REZuqY_EGJu6STj/exec',
+          analisis: 'https://drive.google.com/drive/folders/1wWSr1rtaSxJNHT2RGzckqDL-CI3LkLyv?usp=drive_link'
+        }
+      };
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return deepClone(DEFAULT_STATE);
+          const parsed = JSON.parse(raw);
+          return {
+            ...deepClone(DEFAULT_STATE),
+            ...parsed,
+            images: { ...DEFAULT_STATE.images, ...(parsed.images || {}) },
+            profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+            links: { ...DEFAULT_STATE.links, ...(parsed.links || {}) }
+          };
+        } catch (e) {
+          return deepClone(DEFAULT_STATE);
+        }
+      }
+
+      let state = loadState();
+      let currentTab = 'utama';
+      let viewModes = {}; // per-tab override ('grid' | 'list')
+      let loadedFrames = {};
+      let pinBuffer = '';
+      let toneSynth = null;
+      let cmdIndexList = [];
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
+        } catch (e) {
+          showToast('Storan pelayar penuh. Sila kurangkan saiz gambar yang dimuat naik.', 'error');
+          return false;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeUrl(url) {
+        const trimmed = String(url || '').trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return '#';
+      }
+
+      /* -------------------- ENJIN BUNYI (Tone.js) -------------------- */
+      function initAudio() {
+        if (typeof Tone === 'undefined') return null;
+        try {
+          if (Tone.context && Tone.context.state === 'suspended') {
+            Tone.start().catch(function () {});
+          }
+          if (!toneSynth) {
+            toneSynth = new Tone.Synth({
+              oscillator: { type: 'sine' },
+              envelope: { attack: 0.008, decay: 0.09, sustain: 0.02, release: 0.12 }
+            }).toDestination();
+            toneSynth.volume.value = -16;
+          }
+          return toneSynth;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playSound(kind) {
+        if (!state.soundEnabled) return;
+        const synth = initAudio();
+        if (!synth) return;
+        try {
+          const now = Tone.now();
+          if (kind === 'tab') {
+            synth.triggerAttackRelease('C5', '0.06', now);
+          } else if (kind === 'ok') {
+            synth.triggerAttackRelease('E5', '0.06', now);
+            synth.triggerAttackRelease('G5', '0.08', now + 0.07);
+          } else if (kind === 'err') {
+            synth.triggerAttackRelease('A3', '0.11', now);
+          } else if (kind === 'key') {
+            synth.triggerAttackRelease('G4', '0.035', now);
+          } else {
+            synth.triggerAttackRelease('D5', '0.05', now);
+          }
+        } catch (e) { /* diam jika konteks disekat */ }
+      }
+
+      function updateSoundUI() {
+        const label = document.getElementById('sidebar-sound-label');
+        const eq = document.getElementById('sidebar-eq');
+        const mbIcon = document.getElementById('mobile-sound-icon');
+        const chk = document.getElementById('toggle-sound-check');
+        if (label) label.textContent = state.soundEnabled ? 'Bunyi: ON' : 'Bunyi: OFF';
+        if (eq) eq.classList.toggle('eq-paused', !state.soundEnabled);
+        if (mbIcon) mbIcon.className = state.soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+        if (chk) chk.checked = !!state.soundEnabled;
+      }
+
+      window.toggleSound = function () {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        updateSoundUI();
+        if (state.soundEnabled) playSound('ok');
+        showToast(state.soundEnabled ? 'Kesan bunyi diaktifkan.' : 'Kesan bunyi dimatikan.', 'info');
+      };
+
+      window.setSoundEnabled = function (enabled) {
+        state.soundEnabled = !!enabled;
+        saveState();
+        updateSoundUI();
+        if (state.soundEnabled) playSound('ok');
+      };
+
+      /* -------------------- TOAST NOTIFICATION -------------------- */
+      function showToast(message, type) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const kind = type || 'info';
+        const styles = {
+          success: { icon: 'fa-circle-check text-emerald-400', bar: 'bg-emerald-400' },
+          error: { icon: 'fa-circle-xmark text-rose-400', bar: 'bg-rose-400' },
+          info: { icon: 'fa-circle-info text-sky-400', bar: 'bg-sky-400' },
+          warn: { icon: 'fa-triangle-exclamation text-amber-400', bar: 'bg-amber-400' }
+        }[kind] || { icon: 'fa-circle-info text-sky-400', bar: 'bg-sky-400' };
+
+        const el = document.createElement('div');
+        el.className = 'toast-enter pointer-events-auto relative overflow-hidden rounded-2xl px-3.5 py-2.5 shadow-2xl border border-slate-500/25 flex items-center gap-2.5 text-xs font-semibold app-card';
+        el.innerHTML =
+          '<i class="fa-solid ' + styles.icon + ' text-sm shrink-0"></i>' +
+          '<span class="flex-1 leading-snug">' + escapeHtml(message) + '</span>' +
+          '<div class="toast-progress ' + styles.bar + '"></div>';
+        container.appendChild(el);
+
+        setTimeout(function () {
+          el.classList.remove('toast-enter');
+          el.classList.add('toast-exit');
+          setTimeout(function () { el.remove(); }, 250);
+        }, 3200);
+      }
+
+      /* -------------------- PENUKAR PAUTAN GOOGLE DRIVE -------------------- */
+      function buildEmbedUrl(rawUrl, viewMode, kind) {
+        const url = String(rawUrl || '').trim();
+        if (!/^https?:\/\//i.test(url)) return '';
+
+        if (kind === 'webapp' || /script\.google\.com/i.test(url)) {
+          return url;
+        }
+
+        // Folder Google Drive
+        const folderMatch = url.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+        if (folderMatch) {
+          const mode = viewMode === 'list' ? 'list' : 'grid';
+          return 'https://drive.google.com/embeddedfolderview?id=' + encodeURIComponent(folderMatch[1]) + '#' + mode;
+        }
+
+        // Fail Google Drive (/file/d/ID/)
+        const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (fileMatch) {
+          return 'https://drive.google.com/file/d/' + encodeURIComponent(fileMatch[1]) + '/preview';
+        }
+
+        // Google Docs / Sheets / Slides
+        const docsMatch = url.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([a-zA-Z0-9_-]+)/);
+        if (docsMatch) {
+          return 'https://docs.google.com/' + docsMatch[1] + '/d/' + encodeURIComponent(docsMatch[2]) + '/preview';
+        }
+
+        // URL dengan ?id=...
+        if (/drive\.google\.com/i.test(url)) {
+          const idMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+          if (idMatch) {
+            const mode = viewMode === 'list' ? 'list' : 'grid';
+            return 'https://drive.google.com/embeddedfolderview?id=' + encodeURIComponent(idMatch[1]) + '#' + mode;
+          }
+        }
+
+        return url;
+      }
+
+      /* -------------------- TEMA, CORAK & MOD RINGAN -------------------- */
+      function applyTheme(themeId) {
+        const valid = THEME_LIST.some(function (t) { return t.id === themeId; }) ? themeId : 'aurora';
+        state.theme = valid;
+        document.documentElement.setAttribute('data-theme', valid);
+        const badge = document.getElementById('active-theme-badge');
+        const info = THEME_LIST.find(function (t) { return t.id === valid; });
+        if (badge && info) badge.textContent = info.name.toUpperCase();
+        renderThemeGrid();
+      }
+
+      function renderThemeGrid() {
+        const grid = document.getElementById('theme-grid');
+        if (!grid) return;
+        grid.innerHTML = THEME_LIST.map(function (t) {
+          const active = state.theme === t.id;
+          return (
+            '<button type="button" onclick="selectTheme(\'' + t.id + '\')" class="rounded-2xl p-2.5 text-left transition border ' +
+            (active ? 'border-sky-400 ring-2 ring-sky-400/35 app-card-2' : 'border-slate-500/20 app-card-2 hover:border-sky-400/60') + '">' +
+            '<div class="h-10 rounded-xl mb-2 border border-white/15 relative overflow-hidden" style="background:' + t.swatch + ';">' +
+            (active ? '<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-white text-slate-900 flex items-center justify-center text-[10px] shadow"><i class="fa-solid fa-check"></i></span>' : '') +
+            '</div>' +
+            '<div class="text-[11.5px] font-extrabold truncate">' + escapeHtml(t.name) + '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      window.selectTheme = function (themeId) {
+        applyTheme(themeId);
+        saveState();
+        playSound('ok');
+        const info = THEME_LIST.find(function (t) { return t.id === themeId; });
+        showToast('Tema ditukar kepada ' + (info ? info.name : themeId) + '.', 'success');
+      };
+
+      function applyBannerPattern() {
+        const patEl = document.getElementById('dash-banner-pattern');
+        const decoEl = document.getElementById('dash-banner-icon-deco');
+        if (!patEl) return;
+        PATTERN_LIST.forEach(function (p) { patEl.classList.remove('banner-pat-' + p.id); });
+        patEl.classList.add('banner-pat-' + (state.bannerPattern || 'academic'));
+        if (decoEl) {
+          decoEl.classList.toggle('hidden', state.bannerPattern === 'none');
+        }
+        renderPatternGrid();
+      }
+
+      function renderPatternGrid() {
+        const grid = document.getElementById('pattern-grid');
+        if (!grid) return;
+        grid.innerHTML = PATTERN_LIST.map(function (p) {
+          const active = state.bannerPattern === p.id;
+          return (
+            '<button type="button" onclick="selectBannerPattern(\'' + p.id + '\')" class="px-2.5 py-2.5 rounded-xl text-[11px] font-extrabold transition border ' +
+            (active ? 'btn-accent border-transparent' : 'app-card-2 border-slate-500/20 hover:border-sky-400') + '">' +
+            escapeHtml(p.name) +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      window.selectBannerPattern = function (patId) {
+        state.bannerPattern = patId;
+        saveState();
+        applyBannerPattern();
+        playSound('key');
+      };
+
+      function applyLiteMode() {
+        document.body.classList.toggle('mod-ringan', !!state.liteMode);
+        const chk = document.getElementById('toggle-lite-check');
+        if (chk) chk.checked = !!state.liteMode;
+      }
+
+      window.setLiteMode = function (enabled) {
+        state.liteMode = !!enabled;
+        saveState();
+        applyLiteMode();
+        showToast(state.liteMode ? 'Mod ringan diaktifkan.' : 'Animasi penuh diaktifkan.', 'info');
+      };
+
+      function applyDefaultViewButtons() {
+        const g = document.getElementById('default-view-grid');
+        const l = document.getElementById('default-view-list');
+        if (!g || !l) return;
+        const isGrid = state.defaultDriveView !== 'list';
+        g.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold border ' + (isGrid ? 'btn-accent border-transparent' : 'app-card border-slate-500/20');
+        l.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold border ' + (!isGrid ? 'btn-accent border-transparent' : 'app-card border-slate-500/20');
+      }
+
+      window.setDefaultDriveView = function (mode) {
+        state.defaultDriveView = mode === 'list' ? 'list' : 'grid';
+        saveState();
+        applyDefaultViewButtons();
+        viewModes = {};
+        if (currentTab !== 'utama' && currentTab !== 'tetapan') {
+          renderModulePanel(currentTab, true);
+        }
+        playSound('key');
+        showToast('Mod paparan lalai Drive: ' + (state.defaultDriveView === 'list' ? 'Senarai' : 'Grid'), 'info');
+      };
+
+      /* -------------------- RENDER PROFIL, IMEJ & PAUTAN -------------------- */
+      function setImgSource(id, src, fallbackId) {
+        const img = document.getElementById(id);
+        const fb = fallbackId ? document.getElementById(fallbackId) : null;
+        if (!img) return;
+        img.classList.remove('hidden');
+        if (fb) fb.classList.add('hidden');
+        img.src = src;
+      }
+
+      function applyImagesAndIdentity() {
+        const p = state.profile;
+        const guruSrc = state.images.guruPhoto || DEFAULT_GURU_PHOTO;
+        const logoSrc = state.images.schoolLogo || DEFAULT_SCHOOL_LOGO;
+
+        // Gambar guru
+        setImgSource('hero-guru-photo', guruSrc, 'hero-guru-fallback');
+        setImgSource('profil-guru-photo', guruSrc, 'profil-guru-fallback');
+        const setGuru = document.getElementById('set-preview-guru');
+        if (setGuru) setGuru.src = guruSrc;
+
+        // Logo sekolah
+        setImgSource('sidebar-logo-img', logoSrc, 'sidebar-logo-fallback');
+        setImgSource('mobile-school-logo', logoSrc, 'mobile-logo-fallback');
+        setImgSource('dash-hero-logo', logoSrc, null);
+        setImgSource('pin-lock-logo-img', logoSrc, 'pin-lock-icon');
+        const setLogo = document.getElementById('set-preview-logo');
+        if (setLogo) setLogo.src = logoSrc;
+
+        // Latar banner
+        const bgEl = document.getElementById('dash-banner-bg-img');
+        const ovEl = document.getElementById('dash-banner-overlay');
+        if (bgEl && ovEl) {
+          if (state.images.bannerBg) {
+            bgEl.style.backgroundImage = 'url("' + state.images.bannerBg.replace(/"/g, '\\"') + '")';
+            bgEl.classList.remove('hidden');
+            ovEl.classList.remove('hidden');
+          } else {
+            bgEl.style.backgroundImage = '';
+            bgEl.classList.add('hidden');
+            ovEl.classList.add('hidden');
+          }
+        }
+
+        // Teks identiti
+        const setText = function (id, txt) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = txt;
+        };
+        setText('sidebar-panggilan', p.panggilan);
+        setText('sidebar-school-sub', p.sekolah.replace(/^SEKOLAH KEBANGSAAN /i, 'SK ') + ' · ' + p.kod);
+        setText('home-school-text', p.sekolah);
+        setText('home-kod-text', p.kod);
+        setText('hero-guru-nama', p.nama);
+        setText('hero-guru-panggilan', p.panggilan);
+        setText('hero-guru-subjek', p.subjek);
+        setText('profil-guru-nama', p.nama);
+        setText('profil-guru-panggilan', p.panggilan);
+        setText('profil-guru-subjek', p.subjek);
+        setText('profil-school-nama', p.sekolah);
+        setText('profil-school-kod', p.kod);
+        setText('profil-school-lokasi', p.lokasi);
+        setText('profil-school-moto', p.moto);
+        setText('pin-lock-school', p.sekolah.replace(/^SEKOLAH KEBANGSAAN /i, 'SK ') + ' (' + p.kod + ')');
+
+        // Pautan kad Laman Utama
+        const setHref = function (id, url) {
+          const el = document.getElementById(id);
+          if (el) el.href = safeUrl(url);
+        };
+        setHref('home-profil-ext', state.links.profil);
+        setHref('profil-drive-link', state.links.profil);
+        setHref('home-link-dskp', state.links.dskp);
+        setHref('home-link-rpt', state.links.rpt);
+        setHref('home-link-rph', state.links.rph);
+        setHref('home-link-jadual', state.links.jadual);
+        setHref('home-link-kelas', state.links.kelas);
+        setHref('home-link-hasil', state.links.hasil);
+        setHref('home-link-pentaksiran', state.links.pentaksiran);
+        setHref('home-link-analisis', state.links.analisis);
+
+        // Isi borang tetapan
+        const setVal = function (id, val) {
+          const el = document.getElementById(id);
+          if (el) el.value = val || '';
+        };
+        setVal('inp-guru-nama', p.nama);
+        setVal('inp-guru-panggilan', p.panggilan);
+        setVal('inp-guru-subjek', p.subjek);
+        setVal('inp-school-nama', p.sekolah);
+        setVal('inp-school-kod', p.kod);
+        setVal('inp-school-lokasi', p.lokasi);
+        setVal('inp-school-moto', p.moto);
+      }
+
+      /* -------------------- PANEL PRAVIE DRIVE & WEB APP -------------------- */
+      function renderModulePanel(tabId, forceReload) {
+        const meta = MODULE_META.find(function (m) { return m.id === tabId; });
+        if (!meta) return;
+        const container = document.getElementById('panel-' + tabId);
+        if (!container) return;
+
+        const rawUrl = state.links[tabId] || '';
+        const mode = viewModes[tabId] || state.defaultDriveView || 'grid';
+        const embedUrl = buildEmbedUrl(rawUrl, mode, meta.kind);
+        const safeRaw = safeUrl(rawUrl);
+        const isDriveFolder = meta.kind === 'drive' && /\/folders\/|[?&]id=/i.test(rawUrl);
+
+        container.innerHTML =
+          '<div class="app-card rounded-3xl p-4 sm:p-5 space-y-4">' +
+            '<div class="flex flex-col md:flex-row md:items-center justify-between gap-3">' +
+              '<div class="flex items-start gap-3 min-w-0">' +
+                '<div class="w-11 h-11 rounded-2xl border flex items-center justify-center text-lg shrink-0 ' + meta.color + '">' +
+                  '<i class="fa-solid ' + meta.icon + '"></i>' +
+                '</div>' +
+                '<div class="min-w-0">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<h2 class="text-base sm:text-lg font-extrabold font-display leading-snug">' + escapeHtml(meta.title) + '</h2>' +
+                    '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold app-card-2 text-muted">' + escapeHtml(meta.badge) + '</span>' +
+                  '</div>' +
+                  '<p class="text-[11.5px] sm:text-xs text-muted mt-0.5">' + escapeHtml(meta.desc) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
+                (isDriveFolder
+                  ? '<div class="inline-flex rounded-xl p-0.5 app-card-2 border border-slate-500/20">' +
+                      '<button type="button" onclick="setTabDriveView(\'' + tabId + '\',\'grid\')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition ' + (mode === 'grid' ? 'btn-accent' : 'text-muted hover:text-white') + '" title="Paparan Grid"><i class="fa-solid fa-grip"></i></button>' +
+                      '<button type="button" onclick="setTabDriveView(\'' + tabId + '\',\'list\')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition ' + (mode === 'list' ? 'btn-accent' : 'text-muted hover:text-white') + '" title="Paparan Senarai"><i class="fa-solid fa-list"></i></button>' +
+                    '</div>'
+                  : '') +
+                '<button type="button" onclick="reloadModuleFrame(\'' + tabId + '\')" class="px-3 py-2 rounded-xl app-card-2 hover:border-sky-400 text-[11.5px] font-bold inline-flex items-center gap-1.5" title="Muat Semula">' +
+                  '<i class="fa-solid fa-rotate-right"></i><span class="hidden sm:inline">Segar</span>' +
+                '</button>' +
+                '<button type="button" onclick="copyModuleLink(\'' + tabId + '\')" class="px-3 py-2 rounded-xl app-card-2 hover:border-sky-400 text-[11.5px] font-bold inline-flex items-center gap-1.5" title="Salin Pautan">' +
+                  '<i class="fa-regular fa-copy"></i><span class="hidden sm:inline">Salin</span>' +
+                '</button>' +
+                '<button type="button" onclick="openFullscreenPreview(\'' + tabId + '\')" class="px-3 py-2 rounded-xl app-card-2 hover:border-sky-400 text-[11.5px] font-bold inline-flex items-center gap-1.5" title="Skrin Penuh">' +
+                  '<i class="fa-solid fa-expand"></i><span class="hidden sm:inline">Penuh</span>' +
+                '</button>' +
+                '<a href="' + escapeHtml(safeRaw) + '" target="_blank" rel="noopener" class="btn-accent px-3.5 py-2 rounded-xl text-[11.5px] font-extrabold inline-flex items-center gap-1.5">' +
+                  '<i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Tab Baharu' +
+                '</a>' +
+              '</div>' +
+            '</div>' +
+
+            (meta.kind === 'webapp'
+              ? '<div class="px-3.5 py-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-[11px] sm:text-xs flex items-start gap-2.5">' +
+                  '<i class="fa-solid fa-circle-info text-emerald-400 mt-0.5 shrink-0"></i>' +
+                  '<span>Sekiranya aplikasi Pentaksiran meminta log masuk atau kelihatan kosong dalam bingkai pelayar telefon, tekan <b>Buka Tab Baharu</b> untuk pengalaman penuh Google Apps Script.</span>' +
+                '</div>'
+              : '<div class="px-3.5 py-2 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-[11px] flex items-center justify-between gap-2 flex-wrap">' +
+                  '<span><i class="fa-brands fa-google-drive text-amber-400 mr-1.5"></i>Pratonton folder Google Drive secara langsung (' + (mode === 'list' ? 'Mod Senarai' : 'Mod Grid') + ').</span>' +
+                  '<button type="button" onclick="switchTab(\'tetapan\')" class="text-sky-400 font-bold hover:underline">Tukar pautan?</button>' +
+                '</div>') +
+
+            '<div class="drive-preview-shell">' +
+              '<div id="loader-' + tabId + '" class="absolute inset-0 z-10 bg-slate-900/90 text-white flex flex-col items-center justify-center gap-2.5 transition-opacity duration-300">' +
+                '<div class="w-9 h-9 rounded-full border-4 border-sky-400/25 border-t-sky-400 animate-spin"></div>' +
+                '<div class="text-xs font-bold">Memuatkan pratonton ' + escapeHtml(meta.title) + '...</div>' +
+              '</div>' +
+              '<iframe id="iframe-' + tabId + '" class="drive-preview-iframe" src="' + escapeHtml(embedUrl || 'about:blank') + '" allow="clipboard-write; fullscreen" allowfullscreen loading="lazy" onload="hideFrameLoader(\'' + tabId + '\')"></iframe>' +
+            '</div>' +
+          '</div>';
+
+        loadedFrames[tabId] = true;
+        if (forceReload) {
+          const ifr = document.getElementById('iframe-' + tabId);
+          if (ifr && embedUrl) ifr.src = embedUrl;
+        }
+        // Fallback sembunyikan loader selepas 6 saat sekiranya iframe tidak mencetuskan onload
+        setTimeout(function () { window.hideFrameLoader(tabId); }, 6000);
+      }
+
+      window.hideFrameLoader = function (tabId) {
+        const loader = document.getElementById('loader-' + tabId);
+        if (!loader) return;
+        loader.style.opacity = '0';
+        loader.style.pointerEvents = 'none';
+        setTimeout(function () {
+          if (loader.parentNode) loader.classList.add('hidden');
+        }, 320);
+      };
+
+      window.setTabDriveView = function (tabId, mode) {
+        viewModes[tabId] = mode === 'list' ? 'list' : 'grid';
+        renderModulePanel(tabId, true);
+        playSound('key');
+      };
+
+      window.reloadModuleFrame = function (tabId) {
+        renderModulePanel(tabId, true);
+        playSound('tab');
+        showToast('Memuat semula pratonton...', 'info');
+      };
+
+      window.copyModuleLink = function (tabId) {
+        const url = state.links[tabId] || '';
+        if (!url) {
+          showToast('Tiada pautan ditetapkan.', 'warn');
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            playSound('ok');
+            showToast('Pautan berjaya disalin.', 'success');
+          }).catch(function () {
+            fallbackCopy(url);
+          });
+        } else {
+          fallbackCopy(url);
+        }
+      };
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Pautan berjaya disalin.', 'success');
+        } catch (e) {
+          showToast('Tidak dapat menyalin secara automatik.', 'warn');
+        }
+        ta.remove();
+      }
+
+      /* -------------------- PRATONTON SKRIN PENUH -------------------- */
+      window.openFullscreenPreview = function (tabId) {
+        const meta = MODULE_META.find(function (m) { return m.id === tabId; });
+        if (!meta) return;
+        const rawUrl = state.links[tabId] || '';
+        const mode = viewModes[tabId] || state.defaultDriveView || 'grid';
+        const embedUrl = buildEmbedUrl(rawUrl, mode, meta.kind);
+        document.getElementById('fs-preview-title').textContent = meta.title;
+        document.getElementById('fs-preview-ext-link').href = safeUrl(rawUrl);
+        document.getElementById('fs-preview-iframe').src = embedUrl || 'about:blank';
+        document.getElementById('fullscreen-preview-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        playSound('tab');
+      };
+
+      window.closeFullscreenPreview = function () {
+        const modal = document.getElementById('fullscreen-preview-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        document.getElementById('fs-preview-iframe').src = 'about:blank';
+        document.body.style.overflow = '';
+      };
+
+      /* -------------------- NAVIGASI TAB & SIDEBAR -------------------- */
+      window.switchTab = function (tabId) {
+        const target = document.getElementById('tab-' + tabId);
+        if (!target) return;
+        currentTab = tabId;
+
+        document.querySelectorAll('.tab-section').forEach(function (sec) {
+          sec.classList.toggle('active', sec.id === 'tab-' + tabId);
+        });
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+        });
+        document.querySelectorAll('.pill-tab').forEach(function (btn) {
+          const active = btn.getAttribute('data-pill') === tabId;
+          btn.classList.toggle('active', active);
+          if (active && btn.scrollIntoView) {
+            btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        });
+        document.querySelectorAll('.mb-nav-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-mb') === tabId);
+        });
+
+        // Lazy render iframe Drive / Apps Script apabila tab dibuka
+        const isModuleTab = MODULE_META.some(function (m) { return m.id === tabId; });
+        if (isModuleTab && !loadedFrames[tabId]) {
+          renderModulePanel(tabId, false);
+        }
+
+        if (tabId === 'tetapan') {
+          renderLinksEditor();
+          updatePinStatusUI();
+        }
+
+        window.toggleMobileSidebar(false);
+        window.scrollTo({ top: 0, behavior: state.liteMode ? 'auto' : 'smooth' });
+        playSound('tab');
+      };
+
+      window.toggleMobileSidebar = function (show) {
+        const sidebar = document.getElementById('app-sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        if (!sidebar || !backdrop) return;
+        if (show) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.classList.remove('hidden');
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        }
+      };
+
+      /* -------------------- BORANG PAUTAN & PROFIL -------------------- */
+      function renderLinksEditor() {
+        const list = document.getElementById('links-editor-list');
+        if (!list) return;
+        list.innerHTML = MODULE_META.map(function (m) {
+          return (
+            '<div class="app-card-2 rounded-2xl p-3 space-y-1.5">' +
+              '<label class="text-[11px] font-extrabold flex items-center gap-2">' +
+                '<i class="fa-solid ' + m.icon + ' text-sky-400"></i> ' + escapeHtml(m.title) +
+                '<span class="text-[9.5px] px-1.5 py-0.5 rounded bg-slate-500/20 text-muted font-bold">' + escapeHtml(m.badge) + '</span>' +
+              '</label>' +
+              '<input type="url" id="inp-link-' + m.id + '" value="' + escapeHtml(state.links[m.id] || '') + '" placeholder="https://..." class="app-input w-full px-3 py-2 rounded-xl text-[11.5px] font-mono" />' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      window.saveProfileForm = function () {
+        const getVal = function (id) {
+          const el = document.getElementById(id);
+          return el ? el.value.trim() : '';
+        };
+        state.profile.nama = getVal('inp-guru-nama') || DEFAULT_STATE.profile.nama;
+        state.profile.panggilan = getVal('inp-guru-panggilan') || DEFAULT_STATE.profile.panggilan;
+        state.profile.subjek = getVal('inp-guru-subjek') || DEFAULT_STATE.profile.subjek;
+        state.profile.sekolah = getVal('inp-school-nama') || DEFAULT_STATE.profile.sekolah;
+        state.profile.kod = getVal('inp-school-kod') || DEFAULT_STATE.profile.kod;
+        state.profile.lokasi = getVal('inp-school-lokasi') || DEFAULT_STATE.profile.lokasi;
+        state.profile.moto = getVal('inp-school-moto') || DEFAULT_STATE.profile.moto;
+        saveState();
+        applyImagesAndIdentity();
+        playSound('ok');
+        showToast('Maklumat guru & sekolah berjaya disimpan.', 'success');
+      };
+
+      window.saveLinksForm = function () {
+        let updated = 0;
+        MODULE_META.forEach(function (m) {
+          const el = document.getElementById('inp-link-' + m.id);
+          if (!el) return;
+          const val = el.value.trim();
+          if (val && /^https?:\/\//i.test(val)) {
+            state.links[m.id] = val;
+            loadedFrames[m.id] = false;
+            updated++;
+          }
+        });
+        saveState();
+        applyImagesAndIdentity();
+        playSound('ok');
+        showToast(updated + ' pautan dikemas kini.', 'success');
+      };
+
+      /* -------------------- MUAT NAIK & MAMPAT IMEJ -------------------- */
+      window.handleImageUpload = function (event, key, maxDim) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            const limit = maxDim || 600;
+            if (w > h && w > limit) {
+              h = Math.round((h * limit) / w);
+              w = limit;
+            } else if (h >= w && h > limit) {
+              w = Math.round((w * limit) / h);
+              h = limit;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+            state.images[key] = dataUrl;
+            if (saveState()) {
+              applyImagesAndIdentity();
+              playSound('ok');
+              showToast('Gambar berjaya dikemas kini.', 'success');
+            }
+          };
+          img.onerror = function () {
+            showToast('Fail gambar tidak sah.', 'error');
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        event.target.value = '';
+      };
+
+      window.clearCustomImage = function (key) {
+        state.images[key] = '';
+        saveState();
+        applyImagesAndIdentity();
+        playSound('key');
+        showToast('Gambar dikembalikan kepada asal.', 'info');
+      };
+
+      /* -------------------- EKSPORT / IMPORT JSON & RESET -------------------- */
+      window.exportSettingsJSON = function () {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'portal-pdp-cg-hakim-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        playSound('ok');
+        showToast('Fail sandaran JSON berjaya dimuat turun.', 'success');
+      };
+
+      window.importSettingsJSON = function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            state = {
+              ...deepClone(DEFAULT_STATE),
+              ...parsed,
+              images: { ...DEFAULT_STATE.images, ...(parsed.images || {}) },
+              profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+              links: { ...DEFAULT_STATE.links, ...(parsed.links || {}) }
+            };
+            saveState();
+            loadedFrames = {};
+            applyAllSettings();
+            renderLinksEditor();
+            playSound('ok');
+            showToast('Sandaran JSON berjaya diimport.', 'success');
+          } catch (err) {
+            playSound('err');
+            showToast('Fail JSON tidak sah.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      };
+
+      window.confirmResetAll = function () {
+        openModal(
+          'Set Semula Portal',
+          '<p class="text-xs text-muted leading-relaxed mb-4">Adakah anda pasti mahu memadam semua penyesuaian, pautan ubah suai, PIN dan gambar yang dimuat naik?</p>' +
+          '<div class="flex justify-end gap-2">' +
+            '<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl app-card-2 text-xs font-bold">Batal</button>' +
+            '<button type="button" onclick="executeResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Ya, Set Semula</button>' +
+          '</div>'
+        );
+      };
+
+      window.executeResetAll = function () {
+        localStorage.removeItem(STORAGE_KEY);
+        state = deepClone(DEFAULT_STATE);
+        loadedFrames = {};
+        viewModes = {};
+        applyAllSettings();
+        renderLinksEditor();
+        closeModal();
+        switchTab('utama');
+        playSound('ok');
+        showToast('Portal telah diset semula kepada tetapan asal.', 'success');
+      };
+
+      /* -------------------- MODAL UMUM -------------------- */
+      function openModal(title, htmlBody) {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = htmlBody;
+        document.getElementById('app-modal').classList.remove('hidden');
+      }
+
+      window.closeModal = function () {
+        document.getElementById('app-modal').classList.add('hidden');
+      };
+
+      /* -------------------- CARIAN PANTAS (CTRL+K) -------------------- */
+      function buildCmdList() {
+        const items = [
+          { title: 'Laman Utama', sub: 'Paparan 8 elemen rasmi PdP', icon: 'fa-house', action: function () { switchTab('utama'); } },
+          { title: 'Tetapan & Tema', sub: '10 tema warna, corak banner, PIN & pautan', icon: 'fa-sliders', action: function () { switchTab('tetapan'); } }
+        ];
+        MODULE_META.forEach(function (m) {
+          items.push({
+            title: m.title,
+            sub: m.desc,
+            icon: m.icon,
+            action: function () { switchTab(m.id); }
+          });
+        });
+        THEME_LIST.forEach(function (t) {
+          items.push({
+            title: 'Tema: ' + t.name,
+            sub: 'Tukar rupa warna portal serta-merta',
+            icon: 'fa-palette',
+            action: function () { window.selectTheme(t.id); }
+          });
+        });
+        cmdIndexList = items;
+      }
+
+      window.openCmdPalette = function () {
+        buildCmdList();
+        const modal = document.getElementById('cmd-palette-modal');
+        const input = document.getElementById('cmd-palette-input');
+        modal.classList.remove('hidden');
+        input.value = '';
+        renderCmdPaletteResults();
+        setTimeout(function () { input.focus(); }, 60);
+      };
+
+      window.closeCmdPalette = function () {
+        document.getElementById('cmd-palette-modal').classList.add('hidden');
+      };
+
+      window.renderCmdPaletteResults = function () {
+        const q = (document.getElementById('cmd-palette-input').value || '').toLowerCase().trim();
+        const container = document.getElementById('cmd-palette-results');
+        const filtered = cmdIndexList.filter(function (it) {
+          return !q || it.title.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q);
+        });
+        if (!filtered.length) {
+          container.innerHTML = '<div class="p-6 text-center text-xs text-muted">Tiada padanan ditemui.</div>';
+          return;
+        }
+        container.innerHTML = filtered.map(function (it, idx) {
+          return (
+            '<button type="button" onclick="runCmdIndex(' + idx + ')" class="w-full px-3 py-2.5 rounded-2xl hover:bg-slate-500/15 flex items-center gap-3 text-left transition">' +
+              '<span class="w-8 h-8 rounded-xl app-card-2 text-sky-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid ' + it.icon + '"></i></span>' +
+              '<span class="min-w-0 flex-1">' +
+                '<div class="text-xs font-extrabold truncate">' + escapeHtml(it.title) + '</div>' +
+                '<div class="text-[11px] text-muted truncate">' + escapeHtml(it.sub) + '</div>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+        window._lastFilteredCmd = filtered;
+      };
+
+      window.runCmdIndex = function (idx) {
+        const list = window._lastFilteredCmd || [];
+        if (list[idx]) {
+          closeCmdPalette();
+          list[idx].action();
+        }
+      };
+
+      /* -------------------- SISTEM KUNCI PIN -------------------- */
+      function updatePinStatusUI() {
+        const badge = document.getElementById('pin-status-badge');
+        const sbLock = document.getElementById('sidebar-lock-btn');
+        const mbLock = document.getElementById('mobile-lock-btn');
+        const active = !!(state.pinEnabled && state.pinCode);
+        if (badge) {
+          badge.textContent = active ? 'AKTIF (' + state.pinCode.length + ' DIGIT)' : 'TIDAK AKTIF';
+          badge.className = active
+            ? 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+            : 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/20 text-muted';
+        }
+        if (sbLock) sbLock.classList.toggle('hidden', !active);
+        if (mbLock) mbLock.classList.toggle('hidden', !active);
+      }
+
+      function renderPinDots() {
+        const wrap = document.getElementById('pin-dots');
+        if (!wrap) return;
+        const len = Math.max(4, (state.pinCode || '').length || 4);
+        let html = '';
+        for (let i = 0; i < len; i++) {
+          const filled = i < pinBuffer.length;
+          html += '<span class="w-3.5 h-3.5 rounded-full transition-all ' + (filled ? 'bg-sky-400 scale-110 shadow-[0_0_10px_#38bdf8]' : 'bg-slate-700 border border-slate-500/60') + '"></span>';
+        }
+        wrap.innerHTML = html;
+      }
+
+      window.activatePinLock = function () {
+        const pin = (document.getElementById('inp-pin-new').value || '').trim();
+        const hint = (document.getElementById('inp-pin-hint').value || '').trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+          playSound('err');
+          showToast('Sila masukkan 4 hingga 6 digit nombor sahaja.', 'error');
+          return;
+        }
+        state.pinEnabled = true;
+        state.pinCode = pin;
+        state.pinHint = hint;
+        saveState();
+        document.getElementById('inp-pin-new').value = '';
+        updatePinStatusUI();
+        playSound('ok');
+        showToast('Kunci PIN berjaya diaktifkan.', 'success');
+      };
+
+      window.disablePinLock = function () {
+        state.pinEnabled = false;
+        state.pinCode = '';
+        state.pinHint = '';
+        saveState();
+        updatePinStatusUI();
+        playSound('info');
+        showToast('Kunci PIN telah dinyahaktifkan.', 'info');
+      };
+
+      window.lockAppNow = function () {
+        if (!state.pinEnabled || !state.pinCode) {
+          showToast('Tetapkan PIN dahulu di tab Tetapan.', 'warn');
+          return;
+        }
+        pinBuffer = '';
+        document.getElementById('pin-lock-error').textContent = '';
+        const hintEl = document.getElementById('pin-lock-hint');
+        if (state.pinHint) {
+          hintEl.textContent = 'Petunjuk: ' + state.pinHint;
+          hintEl.classList.remove('hidden');
+        } else {
+          hintEl.classList.add('hidden');
+        }
+        document.getElementById('pin-recovery-panel').classList.add('hidden');
+        renderPinDots();
+        document.getElementById('pin-lock-screen').classList.remove('hidden');
+        playSound('key');
+      };
+
+      window.pinPress = function (digit) {
+        const maxLen = Math.max(4, (state.pinCode || '').length || 4);
+        if (pinBuffer.length >= maxLen) return;
+        pinBuffer += digit;
+        renderPinDots();
+        playSound('key');
+        if (pinBuffer.length === (state.pinCode || '').length) {
+          setTimeout(window.pinCheckSubmit, 120);
+        }
+      };
+
+      window.pinBackspace = function () {
+        pinBuffer = pinBuffer.slice(0, -1);
+        renderPinDots();
+      };
+
+      window.pinClear = function () {
+        pinBuffer = '';
+        document.getElementById('pin-lock-error').textContent = '';
+        renderPinDots();
+      };
+
+      window.pinCheckSubmit = function () {
+        if (pinBuffer === state.pinCode) {
+          document.getElementById('pin-lock-screen').classList.add('hidden');
+          pinBuffer = '';
+          playSound('ok');
+          showToast('Portal berjaya dibuka.', 'success');
+        } else {
+          const card = document.getElementById('pin-lock-card');
+          document.getElementById('pin-lock-error').textContent = 'PIN tidak tepat. Sila cuba lagi.';
+          card.classList.remove('pin-shake');
+          void card.offsetWidth;
+          card.classList.add('pin-shake');
+          pinBuffer = '';
+          renderPinDots();
+          playSound('err');
+        }
+      };
+
+      window.togglePinRecovery = function (show) {
+        document.getElementById('pin-recovery-panel').classList.toggle('hidden', !show);
+      };
+
+      window.verifyPinRecovery = function () {
+        const typed = (document.getElementById('pin-recovery-name').value || '').trim().toLowerCase();
+        const real = (state.profile.nama || '').trim().toLowerCase();
+        if (typed && typed === real) {
+          state.pinEnabled = false;
+          state.pinCode = '';
+          state.pinHint = '';
+          saveState();
+          updatePinStatusUI();
+          document.getElementById('pin-lock-screen').classList.add('hidden');
+          playSound('ok');
+          showToast('Pengesahan berjaya. Kunci PIN dimatikan.', 'success');
+        } else {
+          playSound('err');
+          showToast('Nama penuh guru tidak sepadan.', 'error');
+        }
+      };
+
+      /* -------------------- JAM LANGSUNG & UCAPAN -------------------- */
+      function updateClock() {
+        const now = new Date();
+        const pad = function (n) { return String(n).padStart(2, '0'); };
+        const clockEl = document.getElementById('dash-clock-text');
+        if (clockEl) {
+          clockEl.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+        }
+        const greetEl = document.getElementById('dash-time-greet');
+        if (greetEl) {
+          const h = now.getHours();
+          const wish = h < 12 ? 'Selamat Pagi' : (h < 14 ? 'Selamat Tengah Hari' : (h < 19 ? 'Selamat Petang' : 'Selamat Malam'));
+          greetEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span> ' + wish + ' · Portal Rasmi PdP';
+        }
+      }
+
+      /* -------------------- KESAN 3D SPOTLIGHT v60 -------------------- */
+      function bindTiltCards() {
+        document.querySelectorAll('[data-tilt-card]').forEach(function (card) {
+          card.addEventListener('mousemove', function (e) {
+            if (state.liteMode || window.matchMedia('(hover: none)').matches) return;
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--mx', x + '%');
+            card.style.setProperty('--my', y + '%');
+          });
+        });
+      }
+
+      /* -------------------- PINTASAN PAPAN KEKUNCI -------------------- */
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCmdPalette();
+        } else if (e.key === 'Escape') {
+          closeCmdPalette();
+          closeModal();
+          closeFullscreenPreview();
+          toggleMobileSidebar(false);
+        }
+      });
+
+      /* -------------------- INISIALISASI -------------------- */
+      function applyAllSettings() {
+        applyTheme(state.theme);
+        applyBannerPattern();
+        applyLiteMode();
+        applyDefaultViewButtons();
+        updateSoundUI();
+        applyImagesAndIdentity();
+        updatePinStatusUI();
+      }
+
+      applyAllSettings();
+      renderLinksEditor();
+      updateClock();
+      setInterval(updateClock, 1000);
+      bindTiltCards();
+
+      if (state.pinEnabled && state.pinCode) {
+        lockAppNow();
+      }
+    })();
+  </script>
+</body>
+</html>
