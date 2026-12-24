@@ -895,7 +895,6 @@
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
       <button type="button" onclick="switchTab('tetapan')" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Tetapan" title="Tetapan"><i class="fa-solid fa-sliders"></i></button>
-      <button type="button" onclick="switchTab('tetapan')" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Tetapan" title="Tetapan"><i class="fa-solid fa-sliders"></i></button>
       <button type="button" onclick="openCmdPalette()" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
       <button type="button" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Bunyi"><i id="mobile-sound-icon" class="fa-solid fa-volume-high"></i></button>
       <button type="button" id="mobile-admin-logout-btn" onclick="logoutAdmin()" class="hidden w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs" aria-label="Log Keluar Admin"><i class="fa-solid fa-right-from-bracket"></i></button>
@@ -1767,7 +1766,6 @@
       const ADMIN_EMAILS = ['hakimmullahqd95@gmail.com', 'hakimmullahqd95@yahoo.com'];
       const ADMIN_SESSION_KEY = 'pdp_cg_hakim_admin_email_v61';
       const CHANGE_LOG_KEY = 'pdp_cg_hakim_change_log_v61';
-      const CHANGE_LOG_KEY = 'pdp_cg_hakim_change_log_v61';
 
       const DEFAULT_GURU_PHOTO = 'IMG_9097.jpg';
       const DEFAULT_SCHOOL_LOGO = '305316937_393062206327300_7726483944971813560_n.jpg';
@@ -2084,13 +2082,8 @@
           soundEnabled: !!state.soundEnabled,
           liteMode: !!state.liteMode,
           defaultDriveView: state.defaultDriveView === 'list' ? 'list' : 'grid',
-          pinEnabled: state.pinEnabled !== false,
-          pinHash: state.pinHash || DEFAULT_STATE.pinHash,
-          pinLength: state.pinLength || 6,
-          pinHint: state.pinHint || '',
           auth: {
-            allowedEmails: getAllowedEmails(),
-            requirePin: state.pinEnabled !== false
+            allowedEmails: getAllowedEmails()
           },
           images: {
             guruPhoto: state.images.guruPhoto || '',
