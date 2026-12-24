@@ -728,20 +728,11 @@
       </div>
       <h2 class="text-lg font-extrabold font-display">Akses Tetapan Admin</h2>
       <p id="admin-login-school" class="text-xs text-slate-400 mt-0.5">SK Kampung Raja (CBA1008)</p>
-      <p class="text-[11.5px] text-slate-300 mt-3 leading-relaxed">Masukkan e-mel dan PIN admin yang dibenarkan untuk membuka bahagian Tetapan.</p>
+      <p class="text-[11.5px] text-slate-300 mt-3 leading-relaxed">Masukkan e-mel admin yang dibenarkan untuk membuka bahagian Tetapan.</p>
       <form onsubmit="submitAdminLogin(event)" class="mt-4 space-y-3 text-left">
         <div>
           <label for="admin-email-input" class="text-[11px] font-bold text-slate-300 block mb-1">E-mel Admin</label>
           <input type="email" id="admin-email-input" autocomplete="email" required placeholder="Masukkan e-mel admin..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs text-white outline-none focus:border-sky-400" />
-        </div>
-        <div>
-          <label for="admin-pin-input" class="text-[11px] font-bold text-slate-300 block mb-1">PIN Admin</label>
-          <div class="flex gap-1.5">
-            <input type="password" id="admin-pin-input" inputmode="numeric" autocomplete="current-password" required placeholder="Masukkan PIN admin..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-600 text-xs font-mono tracking-widest text-white outline-none focus:border-sky-400" />
-            <button type="button" id="btn-toggle-login-pin" onclick="togglePinVisibility('admin-pin-input', 'btn-toggle-login-pin')" class="px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-600 hover:border-sky-400 text-xs text-slate-300 shrink-0" title="Tunjuk/Sembunyi PIN">
-              <i class="fa-regular fa-eye"></i>
-            </button>
-          </div>
         </div>
         <div id="admin-login-error" class="text-xs font-semibold text-rose-400 min-h-[18px]"></div>
         <div class="flex gap-2">
@@ -1688,33 +1679,17 @@
                 </h3>
                 <span id="admin-status-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/20 text-muted">TERHAD</span>
               </div>
-              <p class="text-[11.5px] text-muted leading-relaxed">Bahagian Tetapan dilindungi menggunakan gabungan e-mel dan PIN admin. Kedua-duanya boleh diubah di bawah.</p>
+              <p class="text-[11.5px] text-muted leading-relaxed">Kunci PIN tidak lagi digunakan. Bahagian Tetapan hanya boleh dibuka menggunakan e-mel admin yang dibenarkan.</p>
               <div class="app-card-2 rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs">
                 <i class="fa-solid fa-envelope-circle-check text-emerald-400 shrink-0"></i>
                 <span id="admin-session-email" class="font-mono font-bold truncate">Belum log masuk</span>
               </div>
-              <div class="space-y-2.5 pt-1">
-                <div>
-                  <label for="inp-allowed-emails" class="text-[11px] font-bold text-muted block mb-1">E-mel Dibenarkan Login (satu baris / koma)</label>
-                  <textarea id="inp-allowed-emails" rows="3" class="app-input w-full px-3 py-2 rounded-xl text-xs font-mono" placeholder="nama@gmail.com"></textarea>
-                </div>
-                <div>
-                  <label for="inp-admin-pin" class="text-[11px] font-bold text-muted block mb-1">PIN Admin (minimum 4 angka/aksara)</label>
-                  <div class="flex gap-1.5">
-                    <input type="password" id="inp-admin-pin" inputmode="numeric" autocomplete="new-password" placeholder="Contoh: 123456" class="app-input flex-1 px-3 py-2 rounded-xl text-xs font-mono tracking-widest min-w-0" />
-                    <button type="button" id="btn-toggle-settings-pin" onclick="togglePinVisibility('inp-admin-pin', 'btn-toggle-settings-pin')" class="px-3 py-2 rounded-xl app-card hover:border-sky-400 text-xs shrink-0" title="Tunjuk/Sembunyi PIN">
-                      <i class="fa-regular fa-eye"></i>
-                    </button>
-                  </div>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" onclick="saveAdminCredentials()" class="btn-accent px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-user-shield"></i> Simpan E-mel &amp; PIN
-                  </button>
-                  <button type="button" onclick="resetAdminCredentialsDefault()" class="px-3.5 py-2 rounded-xl app-card-2 hover:border-amber-400 text-xs font-bold text-amber-400 inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-rotate-left"></i> Tetap Semula Lalai
-                  </button>
-                </div>
+              <div class="space-y-1.5 pt-1">
+                <label for="inp-allowed-emails" class="text-[11px] font-bold text-muted block">E-mel Dibenarkan Login (satu baris / koma)</label>
+                <textarea id="inp-allowed-emails" rows="3" class="app-input w-full px-3 py-2 rounded-xl text-xs font-mono" placeholder="nama@gmail.com"></textarea>
+                <button type="button" onclick="saveAllowedEmails()" class="px-3.5 py-2 rounded-xl app-card-2 hover:border-sky-400 text-xs font-extrabold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-user-check text-sky-400"></i> Simpan E-mel Login
+                </button>
               </div>
             </div>
             <div class="space-y-3">
@@ -1783,14 +1758,13 @@
     (function () {
       'use strict';
 
-      const SCHEMA_VERSION = 62;
+      const SCHEMA_VERSION = 61;
       const STORAGE_KEY = 'pdp_cg_hakim_cba1008_v61';
       const LEGACY_STORAGE_KEY = 'pdp_cg_hakim_cba1008_v60';
       const SYNC_META_KEY = 'pdp_cg_hakim_sync_meta_v61';
       const GH_CONFIG_KEY = 'pdp_cg_hakim_gh_config_v61';
       const ADMIN_EMAILS = ['hakimmullahqd95@gmail.com', 'hakimmullahqd95@yahoo.com'];
-      const DEFAULT_ADMIN_PIN = '123456';
-      const ADMIN_SESSION_KEY = 'pdp_cg_hakim_admin_email_v62';
+      const ADMIN_SESSION_KEY = 'pdp_cg_hakim_admin_email_v61';
       const CHANGE_LOG_KEY = 'pdp_cg_hakim_change_log_v61';
 
       const DEFAULT_GURU_PHOTO = 'IMG_9097.jpg';
@@ -1913,8 +1887,7 @@
         liteMode: false,
         defaultDriveView: 'grid',
         auth: {
-          allowedEmails: ADMIN_EMAILS.slice(),
-          pin: DEFAULT_ADMIN_PIN
+          allowedEmails: ADMIN_EMAILS.slice()
         },
         images: {
           guruPhoto: '',
@@ -2072,36 +2045,34 @@
           soundEnabled: typeof src.soundEnabled === 'boolean' ? src.soundEnabled : DEFAULT_STATE.soundEnabled,
           liteMode: typeof src.liteMode === 'boolean' ? src.liteMode : DEFAULT_STATE.liteMode,
           defaultDriveView: src.defaultDriveView === 'list' ? 'list' : 'grid',
-          auth: {
-            allowedEmails: ADMIN_EMAILS.slice(),
-            pin: DEFAULT_ADMIN_PIN
-          },
+          auth: { allowedEmails: ADMIN_EMAILS.slice() },
           images: { ...DEFAULT_STATE.images },
           profile: { ...DEFAULT_STATE.profile },
           links: { ...DEFAULT_STATE.links }
         };
 
-        const rawSchema = Number(src.schemaVersion || 0);
-        const rawPin = src.auth && typeof src.auth.pin === 'string' ? src.auth.pin.trim() : '';
-        const hasV62Auth = rawSchema >= 62 && rawPin.length >= 4;
-
-        if (hasV62Auth) {
-          const rawAllowed = Array.isArray(src.auth.allowedEmails) ? src.auth.allowedEmails : ADMIN_EMAILS;
-          const cleanAllowed = Array.from(new Set(
-            rawAllowed
+        if (src.auth && Array.isArray(src.auth.allowedEmails)) {
+          const validEmails = Array.from(new Set(
+            src.auth.allowedEmails
               .map(function (e) { return String(e || '').trim().toLowerCase(); })
               .filter(function (e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); })
           ));
-          merged.auth = {
-            allowedEmails: cleanAllowed.length ? cleanAllowed : ADMIN_EMAILS.slice(),
-            pin: rawPin
-          };
-        } else {
-          merged.auth = {
-            allowedEmails: ADMIN_EMAILS.slice(),
-            pin: DEFAULT_ADMIN_PIN
-          };
+          if (validEmails.length) {
+            merged.auth.allowedEmails = validEmails;
+          }
         }
+
+        const rawAllowed = src.auth && Array.isArray(src.auth.allowedEmails)
+          ? src.auth.allowedEmails
+          : ADMIN_EMAILS;
+        const cleanAllowed = Array.from(new Set(
+          rawAllowed
+            .map(function (e) { return String(e || '').trim().toLowerCase(); })
+            .filter(function (e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); })
+        ));
+        merged.auth = {
+          allowedEmails: cleanAllowed.length ? cleanAllowed : ADMIN_EMAILS.slice()
+        };
 
         if (src.images && typeof src.images === 'object') {
           merged.images.guruPhoto = safeImageSrc(src.images.guruPhoto, '');
@@ -2138,15 +2109,10 @@
           soundEnabled: !!state.soundEnabled,
           liteMode: !!state.liteMode,
           defaultDriveView: state.defaultDriveView === 'list' ? 'list' : 'grid',
-          if (tabId === 'tetapan') {
-          renderLinksEditor();
-          updateAdminUI();
-          populateGhForm();
-          const emailBox = document.getElementById('inp-allowed-emails');
-          if (emailBox) emailBox.value = getAllowedEmails().join('\n');
-          loadChangeLog();
-          renderChangeLog();
-        }
+          auth: {
+            allowedEmails: getAllowedEmails()
+          },
+          images: {
             guruPhoto: state.images.guruPhoto || '',
             schoolLogo: state.images.schoolLogo || '',
             bannerBg: state.images.bannerBg || ''
@@ -3530,27 +3496,6 @@
         return Array.from(new Set(rawList.map(function (e) { return String(e || '').trim().toLowerCase(); }).filter(Boolean)));
       }
 
-      function getAdminPin() {
-        const savedPin = state.auth && typeof state.auth.pin === 'string' ? state.auth.pin.trim() : '';
-        return savedPin.length >= 4 ? savedPin : DEFAULT_ADMIN_PIN;
-      }
-
-      function populateAdminCredentialsForm() {
-        const emailBox = document.getElementById('inp-allowed-emails');
-        const pinBox = document.getElementById('inp-admin-pin');
-        if (emailBox) emailBox.value = getAllowedEmails().join('\n');
-        if (pinBox) pinBox.value = getAdminPin();
-      }
-
-      window.togglePinVisibility = function (inputId, btnId) {
-        const inp = document.getElementById(inputId);
-        const btn = document.getElementById(btnId);
-        if (!inp || !btn) return;
-        const show = inp.type === 'password';
-        inp.type = show ? 'text' : 'password';
-        btn.innerHTML = show ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
-      };
-
       function loadChangeLog() {
         try {
           const parsed = JSON.parse(localStorage.getItem(CHANGE_LOG_KEY) || '[]');
@@ -3596,57 +3541,21 @@
         showToast('Log perubahan dikosongkan.', 'info');
       };
 
-      window.saveAdminCredentials = function () {
-        const emailInp = document.getElementById('inp-allowed-emails');
-        const pinInp = document.getElementById('inp-admin-pin');
-        if (!emailInp || !pinInp) return;
-
+      window.saveAllowedEmails = function () {
+        const inp = document.getElementById('inp-allowed-emails');
+        if (!inp) return;
         const emails = Array.from(new Set(
-          emailInp.value.split(/[\n,;]+/).map(function (s) { return s.trim().toLowerCase(); }).filter(function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); })
+          inp.value.split(/[\n,;]+/).map(function (s) { return s.trim().toLowerCase(); }).filter(function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); })
         ));
-        const pin = pinInp.value.trim();
-
         if (!emails.length) {
-          playSound('err');
           showToast('Masukkan sekurang-kurangnya satu e-mel yang sah.', 'error');
           return;
         }
-        if (pin.length < 4 || /\s/.test(pin)) {
-          playSound('err');
-          showToast('PIN admin mestilah sekurang-kurangnya 4 aksara tanpa ruang kosong.', 'error');
-          return;
-        }
-
-        state.auth = { allowedEmails: emails, pin: pin };
-        if (adminEmail && !emails.includes(adminEmail.toLowerCase())) {
-          adminEmail = emails[0];
-          try { sessionStorage.setItem(ADMIN_SESSION_KEY, adminEmail); } catch (e) { /* abaikan */ }
-        }
+        state.auth = { allowedEmails: emails };
         recordLocalChange(false);
-        pushChangeLog('Kemas kini e-mel (' + emails.length + ') & PIN admin');
-        populateAdminCredentialsForm();
+        pushChangeLog('Kemas kini senarai e-mel login (' + emails.length + ' e-mel)');
         updateAdminUI();
-        playSound('ok');
-        showToast('E-mel dan PIN admin berjaya disimpan.', 'success');
-      };
-
-      window.saveAllowedEmails = window.saveAdminCredentials;
-
-      window.resetAdminCredentialsDefault = function () {
-        state.auth = {
-          allowedEmails: ADMIN_EMAILS.slice(),
-          pin: DEFAULT_ADMIN_PIN
-        };
-        if (adminEmail && !state.auth.allowedEmails.includes(adminEmail.toLowerCase())) {
-          adminEmail = state.auth.allowedEmails[0];
-          try { sessionStorage.setItem(ADMIN_SESSION_KEY, adminEmail); } catch (e) { /* abaikan */ }
-        }
-        recordLocalChange(false);
-        pushChangeLog('Tetap semula e-mel & PIN admin kepada lalai');
-        populateAdminCredentialsForm();
-        updateAdminUI();
-        playSound('info');
-        showToast('E-mel dan PIN admin dikembalikan kepada tetapan lalai.', 'info');
+        showToast('Senarai e-mel login disimpan.', 'success');
       };
 
       window.scrollToSettingsTop = function () {
@@ -3677,19 +3586,12 @@
 
       window.openAdminLoginModal = function () {
         const modal = document.getElementById('admin-login-modal');
-        const emailInput = document.getElementById('admin-email-input');
-        const pinInput = document.getElementById('admin-pin-input');
-        const toggleBtn = document.getElementById('btn-toggle-login-pin');
+        const input = document.getElementById('admin-email-input');
         const errEl = document.getElementById('admin-login-error');
         if (errEl) errEl.textContent = '';
-        if (emailInput) emailInput.value = '';
-        if (pinInput) {
-          pinInput.value = '';
-          pinInput.type = 'password';
-        }
-        if (toggleBtn) toggleBtn.innerHTML = '<i class="fa-regular fa-eye"></i>';
+        if (input) input.value = '';
         if (modal) modal.classList.remove('hidden');
-        setTimeout(function () { if (emailInput) emailInput.focus(); }, 60);
+        setTimeout(function () { if (input) input.focus(); }, 60);
         playSound('key');
       };
 
@@ -3701,23 +3603,19 @@
 
       window.submitAdminLogin = function (event) {
         if (event) event.preventDefault();
-        const emailInput = document.getElementById('admin-email-input');
-        const pinInput = document.getElementById('admin-pin-input');
+        const input = document.getElementById('admin-email-input');
         const errEl = document.getElementById('admin-login-error');
         const card = document.getElementById('admin-login-card');
-        const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
-        const pin = pinInput ? pinInput.value.trim() : '';
+        const email = input ? input.value.trim().toLowerCase() : '';
 
-        const emailValid = getAllowedEmails().includes(email);
-        const pinValid = pin === getAdminPin();
-
-        if (emailValid && pinValid) {
+        if (getAllowedEmails().includes(email)) {
           adminEmail = email;
           try { sessionStorage.setItem(ADMIN_SESSION_KEY, email); } catch (e) { /* abaikan */ }
           const goToSync = pendingSyncOpen;
           window.closeAdminLoginModal();
           updateAdminUI();
-          populateAdminCredentialsForm();
+          const emailBox = document.getElementById('inp-allowed-emails');
+          if (emailBox) emailBox.value = getAllowedEmails().join('\n');
           loadChangeLog();
           renderChangeLog();
           playSound('ok');
@@ -3725,7 +3623,7 @@
           window.switchTab('tetapan');
           if (goToSync) scrollToSyncCard();
         } else {
-          if (errEl) errEl.textContent = 'E-mel atau PIN admin tidak sah.';
+          if (errEl) errEl.textContent = 'E-mel ini tidak dibenarkan mengakses bahagian Tetapan.';
           if (card) {
             card.classList.remove('pin-shake');
             void card.offsetWidth;
@@ -3798,7 +3696,6 @@
         applyDefaultViewButtons();
         updateSoundUI();
         applyImagesAndIdentity();
-        populateAdminCredentialsForm();
         updateAdminUI();
       }
 
