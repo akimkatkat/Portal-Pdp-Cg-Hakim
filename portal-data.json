@@ -1,6 +1,6 @@
 {
   "schemaVersion": 61,
-  "updatedAt": "2026-12-24T19:08:51.787Z",
+  "updatedAt": "2026-12-24T19:38:35.427Z",
   "theme": "cerah",
   "bannerPattern": "academic",
   "soundEnabled": true,
@@ -36,5 +36,9 @@
     "hasil": "https://drive.google.com/drive/folders/1zpuTLqkmokMfI6EDZKx5XFFvmpqJQ546?usp=drive_link",
     "pentaksiran": "https://akimkatkat.github.io/rpm-pbd-skkr",
     "analisis": "https://drive.google.com/drive/folders/1wWSr1rtaSxJNHT2RGzckqDL-CI3LkLyv?usp=drive_link"
+  },
+  "hasilGallery": {
+    "feedUrl": "https://script.google.com/macros/s/AKfycbw73bfeoPUN0mRmvNqjNA9T1CaL03kOcxf-o3mOKayKWXj9jsCM5g2REDcrf4AIGRrZaQ/exec",
+    "items": []
   }
 }
