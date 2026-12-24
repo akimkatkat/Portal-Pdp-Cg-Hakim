@@ -625,6 +625,66 @@
       background: #ffffff;
     }
 
+    /* Galeri Pinterest Masonry (Hasil Kerja Murid) */
+    .pinterest-masonry {
+      column-count: 2;
+      column-gap: 0.9rem;
+    }
+    @media (min-width: 640px) {
+      .pinterest-masonry { column-count: 3; column-gap: 1rem; }
+    }
+    @media (min-width: 1024px) {
+      .pinterest-masonry { column-count: 4; column-gap: 1.1rem; }
+    }
+    @media (min-width: 1280px) {
+      .pinterest-masonry { column-count: 5; column-gap: 1.15rem; }
+    }
+    .pin-card {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+      background-color: var(--bg-card-2);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.24s ease;
+    }
+    .pin-card:hover {
+      transform: translateY(-4px);
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border-color));
+      box-shadow: 0 20px 34px -16px rgba(0, 0, 0, 0.55);
+    }
+    .pin-card-media {
+      position: relative;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.25);
+    }
+    .pin-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pin-card:hover img {
+      transform: scale(1.04);
+    }
+    .pin-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 6, 23, 0.08) 0%, rgba(2, 6, 23, 0.65) 100%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0.7rem;
+    }
+    .pin-card:hover .pin-card-overlay {
+      opacity: 1;
+    }
+
     /* Portrait Guru */
     .guru-avatar-frame {
       background: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.18), rgba(15, 23, 42, 0.92));
@@ -787,6 +847,33 @@
       </div>
     </div>
     <iframe id="fs-preview-iframe" src="about:blank" class="flex-1 w-full bg-white border-0" allow="clipboard-write; fullscreen" allowfullscreen></iframe>
+  </div>
+
+  <!-- Modal Lightbox Galeri Pinterest -->
+  <div id="pin-lightbox-modal" onclick="if(event.target===this) closePinLightbox()" class="hidden fixed inset-0 z-[9988] bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6 no-print">
+    <div class="w-full max-w-5xl flex items-center justify-between gap-2 text-white mb-3">
+      <div class="min-w-0 flex items-center gap-2.5">
+        <span id="pin-lb-counter" class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-mono font-bold shrink-0">1 / 1</span>
+        <span id="pin-lb-title" class="text-xs sm:text-sm font-extrabold truncate">Hasil Kerja Murid</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="pin-lb-drive" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold inline-flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i><span class="hidden sm:inline">Buka Asal</span>
+        </a>
+        <button type="button" onclick="closePinLightbox()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+    <div class="relative w-full max-w-5xl flex-1 min-h-0 flex items-center justify-center">
+      <button type="button" onclick="navPinLightbox(-1)" class="absolute left-1 sm:left-2 z-10 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-blue-600 text-white border border-white/20 flex items-center justify-center transition" aria-label="Sebelum">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <img id="pin-lb-img" src="" alt="Pratonton Karya" class="max-h-[78vh] max-w-full rounded-2xl object-contain shadow-2xl border border-white/10" />
+      <button type="button" onclick="navPinLightbox(1)" class="absolute right-1 sm:right-2 z-10 w-10 h-10 rounded-full bg-slate-900/80 hover:bg-blue-600 text-white border border-white/20 flex items-center justify-center transition" aria-label="Seterusnya">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
   </div>
 
   <!-- Lapisan Gelap Sidebar Telefon -->
@@ -1913,6 +2000,10 @@
           hasil: 'https://drive.google.com/drive/folders/1zpuTLqkmokMfI6EDZKx5XFFvmpqJQ546?usp=drive_link',
           pentaksiran: 'https://script.google.com/macros/s/AKfycbyC02cLR-tTw7EGmdMdLuwP-ZBd4JfjwW9rA-DR3my_fa9RWVuC3REZuqY_EGJu6STj/exec',
           analisis: 'https://drive.google.com/drive/folders/1wWSr1rtaSxJNHT2RGzckqDL-CI3LkLyv?usp=drive_link'
+        },
+        hasilGallery: {
+          feedUrl: '',
+          items: []
         }
       };
 
@@ -1946,6 +2037,11 @@
       let pendingAutoPublish = false;
       let autoPublishTimer = null;
       let currentSyncStatus = { kind: 'local', badge: 'MOD LOKAL', desc: 'Menggunakan simpanan lokal pelayar.' };
+      let pinterestFeedCache = null;
+      let pinterestFeedUrlLoaded = '';
+      let activePinItems = [];
+      let filteredPinItems = [];
+      let activePinIndex = 0;
 
       /* -------------------- UTILITI UMUM -------------------- */
       function deepClone(obj) {
@@ -2097,6 +2193,25 @@
           });
         }
 
+        if (src.hasilGallery && typeof src.hasilGallery === 'object') {
+          const feed = typeof src.hasilGallery.feedUrl === 'string' ? src.hasilGallery.feedUrl.trim() : '';
+          merged.hasilGallery = {
+            feedUrl: /^https?:\/\//i.test(feed) ? feed : '',
+            items: Array.isArray(src.hasilGallery.items)
+              ? src.hasilGallery.items
+                  .filter(function (it) { return it && typeof it === 'object' && safeImageSrc(it.url, ''); })
+                  .map(function (it, idx) {
+                    return {
+                      id: String(it.id || ('pin_' + idx)),
+                      title: String(it.title || 'Hasil Kerja Murid').trim(),
+                      url: safeImageSrc(it.url, ''),
+                      link: /^https?:\/\//i.test(String(it.link || '')) ? String(it.link).trim() : ''
+                    };
+                  })
+              : []
+          };
+        }
+
         return merged;
       }
 
@@ -2118,7 +2233,11 @@
             bannerBg: state.images.bannerBg || ''
           },
           profile: { ...state.profile },
-          links: { ...state.links }
+          links: { ...state.links },
+          hasilGallery: {
+            feedUrl: (state.hasilGallery && state.hasilGallery.feedUrl) || '',
+            items: Array.isArray(state.hasilGallery && state.hasilGallery.items) ? state.hasilGallery.items : []
+          }
         };
       }
 
@@ -2945,7 +3064,352 @@
         setVal('inp-school-moto', p.moto);
       }
 
-      /* -------------------- PANEL PRATONTON DRIVE & WEB APP -------------------- */
+      /* -------------------- PANEL PRATONTON DRIVE, PINTEREST & WEB APP -------------------- */
+      function parseDriveImageMeta(rawInput) {
+        const val = String(rawInput || '').trim();
+        const fileMatch = val.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || val.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (fileMatch && /drive\.google\.com/i.test(val)) {
+          const id = encodeURIComponent(fileMatch[1]);
+          return {
+            thumb: 'https://drive.google.com/thumbnail?id=' + id + '&sz=w900',
+            full: 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1600',
+            fallback: 'https://lh3.googleusercontent.com/d/' + id + '=w1200',
+            link: 'https://drive.google.com/file/d/' + id + '/view'
+          };
+        }
+        return {
+          thumb: val,
+          full: val,
+          fallback: val,
+          link: /^https?:\/\//i.test(val) ? val : ''
+        };
+      }
+
+      window.handlePinImgError = function (imgEl, fallbackUrl) {
+        if (!imgEl || imgEl.dataset.fbDone) return;
+        imgEl.dataset.fbDone = '1';
+        if (fallbackUrl && imgEl.src !== fallbackUrl) {
+          imgEl.src = fallbackUrl;
+        }
+      };
+
+      async function loadPinterestGallery(forceReload) {
+        const wrap = document.getElementById('pin-masonry-container');
+        const countEl = document.getElementById('pin-count-label');
+        if (!wrap) return;
+
+        const gallery = state.hasilGallery || { feedUrl: '', items: [] };
+        const feedUrl = String(gallery.feedUrl || '').trim();
+        let remoteItems = [];
+
+        if (feedUrl) {
+          const needFetch = forceReload || !pinterestFeedCache || pinterestFeedUrlLoaded !== feedUrl;
+          if (needFetch) {
+            if (countEl) countEl.textContent = 'Menarik gambar dari Google Drive...';
+            wrap.innerHTML =
+              '<div class="py-12 flex flex-col items-center justify-center gap-3 text-muted">' +
+                '<div class="w-9 h-9 rounded-full border-4 border-pink-400/25 border-t-pink-400 animate-spin"></div>' +
+                '<div class="text-xs font-bold">Memuatkan galeri Pinterest daripada Google Drive...</div>' +
+              '</div>';
+            try {
+              const sep = feedUrl.indexOf('?') === -1 ? '?' : '&';
+              const res = await fetch(feedUrl + sep + 't=' + Date.now(), { cache: 'no-store' });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              const data = await res.json();
+              const list = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+              pinterestFeedCache = list.map(function (it, idx) {
+                const parsed = parseDriveImageMeta(it.thumb || it.url || it.link || '');
+                return {
+                  id: String(it.id || ('drv_' + idx)),
+                  title: String(it.title || it.name || 'Hasil Kerja Murid').replace(/\.[^/.]+$/, ''),
+                  thumb: it.thumb || parsed.thumb,
+                  full: it.full || parsed.full,
+                  fallback: parsed.fallback,
+                  link: it.link || parsed.link,
+                  source: 'Drive'
+                };
+              });
+              pinterestFeedUrlLoaded = feedUrl;
+            } catch (err) {
+              pinterestFeedCache = [];
+              showToast('Gagal memuat feed Google Drive: ' + (err.message || 'Semak pautan Apps Script'), 'warn');
+            }
+          }
+          remoteItems = Array.isArray(pinterestFeedCache) ? pinterestFeedCache : [];
+        }
+
+        const manualItems = (Array.isArray(gallery.items) ? gallery.items : []).map(function (it, idx) {
+          const parsed = parseDriveImageMeta(it.url);
+          return {
+            id: String(it.id || ('man_' + idx)),
+            title: String(it.title || 'Hasil Kerja Murid'),
+            thumb: parsed.thumb,
+            full: parsed.full,
+            fallback: parsed.fallback,
+            link: it.link || parsed.link,
+            source: 'Galeri'
+          };
+        });
+
+        activePinItems = remoteItems.concat(manualItems);
+        window.renderPinterestGrid();
+      }
+
+      window.renderPinterestGrid = function () {
+        const wrap = document.getElementById('pin-masonry-container');
+        const countEl = document.getElementById('pin-count-label');
+        const searchEl = document.getElementById('pin-search-input');
+        if (!wrap) return;
+
+        const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
+        filteredPinItems = activePinItems.filter(function (it) {
+          return !q || it.title.toLowerCase().includes(q);
+        });
+
+        if (countEl) {
+          countEl.textContent = filteredPinItems.length + ' gambar dipaparkan';
+        }
+
+        if (!activePinItems.length) {
+          wrap.innerHTML =
+            '<div class="rounded-2xl app-card-2 p-6 sm:p-8 text-center space-y-3">' +
+              '<div class="w-14 h-14 mx-auto rounded-2xl bg-pink-500/15 text-pink-400 border border-pink-500/25 flex items-center justify-center text-2xl">' +
+                '<i class="fa-brands fa-pinterest"></i>' +
+              '</div>' +
+              '<h3 class="text-sm sm:text-base font-extrabold">Galeri Pinterest Belum Disambungkan</h3>' +
+              '<p class="text-xs text-muted max-w-lg mx-auto leading-relaxed">Sambungkan pautan <b>Apps Script Feed Folder Drive</b> supaya semua gambar dalam folder Google Drive muncul automatik secara Pinterest, atau muat naik / tampal pautan gambar terus melalui pengurusan galeri.</p>' +
+              '<div class="flex flex-wrap justify-center gap-2 pt-1">' +
+                '<button type="button" onclick="openHasilGalleryManager()" class="btn-accent px-4 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">' +
+                  '<i class="fa-solid fa-sliders"></i> Urus Galeri Pinterest' +
+                '</button>' +
+                '<button type="button" onclick="setTabDriveView(\'hasil\',\'grid\')" class="px-4 py-2 rounded-xl app-card hover:border-sky-400 text-xs font-bold inline-flex items-center gap-1.5">' +
+                  '<i class="fa-brands fa-google-drive text-amber-400"></i> Lihat Grid Drive Asal' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+          return;
+        }
+
+        if (!filteredPinItems.length) {
+          wrap.innerHTML = '<div class="py-10 text-center text-xs text-muted">Tiada gambar sepadan dengan carian "' + escapeHtml(q) + '".</div>';
+          return;
+        }
+
+        wrap.innerHTML =
+          '<div class="pinterest-masonry">' +
+            filteredPinItems.map(function (it, idx) {
+              const safeLink = it.link ? safeUrl(it.link) : '';
+              return (
+                '<article onclick="openPinLightbox(' + idx + ')" class="pin-card group">' +
+                  '<div class="pin-card-media">' +
+                    '<img src="' + escapeHtml(it.thumb) + '" alt="' + escapeHtml(it.title) + '" loading="lazy" onerror="handlePinImgError(this, \'' + escapeHtml(it.fallback) + '\')" />' +
+                    '<div class="pin-card-overlay">' +
+                      '<div class="flex items-center justify-between gap-1.5">' +
+                        '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-950/75 text-white backdrop-blur">' + escapeHtml(it.source) + '</span>' +
+                        (safeLink && safeLink !== '#'
+                          ? '<a href="' + escapeHtml(safeLink) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="w-8 h-8 rounded-full bg-white text-slate-900 hover:bg-blue-600 hover:text-white flex items-center justify-center text-xs shadow transition" title="Buka Asal"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>'
+                          : '') +
+                      '</div>' +
+                      '<div class="flex items-center justify-between gap-2 text-white">' +
+                        '<span class="text-[11px] font-bold truncate">' + escapeHtml(it.title) + '</span>' +
+                        '<span class="w-7 h-7 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-[11px] shrink-0"><i class="fa-solid fa-magnifying-glass-plus"></i></span>' +
+                      '</div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="px-3 py-2.5 flex items-center justify-between gap-2">' +
+                    '<div class="text-[11.5px] font-bold truncate">' + escapeHtml(it.title) + '</div>' +
+                    '<i class="fa-solid fa-expand text-[10px] text-muted shrink-0"></i>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('') +
+          '</div>';
+      };
+
+      window.openPinLightbox = function (idx) {
+        if (!filteredPinItems.length) return;
+        activePinIndex = Math.max(0, Math.min(idx, filteredPinItems.length - 1));
+        const item = filteredPinItems[activePinIndex];
+        const modal = document.getElementById('pin-lightbox-modal');
+        const img = document.getElementById('pin-lb-img');
+        const title = document.getElementById('pin-lb-title');
+        const counter = document.getElementById('pin-lb-counter');
+        const driveBtn = document.getElementById('pin-lb-drive');
+        if (!modal || !img) return;
+        img.dataset.fbDone = '';
+        img.onerror = function () { window.handlePinImgError(img, item.fallback); };
+        img.src = item.full || item.thumb;
+        img.alt = item.title;
+        if (title) title.textContent = item.title;
+        if (counter) counter.textContent = (activePinIndex + 1) + ' / ' + filteredPinItems.length;
+        if (driveBtn) {
+          const link = item.link ? safeUrl(item.link) : '#';
+          driveBtn.href = link;
+          driveBtn.classList.toggle('hidden', link === '#');
+        }
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        playSound('key');
+      };
+
+      window.navPinLightbox = function (step) {
+        if (!filteredPinItems.length) return;
+        const next = (activePinIndex + step + filteredPinItems.length) % filteredPinItems.length;
+        window.openPinLightbox(next);
+      };
+
+      window.closePinLightbox = function () {
+        const modal = document.getElementById('pin-lightbox-modal');
+        if (!modal || modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+
+      window.openHasilGalleryManager = function () {
+        if (!isAdminAuthenticated()) {
+          window.openAdminLoginModal();
+          return;
+        }
+        const gallery = state.hasilGallery || { feedUrl: '', items: [] };
+        const itemsHtml = (gallery.items || []).length
+          ? gallery.items.map(function (it) {
+              return (
+                '<div class="flex items-center justify-between gap-2 p-2 rounded-xl app-card-2">' +
+                  '<div class="flex items-center gap-2.5 min-w-0">' +
+                    '<img src="' + escapeHtml(parseDriveImageMeta(it.url).thumb) + '" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-slate-800" />' +
+                    '<div class="text-xs font-bold truncate">' + escapeHtml(it.title) + '</div>' +
+                  '</div>' +
+                  '<button type="button" onclick="removePinManualItem(\'' + escapeHtml(it.id) + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-[11px] font-bold shrink-0"><i class="fa-solid fa-trash-can"></i></button>' +
+                '</div>'
+              );
+            }).join('')
+          : '<div class="text-[11px] text-muted text-center py-2">Tiada gambar manual ditambah.</div>';
+
+        openModal(
+          'Urus Galeri Pinterest · Hasil Kerja Murid',
+          '<div class="space-y-4 text-xs">' +
+            '<div class="app-card-2 rounded-2xl p-3.5 space-y-2">' +
+              '<div class="font-extrabold text-sky-400"><i class="fa-brands fa-google-drive mr-1"></i> 1. Auto-Tarik Folder Drive (Apps Script)</div>' +
+              '<p class="text-[11px] text-muted leading-relaxed">Tampal URL Web App Google Apps Script bagi folder Hasil Kerja Murid supaya semua gambar baharu muncul automatik.</p>' +
+              '<input type="url" id="inp-pin-feed-url" value="' + escapeHtml(gallery.feedUrl || '') + '" placeholder="https://script.google.com/macros/s/.../exec" class="app-input w-full px-3 py-2 rounded-xl text-[11.5px] font-mono" />' +
+              '<button type="button" onclick="savePinFeedUrl()" class="btn-accent px-4 py-2 rounded-xl text-xs font-extrabold"><i class="fa-solid fa-floppy-disk mr-1"></i> Simpan &amp; Muat Gambar</button>' +
+            '</div>' +
+            '<div class="app-card-2 rounded-2xl p-3.5 space-y-2.5">' +
+              '<div class="font-extrabold text-pink-400"><i class="fa-solid fa-images mr-1"></i> 2. Tambah Gambar Manual / Pautan Drive</div>' +
+              '<input type="text" id="inp-pin-title" placeholder="Tajuk karya / nama murid (cth: Kolaj Tahun 4)" class="app-input w-full px-3 py-2 rounded-xl text-xs" />' +
+              '<input type="url" id="inp-pin-url" placeholder="Tampal pautan fail Google Drive atau URL gambar..." class="app-input w-full px-3 py-2 rounded-xl text-[11.5px] font-mono" />' +
+              '<div class="flex flex-wrap gap-2">' +
+                '<button type="button" onclick="addPinManualLink()" class="px-3.5 py-2 rounded-xl app-card hover:border-sky-400 text-xs font-extrabold"><i class="fa-solid fa-plus mr-1 text-sky-400"></i> Tambah Pautan</button>' +
+                '<label class="btn-accent px-3.5 py-2 rounded-xl text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5">' +
+                  '<i class="fa-solid fa-upload"></i> Muat Naik Gambar' +
+                  '<input type="file" accept="image/*" class="hidden" onchange="handlePinImageUpload(event)" />' +
+                '</label>' +
+              '</div>' +
+            '</div>' +
+            '<div class="space-y-2">' +
+              '<div class="font-extrabold text-muted text-[11px] uppercase">Senarai Gambar Manual (' + (gallery.items || []).length + ')</div>' +
+              '<div class="max-h-44 overflow-y-auto space-y-1.5">' + itemsHtml + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      };
+
+      window.savePinFeedUrl = function () {
+        const inp = document.getElementById('inp-pin-feed-url');
+        const val = inp ? inp.value.trim() : '';
+        if (val && !/^https?:\/\//i.test(val)) {
+          showToast('Sila masukkan pautan URL yang sah.', 'error');
+          return;
+        }
+        state.hasilGallery = state.hasilGallery || { feedUrl: '', items: [] };
+        state.hasilGallery.feedUrl = val;
+        pinterestFeedCache = null;
+        recordLocalChange(false);
+        closeModal();
+        renderModulePanel('hasil', true);
+        playSound('ok');
+        showToast(val ? 'Pautan feed Pinterest disimpan.' : 'Pautan feed Pinterest dikosongkan.', 'success');
+      };
+
+      window.addPinManualLink = function () {
+        const titleEl = document.getElementById('inp-pin-title');
+        const urlEl = document.getElementById('inp-pin-url');
+        const url = urlEl ? urlEl.value.trim() : '';
+        if (!/^https?:\/\//i.test(url)) {
+          showToast('Sila tampal pautan gambar atau pautan fail Google Drive yang sah.', 'error');
+          return;
+        }
+        const title = (titleEl && titleEl.value.trim()) || 'Hasil Kerja Murid';
+        state.hasilGallery = state.hasilGallery || { feedUrl: '', items: [] };
+        state.hasilGallery.items.unshift({
+          id: 'pin_' + Date.now(),
+          title: title,
+          url: url,
+          link: url
+        });
+        recordLocalChange(false);
+        openHasilGalleryManager();
+        loadPinterestGallery(false);
+        playSound('ok');
+        showToast('Gambar ditambah ke galeri Pinterest.', 'success');
+      };
+
+      window.handlePinImageUpload = function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const titleEl = document.getElementById('inp-pin-title');
+        const title = (titleEl && titleEl.value.trim()) || file.name.replace(/\.[^/.]+$/, '');
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            const limit = 900;
+            if (w > h && w > limit) {
+              h = Math.round((h * limit) / w);
+              w = limit;
+            } else if (h >= w && h > limit) {
+              w = Math.round((w * limit) / h);
+              h = limit;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            let dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+            if (dataUrl.length > 360000) dataUrl = canvas.toDataURL('image/jpeg', 0.68);
+            state.hasilGallery = state.hasilGallery || { feedUrl: '', items: [] };
+            state.hasilGallery.items.unshift({
+              id: 'pin_' + Date.now(),
+              title: title,
+              url: dataUrl,
+              link: ''
+            });
+            if (recordLocalChange(false)) {
+              openHasilGalleryManager();
+              loadPinterestGallery(false);
+              playSound('ok');
+              showToast('Gambar berjaya dimuat naik ke galeri Pinterest.', 'success');
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        event.target.value = '';
+      };
+
+      window.removePinManualItem = function (id) {
+        if (!state.hasilGallery || !Array.isArray(state.hasilGallery.items)) return;
+        state.hasilGallery.items = state.hasilGallery.items.filter(function (it) { return it.id !== id; });
+        recordLocalChange(false);
+        openHasilGalleryManager();
+        loadPinterestGallery(false);
+        playSound('key');
+        showToast('Gambar dipadam daripada galeri.', 'info');
+      };
+
       function renderModulePanel(tabId, forceReload) {
         const meta = MODULE_META.find(function (m) { return m.id === tabId; });
         if (!meta) return;
@@ -2953,7 +3417,9 @@
         if (!container) return;
 
         const rawUrl = state.links[tabId] || '';
-        const mode = viewModes[tabId] || state.defaultDriveView || 'grid';
+        const isHasil = tabId === 'hasil';
+        const mode = viewModes[tabId] || (isHasil ? 'pinterest' : (state.defaultDriveView || 'grid'));
+        const isPinterest = isHasil && mode === 'pinterest';
         const embedUrl = buildEmbedUrl(rawUrl, mode, meta.kind);
         const safeRaw = safeUrl(rawUrl);
         const isDriveFolder = meta.kind === 'drive' && /\/folders\/|[?&]id=/i.test(rawUrl);
@@ -2976,6 +3442,9 @@
               '<div class="flex flex-wrap items-center gap-1.5 shrink-0">' +
                 (isDriveFolder
                   ? '<div class="inline-flex rounded-xl p-0.5 app-card-2 border border-slate-500/20">' +
+                      (isHasil
+                        ? '<button type="button" onclick="setTabDriveView(\'' + tabId + '\',\'pinterest\')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition ' + (mode === 'pinterest' ? 'btn-accent' : 'text-muted hover:text-white') + '" title="Paparan Pinterest"><i class="fa-brands fa-pinterest"></i></button>'
+                        : '') +
                       '<button type="button" onclick="setTabDriveView(\'' + tabId + '\',\'grid\')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition ' + (mode === 'grid' ? 'btn-accent' : 'text-muted hover:text-white') + '" title="Paparan Grid"><i class="fa-solid fa-grip"></i></button>' +
                       '<button type="button" onclick="setTabDriveView(\'' + tabId + '\',\'list\')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold transition ' + (mode === 'list' ? 'btn-accent' : 'text-muted hover:text-white') + '" title="Paparan Senarai"><i class="fa-solid fa-list"></i></button>' +
                     '</div>'
@@ -3002,26 +3471,43 @@
                   '<i class="fa-solid fa-circle-info text-emerald-400 mt-0.5 shrink-0"></i>' +
                   '<span>Sekiranya aplikasi Pentaksiran meminta log masuk atau kelihatan kosong dalam bingkai pelayar telefon, tekan butang <b>Segar</b> atau <b>Penuh</b> untuk paparan lebih luas.</span>' +
                 '</div>'
-              : '<div class="px-3.5 py-2 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-[11px] flex items-center justify-between gap-2 flex-wrap">' +
-                  '<span><i class="fa-brands fa-google-drive text-amber-400 mr-1.5"></i>Pratonton folder Google Drive secara langsung (' + (mode === 'list' ? 'Mod Senarai' : 'Mod Grid') + ').</span>' +
-                  '<button type="button" onclick="switchTab(\'tetapan\')" class="text-sky-400 font-bold hover:underline">Tukar pautan?</button>' +
-                '</div>') +
+              : (isPinterest
+                ? '<div class="px-3.5 py-2 rounded-2xl bg-pink-500/10 border border-pink-500/25 text-[11px] flex items-center justify-between gap-2 flex-wrap">' +
+                    '<span><i class="fa-brands fa-pinterest text-pink-400 mr-1.5"></i>Paparan Galeri Pinterest (Masonry) · <b id="pin-count-label">Memuatkan...</b></span>' +
+                    '<button type="button" onclick="openHasilGalleryManager()" class="text-sky-400 font-bold hover:underline"><i class="fa-solid fa-sliders mr-1"></i>Urus Galeri</button>' +
+                  '</div>'
+                : '<div class="px-3.5 py-2 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-[11px] flex items-center justify-between gap-2 flex-wrap">' +
+                    '<span><i class="fa-brands fa-google-drive text-amber-400 mr-1.5"></i>Pratonton folder Google Drive secara langsung (' + (mode === 'list' ? 'Mod Senarai' : 'Mod Grid') + ').</span>' +
+                    '<button type="button" onclick="switchTab(\'tetapan\')" class="text-sky-400 font-bold hover:underline">Tukar pautan?</button>' +
+                  '</div>')) +
 
-            '<div class="drive-preview-shell">' +
-              '<div id="loader-' + tabId + '" class="absolute inset-0 z-10 bg-slate-900/90 text-white flex flex-col items-center justify-center gap-2.5 transition-opacity duration-300">' +
-                '<div class="w-9 h-9 rounded-full border-4 border-sky-400/25 border-t-sky-400 animate-spin"></div>' +
-                '<div class="text-xs font-bold">Memuatkan pratonton ' + escapeHtml(meta.title) + '...</div>' +
-              '</div>' +
-              '<iframe id="iframe-' + tabId + '" class="drive-preview-iframe" src="' + escapeHtml(embedUrl || 'about:blank') + '" allow="clipboard-write; fullscreen" allowfullscreen loading="lazy" onload="hideFrameLoader(\'' + tabId + '\')"></iframe>' +
-            '</div>' +
+            (isPinterest
+              ? '<div class="space-y-3.5">' +
+                  '<div class="relative">' +
+                    '<i class="fa-solid fa-magnifying-glass text-xs text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>' +
+                    '<input type="text" id="pin-search-input" oninput="renderPinterestGrid()" placeholder="Cari tajuk gambar atau nama fail karya murid..." class="app-input w-full pl-9 pr-3.5 py-2.5 rounded-2xl text-xs" />' +
+                  '</div>' +
+                  '<div id="pin-masonry-container"></div>' +
+                '</div>'
+              : '<div class="drive-preview-shell">' +
+                  '<div id="loader-' + tabId + '" class="absolute inset-0 z-10 bg-slate-900/90 text-white flex flex-col items-center justify-center gap-2.5 transition-opacity duration-300">' +
+                    '<div class="w-9 h-9 rounded-full border-4 border-sky-400/25 border-t-sky-400 animate-spin"></div>' +
+                    '<div class="text-xs font-bold">Memuatkan pratonton ' + escapeHtml(meta.title) + '...</div>' +
+                  '</div>' +
+                  '<iframe id="iframe-' + tabId + '" class="drive-preview-iframe" src="' + escapeHtml(embedUrl || 'about:blank') + '" allow="clipboard-write; fullscreen" allowfullscreen loading="lazy" onload="hideFrameLoader(\'' + tabId + '\')"></iframe>' +
+                '</div>') +
           '</div>';
 
         loadedFrames[tabId] = true;
-        if (forceReload) {
-          const ifr = document.getElementById('iframe-' + tabId);
-          if (ifr && embedUrl) ifr.src = embedUrl;
+        if (isPinterest) {
+          loadPinterestGallery(forceReload);
+        } else {
+          if (forceReload) {
+            const ifr = document.getElementById('iframe-' + tabId);
+            if (ifr && embedUrl) ifr.src = embedUrl;
+          }
+          setTimeout(function () { window.hideFrameLoader(tabId); }, 6000);
         }
-        setTimeout(function () { window.hideFrameLoader(tabId); }, 6000);
       }
 
       window.hideFrameLoader = function (tabId) {
@@ -3035,7 +3521,7 @@
       };
 
       window.setTabDriveView = function (tabId, mode) {
-        viewModes[tabId] = mode === 'list' ? 'list' : 'grid';
+        viewModes[tabId] = (mode === 'list' || mode === 'pinterest') ? mode : 'grid';
         renderModulePanel(tabId, true);
         playSound('key');
       };
@@ -3676,10 +4162,23 @@
 
       /* -------------------- PINTASAN PAPAN KEKUNCI -------------------- */
       document.addEventListener('keydown', function (e) {
+        const lbModal = document.getElementById('pin-lightbox-modal');
+        const lbOpen = lbModal && !lbModal.classList.contains('hidden');
+        if (lbOpen && e.key === 'ArrowLeft') {
+          e.preventDefault();
+          navPinLightbox(-1);
+          return;
+        }
+        if (lbOpen && e.key === 'ArrowRight') {
+          e.preventDefault();
+          navPinLightbox(1);
+          return;
+        }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
           openCmdPalette();
         } else if (e.key === 'Escape') {
+          closePinLightbox();
           closeAdminLoginModal();
           closeCmdPalette();
           closeModal();
