@@ -894,6 +894,8 @@
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="switchTab('tetapan')" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Tetapan" title="Tetapan"><i class="fa-solid fa-sliders"></i></button>
+      <button type="button" onclick="switchTab('tetapan')" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Tetapan" title="Tetapan"><i class="fa-solid fa-sliders"></i></button>
       <button type="button" onclick="openCmdPalette()" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
       <button type="button" onclick="toggleSound()" class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-xs" aria-label="Bunyi"><i id="mobile-sound-icon" class="fa-solid fa-volume-high"></i></button>
       <button type="button" id="mobile-admin-logout-btn" onclick="logoutAdmin()" class="hidden w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs" aria-label="Log Keluar Admin"><i class="fa-solid fa-right-from-bracket"></i></button>
@@ -1358,16 +1360,19 @@
             <p class="text-xs text-muted mt-0.5">Simpanan lokal berlaku serta-merta di peranti ini. Gunakan <b>portal-data.json</b> di GitHub supaya semua peranti lain memaparkan suntingan &amp; gambar yang sama.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="downloadPortalDataJSON()" class="btn-accent px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
-              <i class="fa-solid fa-file-arrow-down"></i> Muat Turun portal-data.json
-            </button>
-            <button type="button" onclick="exportSettingsJSON()" class="px-3.5 py-2 rounded-xl app-card text-xs font-bold hover:border-sky-400 inline-flex items-center gap-1.5">
-              <i class="fa-solid fa-download text-emerald-400"></i> Sandaran JSON
+            <button type="button" onclick="scrollToSettingsTop()" class="px-3.5 py-2 rounded-xl app-card text-xs font-extrabold hover:border-sky-400 inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-sliders text-sky-400"></i> Tetapan
             </button>
             <label class="px-3.5 py-2 rounded-xl app-card text-xs font-bold hover:border-sky-400 inline-flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-upload text-sky-400"></i> Import JSON
+              <i class="fa-solid fa-upload text-sky-400"></i> Muat Naik JSON
               <input type="file" accept=".json,application/json" class="hidden" onchange="importSettingsJSON(event)" />
             </label>
+            <button type="button" onclick="downloadPortalDataJSON()" class="btn-accent px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-file-arrow-down"></i> Muat Turun JSON
+            </button>
+            <button type="button" onclick="exportSettingsJSON()" class="px-3.5 py-2 rounded-xl app-card text-xs font-bold hover:border-emerald-400 inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-download text-emerald-400"></i> Sandaran JSON
+            </button>
           </div>
         </div>
 
@@ -1680,8 +1685,22 @@
                 <i class="fa-solid fa-envelope-circle-check text-emerald-400 shrink-0"></i>
                 <span id="admin-session-email" class="font-mono font-bold truncate">Belum log masuk</span>
               </div>
+              <div class="space-y-1.5 pt-1">
+                <label for="inp-allowed-emails" class="text-[11px] font-bold text-muted block">E-mel Dibenarkan Login (satu baris / koma)</label>
+                <textarea id="inp-allowed-emails" rows="3" class="app-input w-full px-3 py-2 rounded-xl text-xs font-mono" placeholder="nama@gmail.com"></textarea>
+                <button type="button" onclick="saveAllowedEmails()" class="px-3.5 py-2 rounded-xl app-card-2 hover:border-sky-400 text-xs font-extrabold inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-user-check text-sky-400"></i> Simpan E-mel Login
+                </button>
+              </div>
             </div>
-            <div>
+            <div class="space-y-3">
+              <div class="app-card-2 rounded-2xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold"><i class="fa-solid fa-clock-rotate-left text-sky-400 mr-1"></i> Perubahan Yang Dibuat</span>
+                  <button type="button" onclick="clearChangeLog()" class="text-[10.5px] font-bold text-rose-400 hover:underline">Kosongkan</button>
+                </div>
+                <div id="change-log-list" class="max-h-40 overflow-y-auto space-y-1.5 text-[11px]"></div>
+              </div>
               <button type="button" onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 text-xs font-extrabold inline-flex items-center gap-1.5 transition">
                 <i class="fa-solid fa-right-from-bracket"></i> Log Keluar Admin
               </button>
@@ -1747,6 +1766,8 @@
       const GH_CONFIG_KEY = 'pdp_cg_hakim_gh_config_v61';
       const ADMIN_EMAILS = ['hakimmullahqd95@gmail.com', 'hakimmullahqd95@yahoo.com'];
       const ADMIN_SESSION_KEY = 'pdp_cg_hakim_admin_email_v61';
+      const CHANGE_LOG_KEY = 'pdp_cg_hakim_change_log_v61';
+      const CHANGE_LOG_KEY = 'pdp_cg_hakim_change_log_v61';
 
       const DEFAULT_GURU_PHOTO = 'IMG_9097.jpg';
       const DEFAULT_SCHOOL_LOGO = '305316937_393062206327300_7726483944971813560_n.jpg';
@@ -2063,6 +2084,14 @@
           soundEnabled: !!state.soundEnabled,
           liteMode: !!state.liteMode,
           defaultDriveView: state.defaultDriveView === 'list' ? 'list' : 'grid',
+          pinEnabled: state.pinEnabled !== false,
+          pinHash: state.pinHash || DEFAULT_STATE.pinHash,
+          pinLength: state.pinLength || 6,
+          pinHint: state.pinHint || '',
+          auth: {
+            allowedEmails: getAllowedEmails(),
+            requirePin: state.pinEnabled !== false
+          },
           images: {
             guruPhoto: state.images.guruPhoto || '',
             schoolLogo: state.images.schoolLogo || '',
@@ -3434,8 +3463,88 @@
         }
       }
 
+      let changeLog = [];
+
+      function getAllowedEmails() {
+        const rawList = (state.auth && Array.isArray(state.auth.allowedEmails) && state.auth.allowedEmails.length)
+          ? state.auth.allowedEmails
+          : ADMIN_EMAILS;
+        return Array.from(new Set(rawList.map(function (e) { return String(e || '').trim().toLowerCase(); }).filter(Boolean)));
+      }
+
+      async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text || '')));
+        return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      }
+
+      function loadChangeLog() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(CHANGE_LOG_KEY) || '[]');
+          changeLog = Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          changeLog = [];
+        }
+      }
+
+      function pushChangeLog(summary) {
+        loadChangeLog();
+        changeLog.unshift({
+          at: new Date().toISOString(),
+          by: adminEmail || 'sistem',
+          summary: summary
+        });
+        changeLog = changeLog.slice(0, 25);
+        try { localStorage.setItem(CHANGE_LOG_KEY, JSON.stringify(changeLog)); } catch (e) {}
+        renderChangeLog();
+      }
+
+      function renderChangeLog() {
+        const el = document.getElementById('change-log-list');
+        if (!el) return;
+        if (!changeLog.length) {
+          el.innerHTML = '<div class="text-muted">Belum ada perubahan direkodkan.</div>';
+          return;
+        }
+        el.innerHTML = changeLog.map(function (item) {
+          return (
+            '<div class="p-2 rounded-xl bg-slate-500/10 border border-slate-500/15">' +
+              '<div class="font-bold">' + escapeHtml(item.summary) + '</div>' +
+              '<div class="text-[10px] text-muted font-mono">' + escapeHtml(item.by) + ' · ' + escapeHtml(formatDateTimeMy(item.at) || item.at) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      window.clearChangeLog = function () {
+        changeLog = [];
+        localStorage.removeItem(CHANGE_LOG_KEY);
+        renderChangeLog();
+        showToast('Log perubahan dikosongkan.', 'info');
+      };
+
+      window.saveAllowedEmails = function () {
+        const inp = document.getElementById('inp-allowed-emails');
+        if (!inp) return;
+        const emails = Array.from(new Set(
+          inp.value.split(/[\n,;]+/).map(function (s) { return s.trim().toLowerCase(); }).filter(function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); })
+        ));
+        if (!emails.length) {
+          showToast('Masukkan sekurang-kurangnya satu e-mel yang sah.', 'error');
+          return;
+        }
+        state.auth = { allowedEmails: emails, requirePin: state.pinEnabled !== false };
+        recordLocalChange(false);
+        pushChangeLog('Kemas kini senarai e-mel login (' + emails.length + ' e-mel)');
+        showToast('Senarai e-mel login disimpan.', 'success');
+      };
+
+      window.scrollToSettingsTop = function () {
+        const sec = document.getElementById('tab-tetapan');
+        if (sec) sec.scrollIntoView({ behavior: state.liteMode ? 'auto' : 'smooth', block: 'start' });
+      };
+
       function isAdminAuthenticated() {
-        return !!adminEmail && ADMIN_EMAILS.includes(adminEmail.toLowerCase());
+        return !!adminEmail && getAllowedEmails().includes(adminEmail.toLowerCase());
       }
 
       function updateAdminUI() {
@@ -3458,9 +3567,13 @@
       window.openAdminLoginModal = function () {
         const modal = document.getElementById('admin-login-modal');
         const input = document.getElementById('admin-email-input');
+        const pinInput = document.getElementById('admin-pin-input');
+        const hintEl = document.getElementById('admin-pin-hint');
         const errEl = document.getElementById('admin-login-error');
         if (errEl) errEl.textContent = '';
         if (input) input.value = '';
+        if (pinInput) pinInput.value = '';
+        if (hintEl) hintEl.textContent = state.pinHint ? ('Hint: ' + state.pinHint) : '';
         if (modal) modal.classList.remove('hidden');
         setTimeout(function () { if (input) input.focus(); }, 60);
         playSound('key');
@@ -3472,25 +3585,37 @@
         pendingSyncOpen = false;
       };
 
-      window.submitAdminLogin = function (event) {
+      window.submitAdminLogin = async function (event) {
         if (event) event.preventDefault();
         const input = document.getElementById('admin-email-input');
+        const pinInput = document.getElementById('admin-pin-input');
         const errEl = document.getElementById('admin-login-error');
         const card = document.getElementById('admin-login-card');
         const email = input ? input.value.trim().toLowerCase() : '';
+        const pin = pinInput ? pinInput.value.trim() : '';
 
-        if (ADMIN_EMAILS.includes(email)) {
+        const emailOk = getAllowedEmails().includes(email);
+        const expectedHash = state.pinHash || DEFAULT_STATE.pinHash;
+        const pinOk = state.pinEnabled === false ? true : (await sha256Hex(pin)) === expectedHash;
+
+        if (emailOk && pinOk) {
           adminEmail = email;
           try { sessionStorage.setItem(ADMIN_SESSION_KEY, email); } catch (e) { /* abaikan */ }
           const goToSync = pendingSyncOpen;
           window.closeAdminLoginModal();
           updateAdminUI();
+          const emailBox = document.getElementById('inp-allowed-emails');
+          if (emailBox) emailBox.value = getAllowedEmails().join('\n');
+          loadChangeLog();
+          renderChangeLog();
           playSound('ok');
           showToast('Log masuk admin berjaya.', 'success');
           window.switchTab('tetapan');
           if (goToSync) scrollToSyncCard();
         } else {
-          if (errEl) errEl.textContent = 'E-mel ini tidak dibenarkan mengakses bahagian Tetapan.';
+          if (errEl) errEl.textContent = !emailOk
+            ? 'E-mel ini tidak dibenarkan mengakses bahagian Tetapan.'
+            : 'PIN tidak sah.';
           if (card) {
             card.classList.remove('pin-shake');
             void card.offsetWidth;
