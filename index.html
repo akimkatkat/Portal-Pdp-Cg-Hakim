@@ -1886,6 +1886,9 @@
         soundEnabled: true,
         liteMode: false,
         defaultDriveView: 'grid',
+        auth: {
+          allowedEmails: ADMIN_EMAILS.slice()
+        },
         images: {
           guruPhoto: '',
           schoolLogo: '',
@@ -2042,10 +2045,22 @@
           soundEnabled: typeof src.soundEnabled === 'boolean' ? src.soundEnabled : DEFAULT_STATE.soundEnabled,
           liteMode: typeof src.liteMode === 'boolean' ? src.liteMode : DEFAULT_STATE.liteMode,
           defaultDriveView: src.defaultDriveView === 'list' ? 'list' : 'grid',
+          auth: { allowedEmails: ADMIN_EMAILS.slice() },
           images: { ...DEFAULT_STATE.images },
           profile: { ...DEFAULT_STATE.profile },
           links: { ...DEFAULT_STATE.links }
         };
+
+        if (src.auth && Array.isArray(src.auth.allowedEmails)) {
+          const validEmails = Array.from(new Set(
+            src.auth.allowedEmails
+              .map(function (e) { return String(e || '').trim().toLowerCase(); })
+              .filter(function (e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); })
+          ));
+          if (validEmails.length) {
+            merged.auth.allowedEmails = validEmails;
+          }
+        }
 
         const rawAllowed = src.auth && Array.isArray(src.auth.allowedEmails)
           ? src.auth.allowedEmails
@@ -3595,9 +3610,7 @@
         const card = document.getElementById('admin-login-card');
         const email = input ? input.value.trim().toLowerCase() : '';
 
-        const emailOk = getAllowedEmails().includes(email);
-
-        if (emailOk) {
+        if (getAllowedEmails().includes(email)) {
           adminEmail = email;
           try { sessionStorage.setItem(ADMIN_SESSION_KEY, email); } catch (e) { /* abaikan */ }
           const goToSync = pendingSyncOpen;
