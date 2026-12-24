@@ -2047,6 +2047,18 @@
           links: { ...DEFAULT_STATE.links }
         };
 
+        const rawAllowed = src.auth && Array.isArray(src.auth.allowedEmails)
+          ? src.auth.allowedEmails
+          : ADMIN_EMAILS;
+        const cleanAllowed = Array.from(new Set(
+          rawAllowed
+            .map(function (e) { return String(e || '').trim().toLowerCase(); })
+            .filter(function (e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); })
+        ));
+        merged.auth = {
+          allowedEmails: cleanAllowed.length ? cleanAllowed : ADMIN_EMAILS.slice()
+        };
+
         if (src.images && typeof src.images === 'object') {
           merged.images.guruPhoto = safeImageSrc(src.images.guruPhoto, '');
           merged.images.schoolLogo = safeImageSrc(src.images.schoolLogo, '');
@@ -3122,6 +3134,10 @@
           renderLinksEditor();
           updateAdminUI();
           populateGhForm();
+          const emailBox = document.getElementById('inp-allowed-emails');
+          if (emailBox) emailBox.value = getAllowedEmails().join('\n');
+          loadChangeLog();
+          renderChangeLog();
         }
 
         window.toggleMobileSidebar(false);
@@ -3450,7 +3466,7 @@
       function loadAdminSession() {
         try {
           const saved = (sessionStorage.getItem(ADMIN_SESSION_KEY) || '').trim().toLowerCase();
-          return ADMIN_EMAILS.includes(saved) ? saved : '';
+          return getAllowedEmails().includes(saved) ? saved : '';
         } catch (e) {
           return '';
         }
@@ -3465,10 +3481,7 @@
         return Array.from(new Set(rawList.map(function (e) { return String(e || '').trim().toLowerCase(); }).filter(Boolean)));
       }
 
-      async function sha256Hex(text) {
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text || '')));
-        return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-      }
+      (Padam / biarkan kosong)
 
       function loadChangeLog() {
         try {
@@ -3525,9 +3538,10 @@
           showToast('Masukkan sekurang-kurangnya satu e-mel yang sah.', 'error');
           return;
         }
-        state.auth = { allowedEmails: emails, requirePin: state.pinEnabled !== false };
+        state.auth = { allowedEmails: emails };
         recordLocalChange(false);
         pushChangeLog('Kemas kini senarai e-mel login (' + emails.length + ' e-mel)');
+        updateAdminUI();
         showToast('Senarai e-mel login disimpan.', 'success');
       };
 
@@ -3560,13 +3574,9 @@
       window.openAdminLoginModal = function () {
         const modal = document.getElementById('admin-login-modal');
         const input = document.getElementById('admin-email-input');
-        const pinInput = document.getElementById('admin-pin-input');
-        const hintEl = document.getElementById('admin-pin-hint');
         const errEl = document.getElementById('admin-login-error');
         if (errEl) errEl.textContent = '';
         if (input) input.value = '';
-        if (pinInput) pinInput.value = '';
-        if (hintEl) hintEl.textContent = state.pinHint ? ('Hint: ' + state.pinHint) : '';
         if (modal) modal.classList.remove('hidden');
         setTimeout(function () { if (input) input.focus(); }, 60);
         playSound('key');
@@ -3578,20 +3588,16 @@
         pendingSyncOpen = false;
       };
 
-      window.submitAdminLogin = async function (event) {
+      window.submitAdminLogin = function (event) {
         if (event) event.preventDefault();
         const input = document.getElementById('admin-email-input');
-        const pinInput = document.getElementById('admin-pin-input');
         const errEl = document.getElementById('admin-login-error');
         const card = document.getElementById('admin-login-card');
         const email = input ? input.value.trim().toLowerCase() : '';
-        const pin = pinInput ? pinInput.value.trim() : '';
 
         const emailOk = getAllowedEmails().includes(email);
-        const expectedHash = state.pinHash || DEFAULT_STATE.pinHash;
-        const pinOk = state.pinEnabled === false ? true : (await sha256Hex(pin)) === expectedHash;
 
-        if (emailOk && pinOk) {
+        if (emailOk) {
           adminEmail = email;
           try { sessionStorage.setItem(ADMIN_SESSION_KEY, email); } catch (e) { /* abaikan */ }
           const goToSync = pendingSyncOpen;
@@ -3606,9 +3612,7 @@
           window.switchTab('tetapan');
           if (goToSync) scrollToSyncCard();
         } else {
-          if (errEl) errEl.textContent = !emailOk
-            ? 'E-mel ini tidak dibenarkan mengakses bahagian Tetapan.'
-            : 'PIN tidak sah.';
+          if (errEl) errEl.textContent = 'E-mel ini tidak dibenarkan mengakses bahagian Tetapan.';
           if (card) {
             card.classList.remove('pin-shake');
             void card.offsetWidth;
