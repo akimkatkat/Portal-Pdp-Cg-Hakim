@@ -1,6 +1,6 @@
 {
   "schemaVersion": 61,
-  "updatedAt": "2026-12-24T18:34:45.418Z",
+  "updatedAt": "2026-12-24T18:58:25.782Z",
   "theme": "cerah",
   "bannerPattern": "academic",
   "soundEnabled": true,
@@ -36,5 +36,9 @@
     "hasil": "https://drive.google.com/drive/folders/1zpuTLqkmokMfI6EDZKx5XFFvmpqJQ546?usp=drive_link",
     "pentaksiran": "https://script.google.com/macros/s/AKfycbyC02cLR-tTw7EGmdMdLuwP-ZBd4JfjwW9rA-DR3my_fa9RWVuC3REZuqY_EGJu6STj/exec",
     "analisis": "https://drive.google.com/drive/folders/1wWSr1rtaSxJNHT2RGzckqDL-CI3LkLyv?usp=drive_link"
+  },
+  "hasilGallery": {
+    "feedUrl": "https://script.google.com/macros/s/AKfycbw73bfeoPUN0mRmvNqjNA9T1CaL03kOcxf-o3mOKayKWXj9jsCM5g2REDcrf4AIGRrZaQ/exec",
+    "items": []
   }
 }
