@@ -1,0 +1,22 @@
+{
+  "name": "Portal Rasmi PdP · Cg. Hakim",
+  "short_name": "Portal PdP",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#061024",
+  "theme_color": "#061024",
+  "icons": [
+    {
+      "src": "icon.png?v=1",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
