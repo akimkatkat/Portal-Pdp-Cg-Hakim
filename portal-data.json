@@ -1,8 +1,8 @@
 {
   "schemaVersion": 61,
-  "updatedAt": "2026-12-25T07:54:06.496Z",
+  "updatedAt": "2026-12-25T07:56:45.533Z",
   "theme": "cerah",
-  "bannerPattern": "academic",
+  "bannerPattern": "none",
   "soundEnabled": true,
   "liteMode": false,
   "defaultDriveView": "grid",
